@@ -94,3 +94,17 @@ thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoi
  .detail-head p:last-child{color:#c3d1d6}
 }
 @media screen and (max-width:800px){.intro{padding:32px 24px}}
+
+/* Course purpose groups */
+.group-nav{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 44px}
+.group-nav a{display:flex;align-items:center;gap:16px;padding:15px 20px;border:1px solid #9aabb9;background:#fff;font-weight:700;border-radius:4px}
+.group-nav a:hover,.group-nav a:focus-visible{background:#eaf1f4;border-color:#142f3b}
+.group-nav span{font-size:13px;color:#536579;white-space:nowrap}
+.course-group{margin:0 0 52px;scroll-margin-top:24px}
+.group-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;background:#142f3b;color:white}
+.group-heading h2{font-size:25px;margin:0;line-height:1.4}
+.group-count{font-weight:700;white-space:nowrap;color:#e9c88e}
+.group-guide{font-size:16px;color:#41566a;margin:0;padding:18px 24px;background:#eaf0f4;border:1px solid #b8c7d1;border-top:0}
+.course-row h3{font-size:22px;margin:5px 0 10px}
+.group-empty{padding:24px;color:#536579}
+@media(max-width:760px){.group-nav{display:grid;gap:8px;margin:22px 0 30px}.group-nav a{justify-content:space-between}.group-heading{padding:18px}.group-heading h2{font-size:21px}.group-guide{padding:16px 18px;font-size:14px}.course-row h3{font-size:20px}}
