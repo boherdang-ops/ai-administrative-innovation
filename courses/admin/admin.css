@@ -16,3 +16,9 @@
 #course-list .cms-group-courses button{padding:12px;margin:0 0 8px;font-size:13px;line-height:1.6}
 #course-list .cms-group-courses button:last-child{margin-bottom:0}
 @media(min-width:901px){.course-sidebar{max-height:calc(100vh - 40px);overflow-y:auto;padding-right:6px;scrollbar-gutter:stable}}
+
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:18px}
+.group-settings{border:1px solid #9aa8ba;margin:24px 0 0;padding:20px}
+.group-settings legend{font-weight:800;padding:0 10px;font-size:18px}
+#presentation-settings>h2{margin-top:24px}
+@media(max-width:800px){.settings-grid{grid-template-columns:1fr}.group-settings{padding:14px}}

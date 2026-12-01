@@ -1,13 +1,14 @@
 {
   "home": {
     "note": "실제 업무를 소재로 하는\n실습 중심 교육",
-    "title": "업무의 변화로 이어지는\nAI 행정 교육과정",
+    "title": "AI를 배우는 데서,\n행정의 실제 변화까지.",
     "eyebrow": "AI ADMINISTRATIVE INNOVATION",
-    "description": "간부의 정책 판단부터 실무 활용, 정책기획과 업무혁신까지.\n교육대상과 운영시간에 맞는 과정을 살펴보세요."
+    "description": "직접 실행하고, 결과를 검증하고, 고쳐 다시 시험하는 교육.\n기관의 목적과 실무자의 과제에 맞는 과정을 선택하세요."
   },
   "courses": [
     {
       "id": "C01",
+      "group": "administrative",
       "title": "AI 행정혁신 최고위 정책 워크숍",
       "format": "참석자 본인의 스마트기기로 전용 훈련 앱에 접속하여 진행하는 개인 실습형 워크숍",
       "outcome": "참석자별 실습 결과지 및 업무에 활용할 프롬프트",
@@ -49,11 +50,11 @@
           "title": "기대효과"
         }
       ],
-      "documentLabel": "교육 제안서 다운로드",
-      "group": "administrative"
+      "documentLabel": "교육 제안서 다운로드"
     },
     {
       "id": "C02",
+      "group": "administrative",
       "title": "생성형 AI 기반 행정 실무 역량강화 워크숍",
       "format": "개인 실습 중심 워크숍(1인 1PC ). 전용 실습 앱 2종 활용.",
       "outcome": "모듈별 산출물 및 본인 업무에 사용할 프롬프트",
@@ -95,11 +96,11 @@
           "title": "기대효과"
         }
       ],
-      "documentLabel": "교육 제안서 다운로드",
-      "group": "administrative"
+      "documentLabel": "교육 제안서 다운로드"
     },
     {
       "id": "C03",
+      "group": "administrative",
       "title": "생성형 AI 기반 행정 실무 및 정책기획 심화 워크숍",
       "format": "개인 실습 중심 워크숍(1인 1PC ). 전용 실습 앱 3종 활용.",
       "outcome": "정책 기획 보고서",
@@ -141,11 +142,11 @@
           "title": "기대효과"
         }
       ],
-      "documentLabel": "교육 제안서 다운로드",
-      "group": "administrative"
+      "documentLabel": "교육 제안서 다운로드"
     },
     {
       "id": "C04",
+      "group": "administrative",
       "title": "제로빌드 정책기획 심화 워크숍",
       "format": "개인 실습 중심 워크숍(1인 1PC ). 전용 실습 앱 1종과 보조 앱 2종 활용.",
       "outcome": "모듈별 산출물 및 정책 기획서",
@@ -187,11 +188,11 @@
           "title": "기대효과"
         }
       ],
-      "documentLabel": "교육 제안서 다운로드",
-      "group": "administrative"
+      "documentLabel": "교육 제안서 다운로드"
     },
     {
       "id": "C05",
+      "group": "administrative",
       "title": "문제해결형 혁신리더 양성과정",
       "format": "격주 운영 장기 과정. 회차 사이에 인터벌 과제 부여.",
       "outcome": "AI 업무도구 프로토타입 1건 및 최종 결과물 패키지",
@@ -233,11 +234,11 @@
           "title": "기대효과"
         }
       ],
-      "documentLabel": "교육 제안서 다운로드",
-      "group": "administrative"
+      "documentLabel": "교육 제안서 다운로드"
     },
     {
       "id": "C06",
+      "group": "workplace",
       "title": "AI 기반 부서 업무 재설계·자동화 실증 과정",
       "format": "부서 팀 프로젝트(업무 분해·AI 기능 구축·기능 연계)와 개인별 개선 실습. 집합교육 3회차와 현업 적용 2주차 온라인 중간 점검(팀별 15분 내외) 1회 운영",
       "outcome": "AI 기능 연계 업무 흐름 1건(기준표·지시문·관리표), 업무 분해표·과제 정의서, 시험 자료·개선 기록, 표준업무절차서, 성과검증 보고서, 인수인계서·확산 계획(「실증 기록철」 A~F장으로 통합 관리)",
@@ -282,11 +283,11 @@
       ],
       "planDocument": "downloads/C06_Operating_Plan_final_20261019.docx",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
-      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)",
-      "group": "workplace"
+      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
     {
       "id": "C07",
+      "group": "workplace",
       "title": "근거 기반 부서 지식비서·업무 인수인계 구축 과정",
       "format": "부서 팀 구축(문서 정비·지식비서·판단 경험·인계 자료)과 개인별 개선 실습. 집합교육 2회차와 현업 검증 1주차 말 온라인 중간 점검(팀별 15분 내외) 1회 운영",
       "outcome": "문서 관리대장·판단 사례 기록, AI 지식비서·시험 질문집·개선 기록, 질문 분석 결과·개정 영향 목록, 인수인계서·관리 절차서(「과정 기록철」 A~F장으로 통합 관리)",
@@ -331,11 +332,11 @@
       ],
       "planDocument": "downloads/C07_Operating_Plan_final_20261019.docx",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
-      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)",
-      "group": "workplace"
+      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
     {
       "id": "C08",
+      "group": "workplace",
       "title": "AI 활용 공공데이터 연계·정기보고 자동화 과정",
       "format": "업무별 팀 구현과 개인별 개선 실습. 집합교육 2회차와 보고 주기 중 온라인 중간 점검(팀별 15분 내외) 1회 운영",
       "outcome": "갱신 가능한 보고 파일, 지표 정의서·연계 키 대응표, 자료 점검 규칙, 산식 명세·검산 기록·개선 기록, 변동 해석 기록, 갱신 절차서·인수인계서(「과정 기록철」 A~F장으로 통합 관리)",
@@ -380,11 +381,11 @@
       ],
       "planDocument": "downloads/C08_Operating_Plan_final_20261019.docx",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
-      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)",
-      "group": "workplace"
+      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
     {
       "id": "C09",
+      "group": "workplace",
       "title": "AI 기반 민원·주민서비스 개선 실증 과정",
       "format": "서비스별 팀 프로젝트와 개인별 개선 실습. 집합교육 3회차와 현업 적용 2주차 온라인 중간 점검(팀별 15분 내외) 1회 운영",
       "outcome": "조건 목록·일반 질문 변환 규칙, 판단 기준표, AI 근거 안내 도구, 주민 안내문·문자 안내, 답변 검토표·처리 절차서, 시험 사례집·개선 기록·개정 영향 목록, 성과검증 보고서, 인수인계서(「실증 기록철」 A~F장으로 통합 관리)",
@@ -429,11 +430,11 @@
       ],
       "planDocument": "downloads/C09_Operating_Plan_final_20261019.docx",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
-      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)",
-      "group": "workplace"
+      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
     {
       "id": "C10",
+      "group": "workplace",
       "title": "공공 AI 도입·검수·운영관리 실무 과정",
       "format": "도입 과제 팀 실습, 대리 시험 대상 검수·공급자 역할 수정·재검수 실습, 모의심사. 30일 실행 종료 시 온라인 실행 점검 1회 운영",
       "outcome": "도입 검토서, 대안 비교표·약관 판독표, 요구사항·검수 연결표(과업지시서 검토용 문안 포함), 검수 시험 결과표(AI 1차 판정·확정 판정)·재검수 기록, 총비용 검토표, 운영관리 계획, 30일 실행계획(「검토 기록철」 A~F장으로 통합 관리)",
@@ -478,11 +479,11 @@
       ],
       "planDocument": "downloads/C10_Operating_Plan_final_20261019.docx",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
-      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)",
-      "group": "workplace"
+      "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
     {
       "id": "S01",
+      "group": "series",
       "title": "공무원 AI 안전 활용 입문 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "검증한 카드 3장·새 업무 최종본·활용 기록·다음 2주 실행계획",
@@ -528,11 +529,11 @@
       "sourceBook": 1,
       "sourceTitle": "AI와 일하는 첫 주",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S02",
+      "group": "series",
       "title": "행정업무 지시문 설계와 AI 응답 개선 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "개선 기록 2건·검증한 지시문 카드 3장·새 업무 재시험표",
@@ -578,11 +579,11 @@
       "sourceBook": 2,
       "sourceTitle": "한 번에 원하는 답 받는 질문법",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S03",
+      "group": "series",
       "title": "AI 공문서·보고서 작성 및 검증 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "문서 4종·개선 기록·검산/검수표·재사용 카드 3장",
@@ -628,11 +629,11 @@
       "sourceBook": 3,
       "sourceTitle": "공문서 보고서 초안 10분",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S04",
+      "group": "series",
       "title": "AI 정책·사업기획 실전 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "검토용 계획서·변경 영향표·모의 심사 기록·기획 카드 4장",
@@ -678,11 +679,11 @@
       "sourceBook": 4,
       "sourceTitle": "기획서 첫 장 AI와 30분",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S05",
+      "group": "series",
       "title": "AI 자료조사와 근거 검증 실전 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "1쪽 조사 메모·원문/검산 기록·인계 카드 3장",
@@ -728,11 +729,11 @@
       "sourceBook": 5,
       "sourceTitle": "자료조사 반나절을 30분으로",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S06",
+      "group": "series",
       "title": "AI 시민 안내·민원 소통 실전 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "안내 패키지·판본/조건 검수표·개선 기록·카드 3장",
@@ -778,11 +779,11 @@
       "sourceBook": 6,
       "sourceTitle": "한 번에 통하는 시민 안내 AI로 10분",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S07",
+      "group": "series",
       "title": "AI 반복업무 자동화 실전 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "자동화 파일 묶음·통합 시험표·개선 기록·다음 주기 인계 카드",
@@ -828,11 +829,11 @@
       "sourceBook": 7,
       "sourceTitle": "반복업무 AI에게 넘기기",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S08",
+      "group": "series",
       "title": "AI 활용을 위한 행정자료 정비·지식기반 구축 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "갱신 자료 패키지·전후 채점·개정 영향표·인계 규칙",
@@ -878,11 +879,11 @@
       "sourceBook": 8,
       "sourceTitle": "AI가 읽는 행정자료 만들기",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S09",
+      "group": "series",
       "title": "AI로 만드는 오프라인 업무 프로그램 제작 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "최종 HTML 1개·시험 10개 이상·개선 2건·코드 지도·설명서·인계 카드",
@@ -928,11 +929,11 @@
       "sourceBook": 9,
       "sourceTitle": "코딩 몰라도 업무 프로그램 만든다",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     },
     {
       "id": "S10",
+      "group": "series",
       "title": "AI 에이전트 업무 위임·구축·운영 과정",
       "format": "개인별 AI 실행·오류 진단·수정·재시험, 2인 교차 시험, 과정별 최종 과제. 자료와 결과물은 개인 사본으로 관리함",
       "outcome": "선택 1종 에이전트·위임 카드·작업 기록부·팀 규칙 초안·동료 재현표",
@@ -978,10 +979,51 @@
       "sourceBook": 10,
       "sourceTitle": "반나절 일, AI 에이전트에게 맡기기",
       "designStatus": "공개",
-      "documentLabel": "교육 제안서",
-      "group": "series"
+      "documentLabel": "교육 제안서"
     }
   ],
   "updatedAt": "2026-10-28T07:31:18.204Z",
-  "schemaVersion": 1
+  "schemaVersion": 1,
+  "dashboard": {
+    "principleHeading": "실행에서 개선까지, 교육의 중심에 둡니다.",
+    "principle1Title": "직접 실행",
+    "principle1Body": "수강생이 AI를 직접 실행하고 자신의 업무에 필요한 결과를 만듭니다.",
+    "principle2Title": "진단·수정·재시험",
+    "principle2Body": "기대와 다른 결과의 원인을 찾아 입력·지시문·자료·구성을 고치고 다시 시험합니다.",
+    "principle3Title": "현업에 남는 결과물",
+    "principle3Body": "업무에 활용할 산출물과 개선 기록을 남겨 교육 이후의 적용으로 연결합니다.",
+    "selectionHeading": "지금 필요한 교육은 무엇인가요?",
+    "selectionDescription": "기관의 교육 목적과 실무자의 과제에 맞는 영역을 선택하세요. 세 영역은 학습 단계가 아닌 교육 목적과 구성 방식으로 구분합니다.",
+    "overviewTitle": "전체 교육체계 한눈에 보기",
+    "overviewDescription": "교육 담당자를 위해 20개 과정의 대상·시간·주요 산출물을 함께 비교합니다."
+  },
+  "groupProfiles": {
+    "administrative": {
+      "title": "행정 AI 활용·정책기획",
+      "guide": "직급과 역할에 맞는 종합 교육을 찾는 기관에",
+      "description": "간부의 정책 판단부터 행정 실무, 정책기획과 혁신리더 양성까지. 교육 대상과 역할에 맞는 종합 교육을 선택하세요.",
+      "audience": "간부·실무자·정책기획 담당자·혁신리더",
+      "outcome": "정책 판단과 행정 실무에 활용할 결과물 및 역할별 실행 역량",
+      "focus": "직급·역할과 교육 목적을 기준으로 비교하세요.",
+      "comparison": "부서의 특정 업무를 구축·검증하려면 ‘현업 적용·업무혁신’을, 필요한 업무 기술을 집중적으로 익히려면 ‘실전 역량 시리즈’를 살펴보세요."
+    },
+    "workplace": {
+      "title": "현업 적용·업무혁신",
+      "guide": "부서의 실제 업무를 개선하고 적용 결과를 확인하려는 팀에",
+      "description": "부서 업무 재설계, 지식비서, 정기보고 자동화, 주민서비스 개선과 AI 운영관리. 실제 과제를 구현하고 검증하여 현업의 변화로 연결합니다.",
+      "audience": "실제 개선 과제를 가진 부서 팀과 업무·운영 책임자",
+      "outcome": "구축·검증한 업무 흐름과 도구, 적용 기록 및 운영 계획",
+      "focus": "해결하려는 업무 문제와 최종 산출물을 기준으로 비교하세요.",
+      "comparison": "개인 업무의 반복 처리 기술을 먼저 익히려면 S07, 부서의 정기보고 업무에 적용하고 검증하려면 C08을 살펴보세요."
+    },
+    "series": {
+      "title": "공무원 AI 실전 역량 시리즈",
+      "guide": "지금 필요한 업무 기술을 직접 익히려는 실무자에",
+      "description": "문서 작성, 정책기획, 자료조사, 시민 소통부터 반복업무 자동화와 AI 에이전트까지. 필요한 업무 기술을 골라 직접 실행하고 개선하는 실습 중심 교육입니다.",
+      "audience": "자신의 업무에 필요한 AI 활용 기술을 직접 익히려는 공무원",
+      "outcome": "개인별 실습 산출물, 오류 진단·개선 기록과 재시험 결과",
+      "focus": "익히려는 업무 기술과 과정별 선수역량을 기준으로 비교하세요.",
+      "comparison": "개인 업무 기술의 실행·개선에 집중합니다. 부서의 실제 업무에 적용하여 성과를 검증하고 운영 체계를 갖추려면 ‘현업 적용·업무혁신’을 살펴보세요."
+    }
+  }
 }
