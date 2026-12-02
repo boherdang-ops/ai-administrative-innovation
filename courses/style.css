@@ -177,3 +177,11 @@ thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoi
 @media(max-width:1000px){.path-grid{grid-template-columns:1fr}.path-card h3,.path-guide{min-height:0}.path-card{padding:26px}.path-card-top{margin-bottom:14px}.path-card dl{display:grid;grid-template-columns:120px 1fr;gap:8px 18px;margin-bottom:14px}.path-card dt{margin-top:4px}.path-card dd{margin-bottom:6px}.path-link{align-self:flex-start}.principle-grid{gap:20px}}
 @media(max-width:700px){.dashboard .intro{padding:30px 24px}.dashboard .intro-note{display:block;margin-top:25px}.principle-grid{grid-template-columns:1fr;gap:22px}.principle-section{padding-top:32px}.choice-heading h2{font-size:26px}.overview-callout{display:block;padding:24px}.overview-callout .button{margin-top:18px}.group-hero{padding:28px 24px}.group-hero h1{font-size:30px}.group-hero .group-lead{font-size:18px}.group-facts{grid-template-columns:1fr}.group-facts>div+div{border-left:0;border-top:1px solid #afbdcc}.group-facts>div{padding:20px 24px}.catalog-heading{display:block}.catalog-heading>a{display:inline-block;margin-top:10px}.group-comparison{padding:22px}.detail-actions{display:block;margin-bottom:16px}.detail-actions .back{display:block;margin-bottom:8px}.path-card dl{display:block}}
 @media print{.breadcrumbs,.detail-actions{display:none!important}}
+
+
+/* Detailed operating guidance stays editable and selectable for output. */
+.operation-details{border:1px solid #91a1af;background:#f6f8fb}
+.operation-details>summary{cursor:pointer;padding:18px 20px;font-weight:700;color:#142d3c;font-size:1rem}
+.operation-details[open]>summary{border-bottom:1px solid #91a1af}
+.operation-details>.prose{padding:20px;background:#fff}
+@media print{.operation-details{border:0;background:transparent}.operation-details>summary{display:none}.operation-details>.prose{padding:0}}
