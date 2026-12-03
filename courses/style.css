@@ -193,3 +193,6 @@ thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoi
 
 /* Explicit material / AI technique / task / result in editable curriculum cells. */
 .syllabus-line{margin:5px 0;line-height:1.7}.syllabus-line:nth-child(3){font-weight:600}@media print{.syllabus-line{margin:3pt 0;line-height:1.5}}
+
+/* Align wrapped curriculum text after its numbered marker in screen and print. */
+.syllabus-line{display:grid;grid-template-columns:1.4em minmax(0,1fr);column-gap:.35em;padding-inline-start:.5em}.syllabus-marker{display:block;text-align:left}.syllabus-text{display:block;min-width:0;overflow-wrap:anywhere}
