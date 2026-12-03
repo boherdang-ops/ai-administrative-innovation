@@ -196,3 +196,22 @@ thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoi
 
 /* Align wrapped curriculum text after its numbered marker in screen and print. */
 .syllabus-line{display:grid;grid-template-columns:1.4em minmax(0,1fr);column-gap:.35em;padding-inline-start:.5em}.syllabus-marker{display:block;text-align:left}.syllabus-text{display:block;min-width:0;overflow-wrap:anywhere}
+
+/* Mobile table readability; shared with downloaded HTML. */
+.table-scroll-hint{display:none}
+@media screen and (max-width:800px){
+.table-scroll-hint,.prose .table-scroll-hint{display:block;margin:16px 0 6px;font-size:13px;line-height:1.5;color:#526278}
+.table-scroll-hint+.table-scroll{margin-top:6px}
+.mobile-wide-table{min-width:640px;table-layout:auto}
+.mobile-wide-table.standard-curriculum-table .standard-col-0,.mobile-wide-table.standard-curriculum-table .standard-col-3{width:70px;min-width:70px}
+.mobile-wide-table.standard-curriculum-table .standard-col-1{width:210px;min-width:210px}
+.mobile-wide-table.standard-curriculum-table .standard-col-2{width:290px;min-width:290px}
+.mobile-table-cols-3 td:nth-child(1){width:70px;min-width:70px}
+.mobile-table-cols-3 td:nth-child(2){width:370px;min-width:370px}
+.mobile-table-cols-3 td:nth-child(3){width:200px;min-width:200px}
+.mobile-table-cols-4:not(.standard-curriculum-table){min-width:680px}
+.mobile-table-cols-4:not(.standard-curriculum-table) td:nth-child(1){min-width:80px}
+.mobile-table-cols-4:not(.standard-curriculum-table) td:nth-child(2){min-width:150px}
+.mobile-table-cols-4:not(.standard-curriculum-table) td:nth-child(3){min-width:250px}
+.mobile-table-cols-4:not(.standard-curriculum-table) td:nth-child(4){min-width:200px}
+}
