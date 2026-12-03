@@ -189,3 +189,7 @@ thead{display:table-header-group}tr{break-inside:avoid}h2,h3,h4{break-after:avoi
 
 /* Four-column curriculum; semantic columns remain stable with merged sessions. */
 .standard-curriculum-table{table-layout:auto;width:100%}.standard-curriculum-table td{vertical-align:middle!important}.standard-curriculum-table tr:first-child td{text-align:center!important;white-space:nowrap}.standard-curriculum-table .standard-col-0,.standard-curriculum-table .standard-col-3{width:1%;white-space:nowrap;text-align:center}.standard-curriculum-table .standard-col-1{width:32%;text-align:left}.standard-curriculum-table .standard-col-2{width:auto;text-align:left}@media print{.standard-curriculum-table td{min-width:0;vertical-align:middle!important}.standard-curriculum-table .standard-col-0,.standard-curriculum-table .standard-col-3{width:1%;white-space:nowrap;text-align:center}.standard-curriculum-table .standard-col-1{width:32%}.standard-curriculum-table .standard-col-2{width:auto}.standard-curriculum-table tr:first-child td{text-align:center}}
+
+
+/* Explicit material / AI technique / task / result in editable curriculum cells. */
+.syllabus-line{margin:5px 0;line-height:1.7}.syllabus-line:nth-child(3){font-weight:600}@media print{.syllabus-line{margin:3pt 0;line-height:1.5}}
