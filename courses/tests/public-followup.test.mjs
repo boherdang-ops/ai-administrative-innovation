@@ -3,7 +3,10 @@ import {applyPublicCopy} from '../tools/apply-public-copy.mjs';
 const root=new URL('../',import.meta.url),read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const context=vm.createContext({window:{}});vm.runInContext(read('visitor-guidance.js'),context);const guide=context.window.CourseVisitor;
 const parseSeed=s=>JSON.parse(s.trim().replace(/^window\.COURSE_SEED\s*=\s*/,'').replace(/;$/,''));
-const current=parseSeed(read('data/seed.js')),before=parseSeed(execFileSync('git',['show','9d1c1b14:courses/data/seed.js'],{cwd:new URL('../../',import.meta.url),encoding:'utf8'}));
+// Compare the first follow-up contract after reversing only the explicit second-follow-up copy patch.
+const second=JSON.parse(read('content-review/second-followup-20261211.json'));
+function firstFollowupCopy(data){const result=structuredClone(data);for(const op of second.changes){const target=op.target==='section'?result.courses.find(c=>c.id===op.id).sections.find(s=>s.title===op.section):op.target==='group'?result.groupProfiles[op.id]:result[op.target];assert.equal(target[op.field],op.after);target[op.field]=op.before;}return result;}
+const current=firstFollowupCopy(parseSeed(read('data/seed.js'))),before=parseSeed(execFileSync('git',['show','9d1c1b14:courses/data/seed.js'],{cwd:new URL('../../',import.meta.url),encoding:'utf8'}));
 const patch=JSON.parse(read('content-review/public-followup-20261211.json'));
 test('direction particles cover no final consonant, final consonant and rieul',()=>{
  for(const [label,want] of [['실행 컨설팅','으로'],['패키지','로'],['모델','로'],['워크숍','으로'],['자동화','로']])assert.equal(guide.directionParticle(label),want);

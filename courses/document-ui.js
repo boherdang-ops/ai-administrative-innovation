@@ -1,0 +1,2 @@
+/* Printing is user initiated; the summary contains only published source facts. */
+(()=>{'use strict';let reset=()=>document.body.classList.remove('summary-print');addEventListener('afterprint',reset);document.querySelectorAll('[data-print-summary]').forEach(b=>b.onclick=()=>{document.body.classList.add('summary-print');window.print();});document.querySelectorAll('[data-print-document]').forEach(b=>b.onclick=()=>{reset();window.print();});})();

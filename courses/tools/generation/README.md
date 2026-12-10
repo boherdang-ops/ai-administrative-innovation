@@ -1,0 +1,24 @@
+# 공통 디자인 생성 스크립트
+
+이 폴더의 `make_ax.py`와 `make_site_files.py`가 이번 PR 이후의 생성 원본입니다. 드라이브의 구형 스크립트가 사용하던 절대 경로·인쇄 문서 템플릿·app.js 문자열 패치는 사용하지 않습니다.
+
+저장소 루트에서 Python 3으로 실행합니다. 별도 패키지는 필요 없습니다.
+
+```powershell
+python courses/tools/generation/make_ax.py --deploy consulting
+python courses/tools/generation/make_site_files.py courses
+```
+
+- 컨설팅 원고와 상품 요약: `make_ax.py`. 전체 안내와 상품 8종, 총 9쪽을 만듭니다. 기존 `ax0.html`은 정식 진단, 새 `ax0-s.html`은 기존 원고의 1주 경량 진단입니다.
+- 교육 사이트의 공통 상단·하단 및 유닛 카탈로그: `make_site_files.py`, `web_shell.py`, `units.py`.
+- 교육 화면 동작의 원본: `courses/app.js`, `catalog-ui.js`. 구형 문자열 패치로 되돌리지 않습니다.
+- 공통 화면 디자인: `courses/site-ui.css`와 기존 `style.css`. 인쇄 전용 추가 규칙은 `@media print`에만 있습니다.
+- `make_site_files.py courses 별도출력폴더`는 실행 파일·데이터·이미지도 함께 복사합니다. 관리자 폴더 전체를 복사하는 배포 명령은 아닙니다.
+
+생성 결과 일치 검증:
+
+```powershell
+node --test courses/tests/second-followup.test.mjs
+```
+
+CMS 변경은 생성 명령이 수행하지 않습니다. 최신 CMS 전체 백업에 `courses/tools/apply-second-followup.mjs`를 적용한 뒤 운영자가 관리자 화면에서 불러오고 미리보기·공개합니다. 전체 백업과 불러오기 파일은 비공개·숨김 데이터를 포함하므로 저장소 밖에 보관합니다. Pages 빌드에서는 `tools/`, `content-review/`, `tests/`, `docs/`를 제외합니다.
