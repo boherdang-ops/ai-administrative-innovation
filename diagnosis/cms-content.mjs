@@ -6,7 +6,7 @@ import {COPY_CATALOG} from './data/copy-catalog.mjs?v=review1';
 import {normalizeQuestionHints} from './question-guidance.mjs?v=review2';
 export const DEFAULT_CONTENT={schemaVersion:1,
  site:{title:'공공 AI 역량진단',eyebrow:'PUBLIC AI READINESS',description:'공공 AI 역량과 과정 착수 준비도를 확인하는 예비 자가진단',logoUrl:'https://boherdang-ops.github.io/ai-administrative-innovation/diagnosis/diagnosis-mark.png?v=20261019-8',
- nav:[{label:'홈페이지',url:LINKS.home,visible:true},{label:'교육 안내',url:LINKS.courses,visible:true},{label:'Learning Hub',url:LINKS.learning,visible:true},{label:'실무지원',url:LINKS.practice,visible:true},{label:'사업 문의',url:LINKS.home+'contact/',visible:true}],
+ nav:[{label:'홈페이지',url:LINKS.home,visible:true},{label:'교육·컨설팅 안내',url:LINKS.courses,visible:true},{label:'Learning Hub',url:LINKS.learning,visible:true},{label:'실무지원',url:LINKS.practice,visible:true},{label:'사업 문의',url:LINKS.home+'contact/',visible:true}],
  footerTitle:'공공 AI 역량진단',footerDescription:'나의 활용 역량과 우리의 실행 준비를 확인합니다.',footerMeta:'자가응답 기반 · 예비 자가진단'},
  definition:structuredClone(DEFAULT_DEFINITION),domains:structuredClone(DOMAIN_PROFILES),meaning:structuredClone(DOMAIN_MEANING),advice:structuredClone(DEFAULT_ADVICE),links:{...LINKS},copy:Object.fromEntries(Object.entries(COPY_CATALOG).map(([k,v])=>[k,v.text]))};
 export function safeURL(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
