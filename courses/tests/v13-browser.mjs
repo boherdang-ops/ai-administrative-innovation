@@ -26,4 +26,3 @@ for(const f of ['index.html','ax0.html','ax-s.html','ax1.html','ax2.html','ax3.h
 await p.goto(base+'units.html');assert.equal(await p.locator('h1').innerText(),'맞춤 조립 패키지 유닛 카탈로그');assert.equal(await p.locator('table').first().locator('tr').count(),20);
 assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);await p.context().close();await browser.close();
 fs.writeFileSync(path.join(W,'courses-qa.json'),JSON.stringify({publicCourses:9,groups:2,legacyNotices:17,oldCMSFallback:true,hiddenPreview:16,CMSEditPreviewResume:true,structureColumns:[4,2,1],readinessLabels:4,consultingPages:8,units:19,mobile360:true,printAlignment:css,downloadHTML:true,consoleErrors:errors,missingResources:bad},null,2));console.log('PASS courses UI, legacy routes, CMS fallback/preview, mobile/print/export, consulting links, 19 units.');
-
