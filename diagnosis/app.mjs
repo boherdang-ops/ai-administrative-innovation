@@ -1,5 +1,5 @@
 import {isPersonalSession,isOrganizationEntry} from './personal-entry.mjs';
-import {DEFAULT_CONTENT,translateDOM,translateText,applySite,loadContent,connectPreview} from './cms-public.mjs?v=review2';
+import {DEFAULT_CONTENT,translateDOM,translateText,applySite,loadContent,connectPreview} from './cms-public.mjs?v=menu-20261211';
 import {setupDefaults,beginOrResume,REVIEW_VERSION} from './review-session.mjs?v=review1';
 import {questionGuidance} from './question-guidance.mjs?v=review2';
 import {DEFAULT_DEFINITION,LINKS,validateDefinition} from './data/definition.mjs?v=cms1';

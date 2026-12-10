@@ -1,0 +1,8 @@
+.preparation-panel{margin:0 0 24px;padding:26px 28px;border:1px solid #8da3b8;background:#edf3f7;color:#142e3a;overflow-wrap:anywhere}
+.preparation-panel h2{margin:0 0 16px;font-size:22px;line-height:1.4}
+.preparation-panel ul{margin:0;padding-left:1.25em}
+.preparation-panel li{padding-left:4px;margin:10px 0;line-height:1.8}
+.preparation-panel strong{display:block;color:#142e3a}
+@media(max-width:640px){.preparation-panel{padding:20px 18px}.preparation-panel h2{font-size:20px}}
+/* This screen-only note does not change existing document pagination. */
+@media print{.preparation-panel{display:none!important}}
