@@ -1,0 +1,113 @@
+{
+  "screens": [
+    {
+      "name": "dashboard",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "group",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "course",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "consulting",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "ax0",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "units",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "dashboard",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "group",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "course",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "consulting",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "ax0",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "units",
+      "size": "mobile",
+      "width": 390
+    }
+  ],
+  "summaryPages": [
+    "ax0-s-summary.pdf",
+    "ax0-summary.pdf",
+    "ax1-summary.pdf",
+    "ax2-summary.pdf",
+    "ax3-summary.pdf",
+    "ax4-summary.pdf",
+    "ax5-summary.pdf",
+    "ax-s-summary.pdf"
+  ],
+  "courses": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "staticPages": [
+    "index.html",
+    "ax0-s.html",
+    "ax0.html",
+    "ax1.html",
+    "ax2.html",
+    "ax3.html",
+    "ax4.html",
+    "ax5.html",
+    "ax-s.html"
+  ],
+  "consoleErrors": [],
+  "missingResources": [],
+  "alignedCardButtons": [
+    1233,
+    1233,
+    1233
+  ],
+  "summaryPageCounts": {
+    "ax-s-summary.pdf": 1,
+    "ax0-s-summary.pdf": 1,
+    "ax0-summary.pdf": 1,
+    "ax1-summary.pdf": 1,
+    "ax2-summary.pdf": 1,
+    "ax3-summary.pdf": 1,
+    "ax4-summary.pdf": 1,
+    "ax5-summary.pdf": 1
+  }
+}
