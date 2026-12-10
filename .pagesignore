@@ -1,0 +1,29 @@
+# GNU tar --exclude patterns, NOT gitignore/rsync rules.
+# The script skips blank lines and full-line comments. No ! negation.
+# Matching is case-sensitive, unanchored, and wildcards can match '/'.
+# ./ prefixes identify paths relative to the repository root (archived as ./...).
+# Directory names have no trailing slash; a match also excludes their contents.
+# Keep public runtime files here; check references before adding exclusions.
+
+.git
+.github
+./_site
+./.pagesignore
+./scripts
+./docs
+./supabase
+node_modules
+*-src
+tests
+tools
+sql
+migrations
+archive
+content-review
+./learning/maintenance
+./learning/ops
+./operations/schema.sql
+./supabase-schema.sql
+./diagnosis/integration
+./diagnosis/package.json
+*.md
