@@ -159,6 +159,46 @@
           ]
         ]
       ]
+    },
+    {
+      "id": "prestart-unconfirmed",
+      "title": "상담·착수 전 미확정 항목",
+      "pages": [
+        null,
+        "AX0-S",
+        "AX1",
+        "AX2",
+        "AX3"
+      ],
+      "approved": false,
+      "body": "운영자 확인 후 게시",
+      "fields": [
+        "전담자 시간 부담",
+        "상담 무료 여부"
+      ],
+      "values": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "research-foundation",
+      "title": "이 컨설팅의 바탕이 된 연구·교재",
+      "pages": [
+        null,
+        "AX0-S",
+        "AX1",
+        "AX2",
+        "AX3"
+      ],
+      "approved": false,
+      "body": "운영자 확인 후 게시",
+      "fields": [
+        "운영자가 확인한 공개 연구·교재·레슨 목록"
+      ],
+      "values": [
+        ""
+      ]
     }
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "screens": [
+    "consulting-desktop",
+    "ax2-desktop",
+    "inactive-desktop",
+    "courses-consulting-card",
+    "consulting-mobile"
+  ],
+  "publicProducts": [
+    "ax0-s",
+    "ax1",
+    "ax2",
+    "ax3"
+  ],
+  "inactiveProducts": [
+    "ax0",
+    "ax4",
+    "ax5",
+    "ax-s"
+  ],
+  "print": [
+    "ax0-s",
+    "ax1",
+    "ax2",
+    "ax3"
+  ],
+  "mobile": [
+    "consulting/",
+    "consulting/ax0-s.html",
+    "consulting/ax1.html",
+    "consulting/ax2.html",
+    "consulting/ax3.html",
+    "consulting/ax0.html",
+    "consulting/ax4.html",
+    "consulting/ax5.html",
+    "consulting/ax-s.html",
+    "courses/"
+  ],
+  "onlyGET": true,
+  "consoleErrors": [],
+  "missingResources": []
+}

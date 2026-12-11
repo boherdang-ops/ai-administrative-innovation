@@ -8,3 +8,22 @@
 
 /* Longer period explanations still fit the product comparison and print. */
 .product-table col.col-period{width:12em}
+
+@media screen{
+ .common-disclosure>summary{cursor:pointer;background:#142f3b;color:#fff;padding:22px 26px;font-size:24px;font-weight:700}
+ .common-disclosure[open]>summary{margin-bottom:20px}
+ .condition-note{border-left:4px solid #31576a;padding:12px 16px;background:#edf2f7;color:#142f3b}
+ .preparation-table col:first-child{width:70%}.preparation-table col:last-child{width:30%}
+ .preparation-table td:last-child{white-space:nowrap;text-align:center}
+ .consultation-flow-table col:first-child{width:22%}.consultation-flow-table col:nth-child(2),.consultation-flow-table col:nth-child(3){width:39%}
+}
+@media print{
+ .consulting-choice{display:block!important;margin:14pt 0}
+ .consulting-choice h2{font-size:16pt}.product-grid{display:block}
+ .product-grid article{border:.8pt solid #667085;padding:10pt;margin:8pt 0;break-inside:avoid}
+ .product-grid article h3{font-size:13pt}.product-grid article p{margin:5pt 0}
+ .product-grid article .button{display:none!important}
+ .preparation-table td:last-child{white-space:nowrap;text-align:center}
+ .condition-note{border:.8pt solid #667085;padding:8pt;font-size:10pt}
+ .inactive-notice{border:1pt solid #667085;padding:12pt}
+}

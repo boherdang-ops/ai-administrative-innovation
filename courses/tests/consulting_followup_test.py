@@ -20,21 +20,51 @@ class ConsultingEditorialTests(unittest.TestCase):
     def test_standalone_nouns_are_not_predicates(self):
         for noun in ['책임','후임','모임','다음','도움']:
             self.assertEqual(m.web_sentence(noun),noun)
-    def test_formal_diagnosis_stays_three_weeks(self):
-        html=m.ax0_page(False)
-        self.assertIn('3주 진행안',html)
-        for week in ['1주차','2주차','3주차']:self.assertIn(week,html)
-        self.assertIn('주차별 배치는 기관의 자료 준비와 일정 협의로 확정합니다',html)
-    def test_report_and_procurement_periods_follow_existing_stages(self):
-        self.assertIn('6주 + 보고 1주기',m.exec_page(m.AX3))
-        self.assertNotIn('5~10건',m.exec_page(m.AX3))
-        self.assertNotIn('20~50건',m.exec_page(m.AX3))
-        self.assertNotIn('10~20건',m.exec_page(m.AX3))
-        self.assertIn('발주 준비 5주(착수 1주·진단 2주·설계 2주)',m.exec_page(m.AX5))
-        self.assertIn('검수 후 1회',m.exec_page(m.AX5))
-    def test_spread_has_no_second_choice_rule(self):
-        self.assertNotIn('차순위로',m.exec_page(m.AXS))
-        self.assertNotIn('10~12주',m.exec_page(m.AXS))
+    def test_publication_gate_applies_to_all_renderers(self):
+        self.assertEqual(set(m.PUBLIC_PRODUCTS),{'AX0-S','AX1','AX2','AX3'})
+        self.assertEqual(m.PUBLICATION['AX2']['status'],'conditional')
+        for item in [m.AX4,m.AX5,m.AXS]:
+            html=m.exec_page(item)
+            self.assertIn('이 안내는 현재 운영하지 않습니다',html)
+            self.assertNotIn('data-print-summary',html)
+            self.assertNotIn('준비 중',html)
+        self.assertIn('이 안내는 현재 운영하지 않습니다',m.ax0_page(False))
+    def test_remaining_periods_and_conditional_scope(self):
+        html=m.exec_page(m.AX3)
+        self.assertIn('6주 + 보고 1주기',html)
+        for old in ['5~10건','20~50건','10~20건','기존 단계의 합']:self.assertNotIn(old,html)
+        self.assertIn(m.AX2_CONDITION,m.exec_page(m.AX2))
+        self.assertIn(m.AX2_CONDITION,m.line_page())
+        self.assertIn(m.AX1_SCOPE,m.exec_page(m.AX1))
+        self.assertIn(m.AX1_SCOPE,m.ax0_page(True))
+    def test_no_new_or_changed_commitments(self):
+        import subprocess
+        source=subprocess.check_output(['git','show','c2575af:courses/tools/generation/make_ax.py'],cwd=ROOT,encoding='utf-8')
+        baseline={'__name__':'consulting_previous','__file__':str(ROOT/'courses/tools/generation/make_ax.py')}
+        exec(compile(source,'consulting_previous','exec'),baseline)
+        for key in ['GATE_TEXT','BURDEN','CONTRACT','DIAG_CONTRACT','FAQ_COMMON','MEASURE_COMMON']:
+            self.assertEqual(getattr(m,key),baseline[key],key)
+    def test_public_flow_contact_and_no_withdrawn_cross_references(self):
+        from html.parser import HTMLParser
+        class Text(HTMLParser):
+            def __init__(self):super().__init__();self.skip=0;self.text=''
+            def handle_starttag(self,t,a):
+                if t=='template':self.skip+=1
+            def handle_endtag(self,t):
+                if t=='template':self.skip-=1
+            def handle_data(self,t):
+                if not self.skip:self.text+=t
+        for html in [m.line_page(),m.ax0_page(True),*[m.exec_page(x) for x in [m.AX1,m.AX2,m.AX3]]]:
+            parsed=Text();parsed.feed(html)
+            import re
+            self.assertIsNone(re.search(r'AX0(?!-S)|AX4|AX5|AX-S|8종|실행 8~12주',parsed.text))
+            self.assertNotIn('운영자 확인 후 게시',parsed.text)
+        html=m.line_page()
+        self.assertNotIn('<h2>상품 구성</h2>',html)
+        self.assertNotIn('<h2>어디서 시작하면 되나요?</h2>',html)
+        self.assertIn('<summary>공통 진행 원칙</summary>',html)
+        self.assertIn('상담부터 착수까지',html)
+        self.assertLess(html.index('consulting-situation'),html.index('consulting-choice'))
     def test_existing_stage_durations_preserved(self):
         import subprocess
         source=subprocess.check_output(['git','show','f781914:courses/tools/generation/make_ax.py'],cwd=ROOT,encoding='utf-8')
@@ -43,10 +73,10 @@ class ConsultingEditorialTests(unittest.TestCase):
         periods=lambda text:[row.split('|')[1:3] for row in text.splitlines() if row.startswith('|')][1:]
         for old,new in zip(baseline['EXEC'],m.EXEC):
             self.assertEqual(periods(old['steps']),periods(new['steps']),new['title'])
-    def test_eight_products_remain_visible_and_operator_slots_are_pending(self):
+    def test_manuscripts_remain_and_operator_slots_are_pending(self):
         self.assertEqual(len(m.PRODUCTS),8)
         data=json.loads((ROOT/'courses/content-review/consulting-operator-slots-20261211.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(data['slots']),4)
+        self.assertEqual(len(data['slots']),6)
         for slot in data['slots']:
             self.assertFalse(slot['approved']);self.assertEqual(slot['body'],'운영자 확인 후 게시')
         self.assertIn('가상 예시',m.operator_placeholders())

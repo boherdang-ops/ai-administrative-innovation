@@ -9,8 +9,9 @@ python courses/tools/generation/make_ax.py --deploy consulting
 python courses/tools/generation/make_site_files.py courses
 ```
 
-- 컨설팅 원고와 상품 요약: `make_ax.py`. 전체 안내와 상품 8종, 총 9쪽을 만듭니다. 기존 `ax0.html`은 정식 진단, 새 `ax0-s.html`은 기존 원고의 1주 경량 진단입니다.
+- 컨설팅 원고와 상품 요약: `make_ax.py`. 전체 안내와 공개 3종(AX0-S·AX1·AX3), 조건부 AX2, 비운영 전환 안내 4쪽을 만듭니다. `courses/content-review/consulting-publication.json`이 공개 상태의 기준입니다. 비공개 원고는 생성 스크립트에 보존되며 페이지·목록·인쇄는 상태를 함께 따릅니다.
 - 교육 사이트의 공통 상단·하단 및 유닛 카탈로그: `make_site_files.py`, `web_shell.py`, `units.py`.
+- 컨설팅 공통 안내 펼침: `consulting/consulting-ui.js`. 처음에는 접혀 있고 공통 원칙 직접 링크로 들어올 때 펼칩니다.
 - 교육 화면 동작의 원본: `courses/app.js`, `catalog-ui.js`. 구형 문자열 패치로 되돌리지 않습니다.
 - 공통 화면 디자인: `courses/site-ui.css`와 기존 `style.css`. 인쇄 전용 추가 규칙은 `@media print`에만 있습니다.
 - `make_site_files.py courses 별도출력폴더`는 실행 파일·데이터·이미지도 함께 복사합니다. 관리자 폴더 전체를 복사하는 배포 명령은 아닙니다.
