@@ -1,0 +1,18 @@
+{
+  "screens": [
+    "consulting-desktop",
+    "ax0-desktop",
+    "ax1-desktop",
+    "ax3-desktop",
+    "ax5-desktop",
+    "ax1-mobile"
+  ],
+  "inlineEndingCandidates": [],
+  "shortCells1200": true,
+  "onlyGETRequests": true,
+  "consoleErrors": [],
+  "missingResources": [],
+  "mobile390": true,
+  "productPages": 8,
+  "scannedPages": 20
+}

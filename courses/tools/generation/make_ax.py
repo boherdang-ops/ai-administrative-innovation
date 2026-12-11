@@ -2,7 +2,7 @@
 """AI 업무혁신 실행 컨설팅(AX) 사이트 안내 9쪽 — 공통 웹 디자인
 양식 설계: ../00_사이트안내_양식설계.md
 - web_shell.py와 courses/site-ui.css를 공유한다. 인쇄 전용 규칙은 @media print에만 둔다.
-- 본문은 공무원 검토보고서 흐름과 □○- 개조식으로 쓴다. 가격은 게시하지 않는다.
+- 원문 개조식은 인쇄에 보존하고, 웹 문장은 문장 끝의 어미만 변환한다. 가격은 게시하지 않는다.
 - 원고 표기: □ ○ - ※ 로 시작하는 줄은 개조식, |a|b| 줄은 표(첫 줄 머리), Q. / A. 는 묻고 답하기."""
 from pathlib import Path
 
@@ -58,9 +58,16 @@ def md(text, web=False):
 
 def web_sentence(s):
     endings={'돌아감':'돌아갑니다','막음':'막습니다','끊김':'끊깁니다','드림':'드립니다','넘어감':'넘어갑니다','남김':'남깁니다','둠':'둡니다','멈춤':'멈춥니다','바꿈':'바꿉니다','생김':'생깁니다','쉬움':'쉽습니다','사라짐':'사라집니다','떨어뜨림':'떨어뜨립니다','이어짐':'이어집니다','몰림':'몰립니다','옮겨 옴':'옮겨 옵니다','막힘':'막힙니다','거침':'거칩니다','큼':'큽니다','적음':'적습니다','많음':'많습니다','이로움':'이롭습니다','맡음':'맡습니다','받음':'받습니다','어려움':'어렵습니다','돌아옴':'돌아옵니다','연락드림':'연락드립니다','않음':'않습니다','아님':'아닙니다','남음':'남습니다','봄':'봅니다','있음':'있습니다','없음':'없습니다','됨':'됩니다','함':'합니다','임':'입니다'}
-    for a,b in endings.items():
-        s=re.sub(re.escape(a)+r'(?=[.\s]|$)',b,s)
-    s=re.sub(r'는지(?=\(|$)','는지 확인합니다',s)
+    # Match only a sentence-final token, never a noun before a space (책임·후임).
+    nouns={'책임','후임','선임','담임','모임','게임','쓰임','다음','처음','도움','마음','걸음'}
+    def ending(match):
+        word=match[0]
+        if word in nouns:return word
+        for old in sorted(endings,key=len,reverse=True):
+            if word.endswith(old):return word[:-len(old)]+endings[old]
+        return word
+    s=re.sub(r'[가-힣]+(?=[.!?](?:\s|$)|$)',ending,s)
+    s=re.sub(r'는지(?=[.!?](?:\s|$)|$)','는지 확인합니다',s)
     s=re.sub(r'활용 가능$','활용할 수 있습니다',s)
     s=re.sub(r'만 담당$','만 담당합니다',s)
     s=re.sub(r'부서$','부서가 대상입니다',s)
@@ -72,30 +79,31 @@ PRODUCTS={
  'AX0':('부서 AI 적용 정식 진단','실행 컨설팅 발주 전 대상 업무를 확정하려는 부서','3주','진단 보고서·과제 정의서·시험 결과','ax0.html'),
  'AX1':('업무 재설계·자동화 실행','정산·접수 검토 등 규칙이 정해진 반복업무 담당 부서','12주','운영 중인 업무 흐름·절차서·인수인계서','ax1.html'),
  'AX2':('지식관리·인수인계 체계 구축','규정·서식·업무 자료와 인수인계 지식을 관리하는 부서','10주','문서 관리대장·근거 기반 지식비서·인수인계서','ax2.html'),
- 'AX3':('정기보고 자동화 구축','월별 자료 취합과 정기보고를 반복하는 부서','8주 내외','갱신되는 보고 파일·지표 정의서·갱신 절차서','ax3.html'),
+ 'AX3':('정기보고 자동화 구축','월별 자료 취합과 정기보고를 반복하는 부서','6주 + 보고 1주기','갱신되는 보고 파일·지표 정의서·갱신 절차서','ax3.html'),
  'AX4':('민원 응대 보조 실행','민원 응대와 주민 안내 자료를 담당하는 부서','12주','변환 규칙·응대 보조 도구·주민 안내문·절차서','ax4.html'),
- 'AX5':('AI 도입 발주·검수 자문','AI 도입 검토·발주·검수를 준비하는 기관','8주','요구사항·합격 기준서·검수 시나리오·사업비 근거','ax5.html'),
+ 'AX5':('AI 도입 발주·검수 자문','AI 도입 검토·발주·검수를 준비하는 기관','투입 8주 · 일정 분리','요구사항·합격 기준서·검수 시나리오·사업비 근거','ax5.html'),
  'AX-S':('정착 업무 확산 패키지','검증된 업무 방식을 다른 부서로 확산하려는 기관','8주','이식된 업무 흐름·절차서·등록 문서','ax-s.html'),
 }
 
 def page(title, subtitle, lead, sections, nav=True):
-    code=title.split()[0]
-    is_light=code=='AX0-S'
-    summary=''
-    if nav:
-        name,target,period,output,url=PRODUCTS[code]
-        rows=[('대상',target),('무엇을 하나요',subtitle),('기간',period),('부서에 남는 것',output),('계약 규모·예산 과목','상담 시 안내'),('개설·착수 시기','상담 시 안내')]
-        summary='<section class="product-summary"><h2>한눈에 보는 '+e(code)+' 안내</h2><dl>'+''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k,v in rows)+'</dl><p class="summary-contact">AI행정혁신연구소 · 02-717-1318 · contact@happybrain.ai.kr</p></section>'
+    code=title.split()[0] if nav else None
     hero=f'<header class="detail-head"><p class="eyebrow">실행 컨설팅 · 8종</p><h1>{e(title)}</h1><p>{e(subtitle)}</p></header>'
     links='<nav class="document-nav" aria-label="안내 이동"><a href="../courses/">← 교육·컨설팅 안내</a>'+(f'<a href="{LINE}">컨설팅 전체 안내 →</a>' if nav else '')+'</nav>'
-    start='<aside class="start-callout"><strong>처음이라면 1주 경량 진단(AX0-S)부터 시작하세요</strong><p>부서 업무를 살펴보고, AI를 적용할 과제와 다음 단계를 정합니다.</p><a class="button" href="ax0-s.html">경량 진단 안내 →</a></aside>' if not is_light else ''
-    actions='<div class="document-actions">'+('<button data-print-summary>1쪽 안내 인쇄 / PDF</button>' if nav else '')+'<button data-print-document>전체 안내 인쇄 / PDF</button><p>인쇄 화면에서 PDF로 저장한 뒤 기관 내부에 공유할 수 있습니다.</p></div>'
-    if not nav:
+    actions='<div class="document-actions">'+('<button data-print-summary>1쪽 안내 인쇄 / PDF</button>' if nav else '')+'<button data-print-document>전체 안내 인쇄 / PDF</button><p>전체 안내 인쇄에는 상품 고유 내용과 해당 상품의 공통 진행 원칙이 함께 포함됩니다.</p></div>'
+    if nav:
+        name,target,period,output,url=PRODUCTS[code]
+        rows=[('대상',target),('기간',period),('부서에 남는 것',output),('부서 부담',BURDEN_FACTS[code])]
+        summary='<section class="product-summary"><h2>한눈에 보는 '+e(code)+' 안내</h2><dl>'+''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k,v in rows)+'</dl><p class="summary-contact">공통 진행 원칙: '+e('https://boherdang-ops.github.io/ai-administrative-innovation/consulting/#common-principles')+'<br>AI행정혁신연구소 · 02-717-1318 · contact@happybrain.ai.kr</p></section>'
+        cost='<p class="consulting-cost-note">계약 규모·예산 과목·착수 시기는 상담 시 안내합니다.</p>'
+        reference='<aside class="common-reference"><a href="index.html#common-principles">공통 진행 원칙 보기 →</a><p>판정·멈춤 원칙, 공통 결과물, 측정 방법, 부서 협조와 발주·계약을 전체 안내에서 확인하세요.</p></aside>'
+    else:
         summary='<section class="consulting-choice"><h2>대상 업무에 맞는 컨설팅</h2><div class="product-grid">'+''.join(f'<article><p class="eyebrow">{e(key)} · {e(row[2])}</p><h3>{e(row[0])}</h3><p>{e(row[1])}</p><p><strong>남는 것</strong><br>{e(row[3])}</p><a class="button" href="{row[4]}">상세 안내 →</a></article>' for key,row in PRODUCTS.items())+'</div><p>계약 규모와 예산 과목, 다음 연도 예산 반영 시점은 상담에서 안내합니다.</p></section>'
-    body='<div class="document-body">'+''.join('<div class="'+cls+'"><div class="ax-lead">'+md(lead,web)+'</div>'+''.join(section(t,md(b,web)) for t,b in sections)+'</div>' for cls,web in [('consulting-web-body',True),('consulting-outline-print',False)])+'</div>'
+        cost=reference=''
+    body='<div class="document-body">'+''.join('<div class="'+cls+'"><div class="ax-lead">'+md(lead,web)+'</div>'+render_sections(sections,web)+(common_html(code,web) if not nav or not web else '')+'</div>' for cls,web in [('consulting-web-body',True),('consulting-outline-print',False)])+'</div>'
     filename=PRODUCTS[code][4] if nav else ''
-    quick='<nav class="consulting-quick-actions" aria-label="컨설팅 상담"><a class="button primary" href="#consulting-contact">상담 신청</a><span>대상 업무·희망 일정·AI 환경을 알려 주세요.</span></nav>'
-    return shell(title,links+hero+quick+start+summary+actions+body+consultation(title,code if nav else '실행 컨설팅',filename))
+    quick='<nav class="consulting-quick-actions" aria-label="컨설팅 상담"><a class="button primary" href="#consulting-contact">상담 신청</a><span>전화·이메일로 대상 업무와 희망 일정을 알려 주세요.</span></nav>'
+    placeholders=operator_placeholders(code)
+    return shell(title,links+hero+(situation_entry() if not nav else '')+quick+start_guidance(code)+summary+cost+reference+actions+body+placeholders+consultation(title,code or '실행 컨설팅',filename,direct_first=True),styles=['./consulting.css?v=consulting-followup-20261211'])
 
 
 # =============================================================== 공통 원고
@@ -181,7 +189,7 @@ CONTRACT = """
 FAQ_COMMON = """
 Q. 업무망에서 AI를 쓸 수 없는데 진행할 수 있습니까?
 A. 착수 단계에서 범정부 공통 AI 서비스, 시·도 AI 플랫폼 등 기관이 사용할 수 있는 환경부터 확인합니다. 사용할 수 있는 환경이 없으면 그 단계에서 멈추거나, 설계까지만 진행하고 정보화사업 요구사항으로 넘깁니다.
-Q. 개인정보가 포함된 업무입니다.
+Q. 개인정보가 포함된 업무도 가능합니까?
 A. 개인정보를 받지 않는 것을 원칙으로 합니다. 개인정보를 가린 자료로 진행하고, 착수 시 보안 서약서를 제출합니다. 처리가 꼭 필요하면 처리 위탁 계약을 별도로 체결합니다.
 Q. 담당자가 바뀌면 원래대로 돌아가지 않습니까?
 A. 업무 전담자를 처음부터 2명 지정하고, 만든 사람이 아닌 직원이 절차서만 보고 처리할 수 있는지 시연으로 확인해야 완료로 봅니다. 준공 후 3개월·6개월에 다시 점검합니다.
@@ -212,19 +220,14 @@ def steps(periods, override=None):
 
 
 def exec_page(d):
-    secs = [
-        ("추진 배경", d["bg"]),
-        ("바뀌는 업무 모습", d["change"]),
-        ("대상 업무와 부서", d["fit"]),
-        ("추진 방법", d["steps"] + "\n" + d.get("steps_note", "") + d.get("gate", GATE_TEXT)),
-        ("부서에 남는 것", d.get("left", LEFT_COMMON_ROWS).strip() + "\n" + d["own"].strip()),
-        ("성과 확인 방법", d["measure"] + d.get("measure_common", MEASURE_COMMON) + (BREAKEVEN if d.get("breakeven") else "")),
-        ("부서 협조 사항", d.get("burden", BURDEN)),
-        ("자주 묻는 질문", d["faq"] + d.get("faq_common", FAQ_COMMON)),
-        ("발주 및 계약", d.get("contract", CONTRACT)),
-        ("상담 신청", CONTACT),
-    ]
-    return page(d["title"], d["sub"], d["lead"], secs)
+    code=d['title'].split()[0]
+    unique_outputs='|구분|내용|\n'+d['own'].strip()
+    if 'left' in d:unique_outputs=d['left'].strip()+'\n\n'+unique_outputs
+    secs=[('추진 배경',d['bg']),('바뀌는 업무 모습',d['change']),('대상 업무와 부서',d['fit']),
+          ('추진 방법',d['steps']+'\n'+d.get('steps_note','')),('부서에 남는 것',unique_outputs),
+          ('성과 확인 방법',d['measure']),('자주 묻는 질문',d['faq'])]
+    if code in PRODUCT_EXCEPTIONS:secs.append(('이 상품의 적용 조건',PRODUCT_EXCEPTIONS[code]))
+    return page(d['title'],d['sub'],d['lead'],secs)
 
 
 # =============================================================== AX1
@@ -234,7 +237,7 @@ AX1 = dict(
     sub="반복업무 1건을, 담당자가 예외만 판단하는 업무로 바꿉니다",
     lead="""
 □ 건수는 많고 처리 규칙은 같은 반복업무를, 담당자가 예외만 판단하는 업무로 바꿈
-○ (예시) 월 60건의 민간 보조사업 정산 검토 — 증빙 목록 작성·대조·결과표 초안은 AI가 맡고, 담당자는 부적정 여부 판단과 발송만 담당
+○ (가상 예시) 월 60건의 민간 보조사업 정산 검토 — 증빙 목록 작성·대조·결과표 초안은 AI가 맡고, 담당자는 부적정 여부 판단과 발송만 담당
 ○ 12주 동안 부서의 실제 업무 자료로 설계·시범 적용하고, 후임자가 절차서만 보고 처리할 수 있는 상태로 인계함
 ※ 교육 과정이 아닌 용역(컨설팅)이며, 완료 여부는 수료가 아닌 납품물과 단계별 판정으로 확인함
 """,
@@ -250,7 +253,7 @@ AX1 = dict(
 ○ 부서 차원의 표준 처리 방식으로 정착되지 못하고, 담당자가 바뀌면 원래대로 돌아감
 """,
     change="""
-|처리 단계|현재|바뀐 뒤(예시)|
+|처리 단계|현재|바뀐 뒤(가상 예시)|
 |증빙 확인|영수증·계약서를 한 건씩 열어 목록 작성|AI가 증빙 목록 초안을 작성하고, 판독이 어려운 증빙을 따로 표시|
 |기준 대조|지침과 교부 조건을 옆에 두고 항목별 수기 대조|판단 기준표에 따라 AI가 대조하고, 기준을 벗어난 항목만 표시|
 |결과표 작성|담당자별 서식으로 작성|부서 통일 서식으로 초안 자동 작성|
@@ -296,7 +299,7 @@ AX2 = dict(
     sub="담당자가 바뀌어도, 전입 첫 주부터 업무가 돌아갑니다",
     lead="""
 □ 담당자가 바뀌어도 업무가 멈추지 않도록, 부서의 업무 지식을 문서와 AI 지식비서로 남김
-○ (예시) 전입한 주무관이 "이 경우 보조금 반환 대상인가?"를 물으면, 지식비서가 관련 지침 조항과 과거 판단 사례의 위치를 짚어 답함
+○ (가상 예시) 전입한 주무관이 "이 경우 보조금 반환 대상인가?"를 물으면, 지식비서가 관련 지침 조항과 과거 판단 사례의 위치를 짚어 답함
 ○ 근거를 찾지 못한 질문에는 답하지 않고 '확인 필요'로 표시하여 잘못된 안내를 막음
 ※ 교육 과정이 아닌 용역(컨설팅)이며, 후임자가 인수인계서만으로 업무를 처리하는지 시연으로 확인해야 완료됨
 """,
@@ -310,7 +313,7 @@ AX2 = dict(
 ○ 숙련 직원이 전보되면 부서의 판단 기준도 함께 사라짐
 """,
     change="""
-|상황|현재|바뀐 뒤(예시)|
+|상황|현재|바뀐 뒤(가상 예시)|
 |최신 지침 확인|공유 폴더·메일에서 여러 판을 비교|문서 관리대장에서 최신본과 개정 이력을 바로 확인|
 |과거 판단 사례|전임자 기억 또는 과거 공문 검색|판단 사례 기록에서 유사 사례와 근거를 확인|
 |내부 문의 응대|숙련 직원이 매번 직접 답변|지식비서가 근거 위치를 제시하고, 근거가 없으면 '확인 필요'로 표시|
@@ -358,7 +361,7 @@ AX3 = dict(
     sub="원자료만 바꾸면 보고서가 갱신됩니다",
     lead="""
 □ 매주·매월 반복되는 정기보고를, 원자료만 바꾸면 갱신되는 보고 파일로 바꿈
-○ (예시) 주간 사업 추진 현황 보고 — 시스템에서 내려받은 원자료를 넣으면 표와 증감이 자동 계산되고, 증감 사유 문장은 AI 초안을 담당자가 확인함
+○ (가상 예시) 주간 사업 추진 현황 보고 — 시스템에서 내려받은 원자료를 넣으면 표와 증감이 자동 계산되고, 증감 사유 문장은 AI 초안을 담당자가 확인함
 ○ 다른 직원이 계산을 다시 해 보는 검산 절차를 붙여 숫자 오류를 막음
 ※ 교육 과정이 아닌 용역(컨설팅)이며, 실제 보고 1주기를 새 방식으로 갱신해야 완료됨
 """,
@@ -372,7 +375,7 @@ AX3 = dict(
 ○ 지표의 정의가 문서로 남아 있지 않아 같은 지표를 다르게 계산하는 경우가 생김
 """,
     change="""
-|처리 단계|현재|바뀐 뒤(예시)|
+|처리 단계|현재|바뀐 뒤(가상 예시)|
 |자료 취합|부서·시스템별 자료를 받아 수작업 정리|원자료 파일을 정해진 위치에 넣으면 자료 점검 후 자동 반영|
 |계산|담당자 엑셀에서 수식 수정·복사|지표 정의서에 따른 산식으로 자동 계산|
 |표·서식|매번 서식 맞추기|보고 서식에 자동 반영|
@@ -420,7 +423,7 @@ AX4 = dict(
     sub="직원이 근거를 짚어 답하도록 돕습니다 — 주민 권리에 닿는 업무로, 강화된 절차를 적용합니다",
     lead="""
 □ 같은 문의가 반복되고 안내가 엇갈리는 민원 업무에서, 직원이 근거를 확인하며 답하도록 지원함
-○ (예시) 전화 문의를 받은 직원이 개인정보 없이 조건(연령대·소득 구간 등)만 일반 질문으로 바꿔 넣으면, 해당 기준 조항의 위치와 확인할 사항이 표시됨
+○ (가상 예시) 전화 문의를 받은 직원이 개인정보 없이 조건(연령대·소득 구간 등)만 일반 질문으로 바꿔 넣으면, 해당 기준 조항의 위치와 확인할 사항이 표시됨
 ○ 주민이 직접 쓰는 챗봇은 만들지 않음. 답변은 끝까지 직원이 함
 ※ 교육 과정이 아닌 용역(컨설팅)이며, 다른 실행 컨설팅이나 AX0 진단을 거친 기관에 권함
 """,
@@ -434,7 +437,7 @@ AX4 = dict(
 ○ 주민의 권리와 급부에 닿는 안내이므로, 근거 없는 답과 개인정보 입력을 막는 장치가 먼저 갖춰져야 함
 """,
     change="""
-|상황|현재|바뀐 뒤(예시)|
+|상황|현재|바뀐 뒤(가상 예시)|
 |문의 접수|직원이 기억과 지침을 찾아 응대|조건만 일반 질문으로 바꿔 입력하는 규칙에 따라 근거 위치 확인|
 |기준 확인|여러 지침·공고문을 직접 검색|판단 기준표와 근거 조항 위치를 함께 확인|
 |근거가 불분명할 때|직원 판단으로 안내|'확인 필요'로 표시되어 담당 부서 확인 후 안내|
@@ -656,9 +659,9 @@ def ax0_page(lightweight=False):
 |착수 전에 무엇을 준비해야 하는가|착수 조건(자료 제공 방식, 담당자 지정, AI 환경 등)|
 |당장 할 수 있는 것은 무엇인가|용역 없이 할 수 있는 '내일 바로 할 일' 1~3건|
 """),
-        ("진단 결과서 예시", """
-※ 아래는 가상의 '가온군 복지정책과' 사례임. 기관·인물·수치는 모두 가상이며, 시간 수치는 담당자 진술에 따른 추정임
-|항목|내용(예시)|
+        ("진단 결과서(가상 예시)", """
+※ 가상 예시: '가온군 복지정책과' 사례임. 기관·인물·수치는 모두 가상이며, 시간 수치는 담당자 진술에 따른 추정임
+|항목|내용(가상 예시)|
 |먼저 바꿀 업무(1순위)|민간 보조사업 정산 검토 — 월 60건, 건당 약 1시간 30분(진술). 증빙 대조·결과표 초안을 AI가 맡고 담당자는 판단에 집중|
 |차순위 업무|보조사업 교부 신청서 요건 검토|
 |권고 다음 단계|AX1 업무 재설계·자동화 실행(12주). 7월 정산 집중 시기 전에 정착하도록 3월 착수 권고|
@@ -719,6 +722,11 @@ A. 받지 않는 것이 원칙입니다. 견본은 개인정보를 가린 자료
 ○ 진단 보고서, 과제 정의서(1·2순위), 등급 예비 판정과 시험 결과를 남김
 ※ 교육 과정이 아닌 용역(진단)이며, 상세 일정과 착수 시기는 상담 시 안내"""
         secs=[(t,b) for t,b in secs if t not in ('진행 방법(경량 진단 1주)',)]
+    secs=[(t,b) for t,b in secs if t not in ('발주 및 계약','상담 신청')]
+    if not lightweight:
+        secs=[(t,AX0_BACKGROUND if t=='추진 배경' else AX0_RECOMMENDATION if t=='권고 판단 기준' else b) for t,b in secs]
+        secs.insert(1,('3주 진행안',AX0_SCHEDULE))
+        lead=lead.replace('상세 일정과 착수 시기는 상담 시 안내','주차별 배치는 아래 진행안을 기준으로 협의하여 확정함')
     return page("AX0-S 부서 AI 적용 경량 진단" if lightweight else "AX0 부서 AI 적용 정식 진단", "무엇부터 바꿀지, 1주 만에 정합니다" if lightweight else "AI 적용 과제를 정밀하게 살펴봅니다 — 정식 3주", lead, secs)
 
 
@@ -731,15 +739,6 @@ def line_page():
 ○ 실행 컨설팅은 부서 업무 1건을 골라, 담당자가 바뀌어도 그대로 운영되는 상태까지 부서와 함께 바꿈
 ○ 결과는 수료증이 아니라 운영 중인 업무 흐름, 결재된 절차서, 도입 전후 측정 자료로 남음
 """
-    links = "\n".join(f'<a href="{f}">{n}</a>' for f, n in [
-        ("ax0-s.html", "AX0-S 부서 AI 적용 경량 진단(1주)"),
-        ("AX0_부서AI적용진단_안내.html", "AX0 부서 AI 적용 정식 진단(3주)"),
-        (AX1["file"], "AX1 업무 재설계·자동화 실행(12주)"),
-        (AX2["file"], "AX2 지식관리·인수인계 체계 구축(10주)"),
-        (AX3["file"], "AX3 정기보고 자동화 구축(8주 내외)"),
-        (AX4["file"], "AX4 민원 응대 보조 실행(12주, 강화 절차)"),
-        (AX5["file"], "AX5 AI 도입 발주·검수 자문(8주)"),
-        (AXS["file"], "AX-S 정착 업무 확산 패키지(8주)")])
     secs = [
         ("추진 배경", """
 □ AI 활용이 교육 이후 현업 적용 단계에서 멈추고 있음
@@ -760,48 +759,6 @@ def line_page():
 |성과 확인|실습 산출물, 오류 수정·재시험과 수행 변화 확인(과정별 방식 적용)|도입 전후 처리시간 측정, 후임자 시연|
 ※ 계약 규모와 예산 과목, 다음 연도 예산 반영 시점은 상담에서 안내합니다.
 """),
-        ("부서에 남는 것", LEFT_COMMON_ROWS + """
-□ 업무 방식이 개인이 아닌 부서에 남음
-○ 만든 사람이 아닌 직원이 절차서만 보고 처리할 수 있는지 확인한 뒤에야 완료로 봄
-○ 준공 후 3·6개월에 다시 점검하여 실제로 계속 쓰이는지 확인함
-"""),
-        ("상품 구성", """
-|구분|상품|기간|부서에 남는 것|
-|진단|AX0-S 부서 AI 적용 경량 진단|1주|후보 업무 평가, 우선순위, 권고|
-|진단|AX0 부서 AI 적용 정식 진단|3주|업무 선정 결과, 과제 정의서, 등급 예비 판정|
-|실행|AX1 업무 재설계·자동화 실행|12주|운영 중인 업무 흐름, 절차서, 인수인계서|
-|실행|AX2 지식관리·인수인계 체계 구축|10주|문서 관리대장, 근거 기반 지식비서, 인수인계서|
-|실행|AX3 정기보고 자동화 구축|8주 내외|갱신되는 보고 파일, 지표 정의서, 갱신 절차서|
-|실행|AX4 민원 응대 보조 실행|12주|변환 규칙, 응대 보조 도구, 주민 안내문, 절차서|
-|자문|AX5 AI 도입 발주·검수 자문|8주|요구사항·합격 기준서, 검수 시나리오, 사업비 근거|
-|확산|AX-S 정착 업무 확산 패키지|8주|이식된 업무 흐름, 절차서, 등록 문서|
-※ 계약 규모와 예산 과목, 다음 연도 예산 반영 시점은 상담에서 안내합니다.
-"""),
-        ("추진 방법", """
-|단계|주요 내용|부서 확인(승인)|
-|착수|활용 자료의 보안 등급 분류, AI 환경 결정, 업무 전담자(정·부) 지정|착수 조건 확인|
-|진단·과제 확정|업무 분석, 도입 전 처리시간 측정, 위험 수준 판단, 실제 자료 시험|과제 확정|
-|설계|업무 흐름, AI 작업 지시문·판단 기준표, 검증용 사례와 합격 기준, 대체 절차|설계 확인(중간보고)|
-|구축·실무 연수|구축, 시험·보완, 실무 연수, 전담자 단독 처리|시범 적용 착수 승인|
-|현업 시범 적용|실제 업무 4주 적용, 적용 후 측정, 타 부서 직원 검토|운영 전환 승인|
-|정착·인계|절차서·인수인계서 확정, 도구 등록, 부서 시연회|준공 검사|
-|사후 점검|준공 후 3·6개월 원격 점검|무상 사후지원|
-※ 상품마다 단계별 기간과 주민 권리에 닿는 업무의 강화 절차가 다름. 진단 상품은 착수·진단 단계만 진행함
-""" + GATE_TEXT),
-        ("지키는 원칙", """
-□ 효과를 부풀리지 않음
-○ 수치를 미리 약속하지 않고, 도입 전후를 같은 방법으로 측정한 값만 보고함
-○ 시간이 오히려 늘어난 경우도 그대로 보고함
-□ 맞지 않으면 멈춤
-○ 무리한 구축보다 '검토를 거쳐 도입하지 않기로 한 결정'이 기관에 더 이로움
-□ 위험이 클수록 절차를 더함
-○ 주민 권리에 닿는 업무는 법무·개인정보 검토, 근거 없는 답 보류 규칙, 내부 시범 적용을 거침
-□ 특정 제품을 팔지 않음
-○ 기관이 이미 쓸 수 있는 범정부 공통 서비스·시도 AI 플랫폼을 우선 활용함
-○ 수행자는 AI 도구 판매와 이어지는 구축 사업에 참여하지 않음
-□ 진단과 실행을 나누어 발주함
-○ AX0(진단)과 AX1~AX5(실행·자문)는 목적과 납품물이 다른 별개 과업이며, 한 업무를 단계별로 쪼개 발주하지 않음
-"""),
         ("역량진단과의 관계", """
 □ 무상 역량진단으로 담당자 개인의 AI 활용 수준을 먼저 확인할 수 있음
 |구분|역량진단(무상)|실행 컨설팅|
@@ -819,10 +776,172 @@ def line_page():
 □ 바꿀 업무가 이미 정해져 있으면 해당 실행 상품으로 바로 상담함
 □ 주민이 직접 쓰는 서비스나 시스템 구축이 필요하면 정보화사업으로 안내하고, 발주·검수는 AX5로 지원함
 □ 정착된 업무는 AX-S로 다른 부서·다른 시·군에 확산함
-"""),
-        ("상담 신청", CONTACT),
+""")
     ]
-    return page("AI 업무혁신 실행 컨설팅", "부서 업무 1건을, 담당자가 바뀌어도 운영되는 상태까지 바꿉니다", lead, secs, nav=False)
+    return page("AI 업무혁신 실행 컨설팅", "부서 업무 1건을, 담당자가 바뀌어도 운영되는 상태까지 바꿉니다", lead, central_sections(secs), nav=False)
+
+
+# Editorial additions use existing source stages. No new operating commitments are introduced.
+BURDEN_FACTS={
+ 'AX0-S':'업무 목록 조사표 약 30분, 반나절 현장 진단과 결과 확인',
+ 'AX0':'업무 목록·개인정보를 가린 실제 자료 제공, 시험·예비 측정과 결과 확인',
+ 'AX1':'업무 전담자 정·부 2명 지정, 단계별 확인과 시범 적용 참여',
+ 'AX2':'업무 전담자 정·부 2명 지정, 근거 문서 제공과 후임 역할 시연',
+ 'AX3':'원자료·보고 서식 제공, 업무 전담자 정·부 2명 지정과 보고 갱신·검산 참여',
+ 'AX4':'업무 전담자 정·부 2명 지정, 법무·개인정보 검토와 직원 내부 시범 적용',
+ 'AX5':'사업 일정·자료 제공, 정보화·계약 담당 협의와 검수 참여',
+ 'AX-S':'원 업무 자료·원 기관 동의 확인, 업무 전담자 정·부 2명 지정과 시범 적용',
+}
+AX0_BACKGROUND='''
+□ 실행 컨설팅 발주 전에 대상 업무와 적용 범위를 확정해야 함
+○ 업무 목록 평가만으로는 실제 자료의 예외와 기관 AI 환경의 제약을 확인하기 어려움
+○ 실제 자료 소규모 시험과 도입 전 처리시간 예비 측정으로 수행 범위를 구체화함
+□ 과업지시서에 담을 조건과 확인 근거가 필요함
+○ 위험 수준과 자료 보안 등급을 예비 판정하고, 과제 정의서와 시험 결과를 남김
+○ 실행 컨설팅·추가 진단·교육·보류 중 적합한 다음 단계와 착수 조건을 정함
+'''
+AX0_SCHEDULE='''
+|주차|기존 단계|진행 내용|부서 확인|
+|1주차|착수·범위 확인|업무 목록·면담, 자료 보안 등급·사용 AI 환경 확인, 시험할 후보 업무와 자료 범위 정리|업무 목록과 자료 제공 조건 확인|
+|2주차|진단·시험|업무 단계 분석, 실제 자료 소규모 시험, 도입 전 처리시간 예비 측정, 위험 수준 예비 검토|시험 자료와 결과 확인|
+|3주차|과제 확정·결과 정리|시험·측정 결과 대조, 과제 정의서와 등급 예비 판정 정리, 다음 단계·착수 조건 권고|진단 보고서·과제 정의서·시험 결과 확인|
+※ 기존 착수·진단 단계를 3주로 풀어 쓴 진행안입니다. 주차별 배치는 기관의 자료 준비와 일정 협의로 확정합니다.
+'''
+AX0_RECOMMENDATION='''
+□ 시험 결과와 기관 여건을 근거로 다음 단계를 권고함
+○ 실제 자료 시험, 처리시간 예비 측정, 위험·자료 보안 등급 예비 판정을 함께 검토함
+○ 과제 정의서에 적용 범위·착수 조건과 추가 확인 사항을 남김
+○ 실행 컨설팅·추가 진단·교육·보류 중 권고와 이유를 진단 보고서에 적음
+○ 특정 AI 제품을 추천하지 않으며, 후속 사업 수행자 선정에 우선권을 주지 않음
+'''
+AX2['steps']=AX2['steps'].replace(STEP_ROWS['구축·실무 연수'],'문서 관리대장 정비·지식비서 구성, 근거 문서와 시험 질문으로 보완, 업무 전담자 단독 처리 확인|시범 적용 착수 승인')
+AX2['measure']=AX2['measure'].replace('후임 역할을 맡은 직원이 인수인계서만 보고 업무를 처리해 낼 수 있는지(시연)','후임 역할을 맡은 직원이 인수인계서만 보고 업무를 처리해 낼 수 있는지 시연으로 확인함').replace('지식비서 답변이 정확한 근거를 제시하는지(답변 표본 검수)','지식비서 답변이 정확한 근거를 제시하는지 답변 표본 검수로 확인함')
+AX3['steps']=AX3['steps'].replace(STEP_ROWS['진단·과제 확정'],'보고 원자료·지표·산식과 업무 단계를 분석, 기존 보고 1주기 작성 시간 확인, 실제 보고 자료로 취합·계산·갱신 시험|보고 범위와 지표 확정').replace(STEP_ROWS['설계'],'자료 연계 대응표, 자료 점검 규칙, 지표 정의·산식 명세, 보고 서식, 기존 보고와 대조할 검산 기준, 갱신 실패 시 대체 절차|설계 확인(중간보고)')
+AX3['steps']=AX3['steps'].replace(STEP_ROWS['구축·실무 연수'],'지표 산식·자동 취합·보고 서식 구축, 실제 보고 자료 갱신과 독립 검산 시험·보완, 실무 연수|시범 적용 착수 승인')
+AX3['steps_note']='※ 준비·구축·인계 6주에 실제 보고 1주기(주간·월간 등)를 더해 편성합니다. 기존 단계의 합을 풀어 쓴 설명이며, 달력상 기간은 보고 주기와 실제 갱신 일정에 맞춰 협의합니다. 준공 후 3개월 점검에서 2주기째 갱신까지 확인합니다.'
+AX3['measure_common']=''
+AX5['steps_note']='※ 투입 기간은 8주입니다. 발주 준비 5주(착수 1주·진단 2주·설계 2주), 검수 지원 2주, 정리 1주를 기존 단계에서 합산했습니다. 검수 지원은 공급자의 개발·납품 후 실제 검수 일정에 맞춰 나누어 수행하므로, 착수부터 종료까지의 달력상 기간과 투입 기간은 다릅니다.'
+AXS['change']=AXS['change'].replace('|기간|10~12주|8주|','|기간|대상 상품의 단계별 일정|8주|')
+AX4['measure']='''
+□ 운영 전환 판단 기준
+○ 답변 표본 검수에서 안내 오류 건수가 설계 단계에서 합의한 합격 기준 이내인지 확인함
+○ 답변의 근거 위치 표시 비율이 합의한 합격 기준 이상인지 확인함
+○ 개인정보가 입력되지 않았는지 점검하고, 미입력을 운영 전환 판단에 반영함
+○ 응대 시간은 보조 지표로 기록함
+※ 합격 기준의 구체적인 값은 업무와 시험 자료에 맞춰 설계 단계에서 확정하며, 여기서 임의의 수치를 정하지 않습니다.
+'''
+PRODUCT_EXCEPTIONS={
+ 'AX2':'○ 기관 AI 환경과 근거 문서에 맞춰 지식비서를 구성하며, 성과의 주 기준은 후임 역할 시연과 답변 근거 확인입니다. 내부 질의 처리시간은 보조 지표입니다.',
+ 'AX3':'○ 성과 측정 단위는 실제 보고 1주기 작성·갱신 시간입니다. 자료 취합·계산·검산과 AI 초안 확인·수정 시간을 포함하며, 같은 보고 주기를 도입 전후에 비교합니다.',
+ 'AX4':'○ 법무·개인정보 담당 부서의 검토와 직원 내부 시범 적용을 거칩니다. 주민에게 직접 노출하는 서비스는 이 상품의 범위에 포함하지 않습니다.',
+ 'AX5':'○ 정산은 준공 검사로 마무리하고, 검수 후 1회 점검을 무상 사후지원으로 진행합니다. 수행자는 자문 대상 사업의 공급자로 참여하지 않습니다. 처리시간 절감이 아닌 발주·검수 문서의 완결성으로 완료를 판단합니다.',
+ 'AX-S':'○ 옮겨 올 원 업무가 정해진 확산 상품이므로 차순위 업무 변경 규칙을 적용하지 않습니다. 원 업무와의 차이가 커 적용하기 어렵다면 대안을 권고하고, 범위 조정 또는 중단 여부를 협의합니다.',
+}
+
+DIAG_CONTRACT='''
+□ 진단 상품의 발주·수행과 보안
+○ 계약 방식은 기관 계약부서에서 판단하며, 상담 후 과업지시서(안)와 산출내역서를 제공함
+○ 책임 컨설턴트가 직접 수행하며, 착수 시 보안 서약서를 제출함
+○ 과업 종료 후 받은 자료는 반납 또는 파기하고 확인서를 제출함
+○ 진단 결과서는 기관에 귀속되며, 후속 사업 여부와 수행자는 기관이 별도로 정함
+'''
+REPORT_MEASURE='''
+□ AX3는 보고 1주기 작성·갱신 시간을 비교함
+○ 같은 보고의 도입 전후 작성·갱신 시간을 비교하고, 취합·계산·검산과 AI 초안 확인·수정 시간을 모두 포함함
+○ 독립 검산 결과와 보고 오류를 함께 기록하며, 시간이 늘어난 경우도 그대로 보고함
+○ 용역비 대비 효과는 해당 보고의 반복 주기를 기준으로 검토함
+'''
+
+def render_sections(records,web):
+    return ''.join(section(title,md(text,web)) for title,text in records)
+
+def burden_for(code):
+    result=BURDEN
+    if code in ('AX2','AX3','AX-S',None):
+        result=result.replace('건별 시작·종료 시각','상품별 측정 단위의 시작·종료 시각')
+        result=result.replace('도입 전과 시범 적용 후 처리시간 기록',{'AX2':'후임 역할 시연·답변 근거 확인 참여, 내부 질의 처리시간 보조 기록','AX3':'도입 전후 보고 1주기 작성·갱신 시간과 검산 결과 기록','AX-S':'원 업무의 운영 전환 기준과 같은 단위로 확인 결과 기록',None:'상품별 기준에 따른 시연·검수·시간 등 확인 결과 기록'}[code])
+    return result
+
+def faq_for(code):
+    result=FAQ_COMMON
+    if code in ('AX-S',None):result=result.replace('차순위 업무로 바꾸거나, 그 단계에서 멈추고 그때까지의 결과물로 정산합니다.','적용할 수 없는 경우에는 그 단계에서 멈추고 그때까지의 결과물로 정산합니다. 차순위 변경은 AX1·AX2·AX3에만 적용하며, AX-S는 원 업무의 적합성을 확인합니다.' if code is None else '원 업무가 맞지 않으면 대안을 권고하고, 범위 조정 또는 중단 여부를 협의합니다.')
+    return result
+
+def common_sections(code=None):
+    gate='\n'.join(x for x in GATE_TEXT.strip().splitlines() if '1순위' not in x and '과업지시서에 대상 업무' not in x)
+    alternate='○ AX1·AX2·AX3은 1순위 업무가 맞지 않으면 차순위 업무로 1회 변경하며, 과업지시서에 대상 업무를 1순위 또는 차순위로 기재합니다.'
+    guarantee='○ 다음 공통 구축 절차·부서 협조·준공 후 지원은 AX1·AX2·AX3·AX4·AX-S에 적용합니다. 진단(AX0-S·AX0)과 자문(AX5)은 각 상품의 고유 단계와 별도 조건을 따릅니다.'
+    if code in ('AX0-S','AX0'):return [('진단 상품의 공통 조건',DIAG_CONTRACT)]
+    if code=='AX5':return [('판정과 기록',AX5['gate']),('부서 협조 사항',AX5['burden']),('발주·계약과 수행 체계',AX5['contract'])]
+    if code:
+        records=[('판정·멈춤 원칙',gate+('\n'+alternate if code in ('AX1','AX2','AX3') else '')),('부서에 남는 공통 자료',LEFT_COMMON_ROWS)]
+        if code=='AX1':records.append(('성과 측정과 용역비 대비 효과',MEASURE_COMMON+BREAKEVEN))
+        elif code=='AX3':records.append(('보고 주기별 성과 측정',REPORT_MEASURE+BREAKEVEN_REPORT))
+        else:records.append(('성과 확인의 적용 범위',MEASURE_SCOPE[code]))
+        return records+[('부서 협조 사항',burden_for(code)),('공통 질문',faq_for(code)),('발주·계약과 수행 체계',CONTRACT)]
+    return [('적용 범위',guarantee+'\n○ 기관이 이미 쓸 수 있는 범정부 공통 서비스·시도 AI 플랫폼을 우선 활용합니다.\n○ AX0 진단과 AX1~AX5 실행·자문은 목적과 납품물이 다른 별개 과업이며, 한 업무를 단계별로 쪼개 발주하지 않습니다.'),('단계별 판정·멈춤 원칙',gate+'\n'+alternate+'\n○ AX-S는 정해진 원 업무의 적합성을 확인하며, AX5는 발주·검수 문서와 판정 기록으로 완료를 확인합니다.'),('부서에 남는 공통 자료',LEFT_COMMON_ROWS),('AX1의 처리시간 측정',MEASURE_COMMON+BREAKEVEN),('AX2·AX3·AX4·AX-S의 측정 단위',REPORT_MEASURE+'\n'+MEASURE_SCOPE['AX2']+'\n'+MEASURE_SCOPE['AX4']+'\n'+MEASURE_SCOPE['AX-S']),('부서 협조 사항',burden_for(None)),('공통 질문',faq_for(None)),('발주·계약과 수행 체계',CONTRACT),('진단 상품의 별도 조건',DIAG_CONTRACT),('AX5의 별도 조건',AX5['burden']+'\n'+PRODUCT_EXCEPTIONS['AX5']),('수행 기관 연락처',CONTACT)]
+
+BREAKEVEN_REPORT='○ 용역비 대비 효과도 해당 보고의 반복 주기와 도입 전후 갱신 시간을 기준으로 검토합니다.'
+MEASURE_SCOPE={
+ 'AX2':'○ AX2는 후임 역할 직원의 시연, 답변의 근거 정확도와 근거 없는 질문의 답변 보류 여부를 우선 확인합니다. 내부 질의 처리시간은 보조 지표이며, 처리시간 절감만으로 완료를 판단하지 않습니다.',
+ 'AX4':'○ AX4는 안내 오류, 근거 위치 표시와 개인정보 미입력을 운영 전환 판단에 반영합니다. 응대 시간은 보조 지표입니다.',
+ 'AX-S':'○ AX-S는 원 업무의 운영 전환 기준과 같은 측정 단위를 적용합니다. 원 업무가 정기보고라면 보고 주기로 비교하며, 공통 처리 건수를 일괄 적용하지 않습니다.',
+}
+
+def common_html(code,web):
+    ident='common-principles' if web else 'print-common-principles'
+    return '<section class="common-hub" id="'+ident+'"><h2>공통 진행 원칙'+(' · 전체 인쇄 부록' if code else '')+'</h2>'+render_sections(common_sections(code),web)+'</section>'
+
+def central_sections(records):
+    excluded={'부서에 남는 것','상품 구성','추진 방법','지키는 원칙','상담 신청'}
+    kept=[(title,text) for title,text in records if title not in excluded]
+    # The comparison no longer implies the same calendar period or follow-up for every product.
+    kept=[(title,text.replace('진단 1~3주, 실행 8~12주, 준공 후 3·6개월 점검','진단 1~3주. 실행 기간·준공 후 점검은 상품별 안내')) for title,text in kept]
+    rows=[('구분','상품','기간','부서에 남는 것')]
+    for code,item in PRODUCTS.items():rows.append(('진단' if code in ('AX0-S','AX0') else '자문' if code=='AX5' else '확산' if code=='AX-S' else '실행',code+' '+item[0],item[2],item[3]))
+    product_table='\n'.join('|'+('|'.join(row))+'|' for row in rows)
+    kept.insert(2,('상품 구성',product_table))
+    return kept
+
+def situation_entry():
+    choices=[('정산·접수 검토가 반복됩니다','AX1 · 업무 재설계·자동화 실행','ax1.html'),('자료 취합과 정기보고 작성에 시간이 듭니다','AX3 · 정기보고 자동화','ax3.html'),('인사 때마다 업무 인수인계가 막힙니다','AX2 · 지식관리·인수인계','ax2.html'),('무엇부터 바꿀지 모르겠습니다','AX0-S · 부서 AI 적용 경량 진단','ax0-s.html')]
+    body=table([('지금 부서의 상황','확인할 상품'),*[(a,b) for a,b,_ in choices]],'situation-table')
+    for situation,label,url in choices:body=body.replace('<td class="cell-text">'+e(label)+'</td>','<td class="cell-text"><a href="'+url+'">'+e(label)+' →</a></td>',1)
+    return '<section class="consulting-situation" aria-labelledby="situation-heading"><h2 id="situation-heading">우리 부서는 어디서 시작하면 될까요?</h2>'+body+'</section>'
+
+
+def start_guidance(code):
+    if code is None:return ''
+    choices={
+      'AX0-S':None,
+      'AX0':('발주 전에 대상 업무를 확정하려면 정식 진단을 검토하세요','실제 자료 시험·예비 측정·위험 검토로 과제와 범위를 정합니다.','상담 신청','#consulting-contact'),
+      'AX1':('정산·접수 검토처럼 바꿀 업무가 정해져 있나요?','대상 업무와 현재 처리 방식을 알려 주세요.','상담 신청','#consulting-contact'),
+      'AX2':('지침·서식은 있지만 인수인계가 어렵나요?','근거 문서와 기관 AI 환경을 함께 확인합니다.','상담 신청','#consulting-contact'),
+      'AX3':('자동화할 보고와 원자료가 정해져 있나요?','주간·월간 등 보고 주기와 갱신 일정을 먼저 확인합니다.','상담 신청','#consulting-contact'),
+      'AX4':('민원 응대 보조는 강화된 검토가 필요합니다','첫 과제로 권하지 않으며, 기존 진단·실행 경험과 자료 조건을 확인합니다.','정식 진단 안내','ax0.html'),
+      'AX5':('도입 사업이 이미 정해져 있다면 바로 상담하세요','발주 준비와 실제 검수 일정을 함께 알려 주세요.','상담 신청','#consulting-contact'),
+      'AX-S':('옮겨 올 원 업무의 정착 상태를 먼저 확인하세요','준공 후 3개월 점검과 원 기관 동의 조건을 확인합니다.','상담 신청','#consulting-contact')}
+    item=choices[code]
+    if not item:return ''
+    heading,description,label,url=item
+    return '<aside class="start-callout"><strong>'+e(heading)+'</strong><p>'+e(description)+'</p><a class="button" href="'+url+'">'+e(label)+' →</a></aside>'
+
+def operator_placeholders(code=None):
+    import json
+    path=Path(__file__).resolve().parents[2]/'content-review/consulting-operator-slots-20261211.json'
+    slots=json.loads(path.read_text(encoding='utf-8'))['slots']
+    out=[]
+    for slot in slots:
+        if code not in slot['pages']:continue
+        # Placeholder content never becomes public simply by toggling a flag.
+        values=[slot['body'],*slot.get('values',[]),*[cell for rows in slot.get('tables',[]) for row in rows[1:] for cell in row]]
+        ready=slot['approved'] is True and all(v and '운영자 확인 후 게시' not in v for v in values)
+        detail=slot['body']+'\n'+('\n'.join(slot.get('fields',[])))
+        tables=slot.get('tables',[])
+        skeleton=''.join(table(rows) for rows in tables)
+        if ready:out.append(section(slot['title'],md(detail,True)+skeleton))
+        else:out.append('<template data-operator-slot="'+e(slot['id'])+'"><h2>'+e(slot['title'])+'</h2><p>'+e(slot['body'])+'</p>'+''.join('<p>'+e(field)+': 운영자 확인 후 게시</p>' for field in slot.get('fields',[]))+'</template>')
+    return ''.join(out)
 
 
 # 사이트 배포용 파일명(영문, 주소: /ai-administrative-innovation/consulting/)
@@ -845,5 +964,9 @@ def main():
     for d in EXEC: pages[DEPLOY_NAMES[d['file']]]=exec_page(d)
     for name,h in pages.items():
         (args.deploy/name).write_text(deploy_html(h),encoding='utf-8')
+    import shutil
+    style=Path(__file__).resolve().parents[3]/'consulting/consulting.css'
+    target=args.deploy/'consulting.css'
+    if style.resolve()!=target.resolve():shutil.copyfile(style,target)
     print('컨설팅 9쪽 생성:',args.deploy)
 if __name__=='__main__': main()
