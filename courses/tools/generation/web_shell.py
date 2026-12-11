@@ -1,5 +1,5 @@
 from html import escape as e
-VER="editorial-followup-20261211"
+VER="practice-followup-20261211"
 def section(title,body,*args):
     return f'<section class="content-section"><div class="section-top"><h2>{e(title)}</h2></div><div class="prose">{body}</div></section>'
 def p(s): return f'<p>{e(s)}</p>'
@@ -26,7 +26,7 @@ def header(area,contact_anchor=None):
     ax='./' if area=='consulting' else '../consulting/'
     contact='<a class="nav-contact" href="'+e(contact_anchor)+'">상담 신청</a>' if contact_anchor else '<a class="nav-contact" href="https://happybrain.ai.kr/contact/" target="_blank" rel="noopener">상담 신청 ↗</a>'
     if contact_anchor is False:contact=''
-    return f'<header class="top"><a class="brand" href="{c}"><img src="{c}assets/kai-logo.png" alt="한국공공자치연구원"><span>AI행정혁신연구소<small>교육·컨설팅 안내</small></span></a><nav aria-label="주 메뉴"><a href="{c}" aria-label="교육·컨설팅 안내"><span class="nav-full">교육·컨설팅 안내</span><span class="nav-compact" aria-hidden="true">교육·컨설팅 안내</span></a><a href="{ax}">실행 컨설팅</a>{contact}<a href="{c}units.html">유닛 카탈로그</a><a href="../learning/">러닝 허브</a><a href="https://happybrain.ai.kr/">공식 홈페이지 ↗</a></nav></header>'
+    return f'<header class="top"><a class="brand" href="{c}"><img src="{c}assets/kai-logo.png" alt="한국공공자치연구원"><span>AI행정혁신연구소<small>교육·컨설팅 안내</small></span></a><nav aria-label="주 메뉴"><a href="{c}" aria-label="교육·컨설팅 안내"><span class="nav-full">교육·컨설팅 안내</span><span class="nav-compact" aria-hidden="true">교육·컨설팅 안내</span></a><a href="{ax}">실행 컨설팅</a>{contact}<a href="../learning/">러닝 허브</a><a href="https://happybrain.ai.kr/">공식 홈페이지 ↗</a></nav></header>'
 def footer(contact_anchor=None):
     contact='<a href="'+e(contact_anchor)+'">상담 신청</a>' if contact_anchor else '<a href="https://happybrain.ai.kr/contact/" target="_blank" rel="noopener">상담 신청 ↗</a>'
     if contact_anchor is False:contact=''
@@ -34,7 +34,7 @@ def footer(contact_anchor=None):
 def shell(title,content,area='consulting',styles=(),contact_anchor=None,scripts=()):
     c='../courses/' if area=='consulting' else './'
     extra=''.join(f'<link rel="stylesheet" href="{e(url)}">' for url in styles)
-    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+f'<title>{e(title)} | AI행정혁신연구소</title><link rel="stylesheet" href="{c}style.css?v=mobile-tables-20261204"><link rel="stylesheet" href="{c}site-ui.css?v={VER}"><link rel="stylesheet" href="{c}table-layout.css?v={VER}">{extra}</head><body>'+header(area,contact_anchor)+'<main class="wrap web-document">'+content+'</main>'+footer(contact_anchor)+f'<script src="{c}document-ui.js?v={VER}"></script><script src="{c}inquiry-ui.js?v={VER}"></script>'+''.join(f'<script src="{e(url)}"></script>' for url in scripts)+f'<script src="{c}config.js?v=portal-cms-20261211"></script><script src="{c}shared.js?v=portal-cms-20261211"></script><script src="{c}portal-core.js?v=portal-cms-20261211"></script><script src="{c}portal-runtime.js?v=portal-cms-20261211"></script>'+'</body></html>'
+    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+f'<title>{e(title)} | AI행정혁신연구소</title><link rel="stylesheet" href="{c}style.css?v=mobile-tables-20261204"><link rel="stylesheet" href="{c}site-ui.css?v={VER}"><link rel="stylesheet" href="{c}table-layout.css?v={VER}">{extra}</head><body>'+header(area,contact_anchor)+'<main class="wrap web-document">'+content+'</main>'+footer(contact_anchor)+f'<script src="{c}document-ui.js?v={VER}"></script><script src="{c}inquiry-ui.js?v={VER}"></script>'+''.join(f'<script src="{e(url)}"></script>' for url in scripts)+f'<script src="{c}config.js?v=practice-followup-20261211"></script><script src="{c}shared.js?v=practice-followup-20261211"></script><script src="{c}portal-core.js?v=practice-followup-20261211"></script><script src="{c}data/practice-update.js?v=practice-followup-20261211"></script><script src="{c}editorial-update.js?v=practice-followup-20261211"></script><script src="{c}portal-runtime.js?v=practice-followup-20261211"></script>'+'</body></html>'
 
 
 def consultation(title, code, filename,direct_first=False):

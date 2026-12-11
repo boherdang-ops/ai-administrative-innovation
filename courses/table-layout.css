@@ -20,3 +20,7 @@
 .table-scroll{overflow-x:auto;margin:20px 0;max-width:100%}.table-scroll-hint{display:none}.table-note{font-size:14px;color:#40536b;margin:12px 0}
 @media screen and (max-width:800px){.table-scroll-hint,.prose .table-scroll-hint{display:block;margin:16px 0 6px;font-size:13px;line-height:1.5;color:#40536b}.table-scroll-hint+.table-scroll{margin-top:6px}.mobile-wide-table{min-width:720px}.data-table.overview-table{min-width:0}.data-table td,.data-table th{padding:10px 12px}}
 @media print{.data-table{font-size:9pt;line-height:1.55;border:1pt solid #667085;min-width:0!important}.data-table td,.data-table th{border:.7pt solid #667085;padding:6pt 7pt;color:#111}.data-table thead th{background:#eef0f3;border-bottom:1.2pt solid #344054;font-weight:700;print-color-adjust:exact;-webkit-print-color-adjust:exact}.data-table.overview-table th[scope=row]{background:#eef0f3;print-color-adjust:exact;-webkit-print-color-adjust:exact}.data-table tr{break-inside:avoid}.data-table thead{display:table-header-group}.table-scroll{overflow:visible}.table-scroll-hint{display:none!important}.table-note{font-size:9pt;color:#111}}
+
+/* Four-column job-practice curriculum uses content-based short columns. */
+.data-table.curriculum-table col.col-code{width:5em}.data-table.curriculum-table col.col-time{width:5.5em}.data-table.curriculum-table col[data-col="1"]{width:32%}.data-table.curriculum-table td:nth-child(3){padding-left:1.4em}
+@media print{.data-table.curriculum-table td:nth-child(3){padding-left:10pt}}

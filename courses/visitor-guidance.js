@@ -20,7 +20,7 @@ function preparationHTML(courseId){
    '<strong>사용 계정</strong> 교육에 사용할 개인 또는 기관 계정을 준비하고 로그인 가능 여부를 확인합니다.',
    '<strong>파일 저장</strong> 실습 파일 저장 위치와 사용 가능한 저장 방식을 기관 기준에 맞춰 미리 정합니다.',
    '<strong>교육 전 사전 점검</strong> 실제 사용할 기기에서 서비스 접속·로그인·파일 저장을 점검하고, 아래 과정별 준비 조건도 함께 확인합니다.']
-  .map(line=>'<li>'+line+'</li>').join('')+'</ul></aside>';
+  .map(line=>'<li>'+line+'</li>').join('')+(courseId==='P2'?'<li><strong>엑셀 자동 취합 기능</strong> 실습 PC의 엑셀에서 파워 쿼리(자동 취합 기능)를 쓸 수 있어야 합니다. 교육 전 사전 점검에서 함께 확인합니다.</li>':courseId==='P4'?'<li><strong>저장형 AI 도우미·브라우저</strong> 교육에 쓸 AI 서비스에서 자료와 지침을 저장해 두는 기능을 쓸 수 있어야 합니다. 모든 실습 PC에서 브라우저로 도구를 여는지 교육 전 사전 점검에서 확인합니다.</li>':'')+'</ul></aside>';
 }
 window.CourseVisitor={directionParticle,listingText,preparationHTML};
 })();
