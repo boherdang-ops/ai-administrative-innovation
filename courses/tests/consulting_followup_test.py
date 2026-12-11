@@ -21,22 +21,35 @@ class ConsultingEditorialTests(unittest.TestCase):
         for noun in ['책임','후임','모임','다음','도움']:
             self.assertEqual(m.web_sentence(noun),noun)
     def test_publication_gate_applies_to_all_renderers(self):
-        self.assertEqual(set(m.PUBLIC_PRODUCTS),{'AX0-S','AX1','AX2','AX3'})
-        self.assertEqual(m.PUBLICATION['AX2']['status'],'conditional')
-        for item in [m.AX4,m.AX5,m.AXS]:
+        self.assertEqual(set(m.PUBLIC_PRODUCTS),{'AX0-S','AX1'})
+        self.assertEqual(m.PUBLICATION['AX2']['status'],'inactive')
+        self.assertEqual(m.PUBLICATION['AX3']['status'],'inactive')
+        for item in [m.AX2,m.AX3,m.AX4,m.AX5,m.AXS]:
             html=m.exec_page(item)
             self.assertIn('이 안내는 현재 운영하지 않습니다',html)
             self.assertNotIn('data-print-summary',html)
             self.assertNotIn('준비 중',html)
         self.assertIn('이 안내는 현재 운영하지 않습니다',m.ax0_page(False))
-    def test_remaining_periods_and_conditional_scope(self):
-        html=m.exec_page(m.AX3)
-        self.assertIn('6주 + 보고 1주기',html)
-        for old in ['5~10건','20~50건','10~20건','기존 단계의 합']:self.assertNotIn(old,html)
-        self.assertIn(m.AX2_CONDITION,m.exec_page(m.AX2))
-        self.assertIn(m.AX2_CONDITION,m.line_page())
-        self.assertIn(m.AX1_SCOPE,m.exec_page(m.AX1))
-        self.assertIn(m.AX1_SCOPE,m.ax0_page(True))
+    def test_names_report_principles_and_recommendations(self):
+        html=m.exec_page(m.AX1)
+        self.assertIn('<h1>업무 AI 전환 실행</h1>',html)
+        self.assertIn('12주',html)
+        self.assertIn('실제 보고 1주기 작성·갱신 시간',html)
+        self.assertIn('독립 검산',html)
+        for question in ['원자료 형식이 가끔 바뀌면 어떻게 됩니까?','숫자를 AI가 계산합니까?']:self.assertIn(question,html)
+        self.assertIn(m.AX1_SCOPE,html)
+        self.assertIn('정기보고 자동화는 업무 AI 전환 실행에서 진행합니다',m.exec_page(m.AX3))
+        self.assertNotIn('6주 + 보고 1주기',html)
+        diagnostic=m.ax0_page(True)
+        self.assertIn('<h1>부서 AI 적용 진단</h1>',diagnostic)
+        self.assertNotIn('주간보고(월 4건',diagnostic)
+        self.assertIn('가상 예시',diagnostic)
+        self.assertEqual(diagnostic.count(m.DIAG_RECOMMENDATION),2)
+        self.assertNotIn('발주 전 대상 업무 확정',diagnostic)
+    def test_screen_preparation_list_and_print_checklist(self):
+        self.assertIn('<ul class="preparation-list">',m.preparation_html('AX1',True))
+        self.assertNotIn('□',m.preparation_html('AX1',True))
+        self.assertIn('□ 예 / □ 아니오',m.preparation_html('AX1',False))
     def test_no_new_or_changed_commitments(self):
         import subprocess
         source=subprocess.check_output(['git','show','c2575af:courses/tools/generation/make_ax.py'],cwd=ROOT,encoding='utf-8')
@@ -54,10 +67,10 @@ class ConsultingEditorialTests(unittest.TestCase):
                 if t=='template':self.skip-=1
             def handle_data(self,t):
                 if not self.skip:self.text+=t
-        for html in [m.line_page(),m.ax0_page(True),*[m.exec_page(x) for x in [m.AX1,m.AX2,m.AX3]]]:
+        for html in [m.line_page(),m.ax0_page(True),m.exec_page(m.AX1),*[m.exec_page(x) for x in [m.AX2,m.AX3,m.AX4,m.AX5,m.AXS]]]:
             parsed=Text();parsed.feed(html)
             import re
-            self.assertIsNone(re.search(r'AX0(?!-S)|AX4|AX5|AX-S|8종|실행 8~12주',parsed.text))
+            self.assertIsNone(re.search(r'AX[0-9]|AX-S|공개 [0-9]+종|조건부 공개|조건부 [0-9]+종|경량 진단|실행 8~12주',parsed.text))
             self.assertNotIn('운영자 확인 후 게시',parsed.text)
         html=m.line_page()
         self.assertNotIn('<h2>상품 구성</h2>',html)

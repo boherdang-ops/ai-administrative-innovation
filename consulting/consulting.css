@@ -27,3 +27,8 @@
  .condition-note{border:.8pt solid #667085;padding:8pt;font-size:10pt}
  .inactive-notice{border:1pt solid #667085;padding:12pt}
 }
+
+/* The type name stays compact; evidence and cautions have room to wrap. */
+.application-types-table col.col-type{width:7em}
+@media screen{.preparation-list{list-style:disc;padding-left:1.5em}.preparation-list li{padding:7px 0}}
+@media screen{.inactive-notice .button{margin:8px 8px 0 0}}

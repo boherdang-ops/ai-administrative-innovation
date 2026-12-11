@@ -9,7 +9,7 @@ python courses/tools/generation/make_ax.py --deploy consulting
 python courses/tools/generation/make_site_files.py courses
 ```
 
-- 컨설팅 원고와 상품 요약: `make_ax.py`. 전체 안내와 공개 3종(AX0-S·AX1·AX3), 조건부 AX2, 비운영 전환 안내 4쪽을 만듭니다. `courses/content-review/consulting-publication.json`이 공개 상태의 기준입니다. 비공개 원고는 생성 스크립트에 보존되며 페이지·목록·인쇄는 상태를 함께 따릅니다.
+- 컨설팅 원고와 상품 요약: `make_ax.py`. 전체 안내와 부서 AI 적용 진단(1주)·업무 AI 전환 실행(12주), 비운영 전환 안내 6쪽을 만듭니다. `courses/content-review/consulting-publication.json`이 공개 상태의 기준입니다. 비공개 원고는 생성 스크립트에 보존되며 페이지·목록·인쇄는 상태를 함께 따릅니다.
 - 교육 사이트의 공통 상단·하단 및 유닛 카탈로그: `make_site_files.py`, `web_shell.py`, `units.py`.
 - 컨설팅 공통 안내 펼침: `consulting/consulting-ui.js`. 처음에는 접혀 있고 공통 원칙 직접 링크로 들어올 때 펼칩니다.
 - 교육 화면 동작의 원본: `courses/app.js`, `catalog-ui.js`. 구형 문자열 패치로 되돌리지 않습니다.
@@ -25,3 +25,5 @@ node --test courses/tests/second-followup.test.mjs
 CMS 변경은 생성 명령이 수행하지 않습니다. 최신 CMS 전체 백업에 `courses/tools/apply-second-followup.mjs`를 적용한 뒤 운영자가 관리자 화면에서 불러오고 미리보기·공개합니다. 전체 백업과 불러오기 파일은 비공개·숨김 데이터를 포함하므로 저장소 밖에 보관합니다. Pages 빌드에서는 `tools/`, `content-review/`, `tests/`, `docs/`를 제외합니다.
 
 선택·문의 동선 보완 이후에는 `inquiry-ui.js`도 공통 런타임에 포함합니다. 컨설팅의 상담 패널·문의 맥락은 `web_shell.py`의 `consultation()`에서 생성합니다. 웹 문의는 기존 홈페이지로 이동한 뒤 복사한 내용을 ‘질문하기’에 붙여넣는 방식입니다. 교육의 1쪽 요약은 별도 정적 PDF 대신 `catalog-ui.js`가 현재 CMS 과정 값으로 만듭니다.
+
+컨설팅 2종 명칭 개편의 CMS 변경분은 `courses/content-review/consulting-two-20261211.json`입니다. `node courses/tools/apply-consulting-two.mjs 최신전체백업.json 저장소밖의새불러오기.json`으로 공개 교육 안내의 연결 문구 세 곳만 바꿉니다. 충돌이 있으면 출력하지 않으며 숨김 과정·비공개 운영 안내·제안서 링크는 보존합니다.
