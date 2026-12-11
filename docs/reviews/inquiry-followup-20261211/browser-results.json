@@ -1,0 +1,116 @@
+{
+  "screens": [
+    {
+      "name": "dashboard",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "group",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "comparison",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "course",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "consulting",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "ax0",
+      "size": "desktop",
+      "width": 1440
+    },
+    {
+      "name": "dashboard",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "group",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "comparison",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "course",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "consulting",
+      "size": "mobile",
+      "width": 390
+    },
+    {
+      "name": "ax0",
+      "size": "mobile",
+      "width": 390
+    }
+  ],
+  "onePageCourses": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "summaryConsulting": [
+    "ax0-s",
+    "ax0",
+    "ax1",
+    "ax2",
+    "ax3",
+    "ax4",
+    "ax5",
+    "ax-s"
+  ],
+  "externalFormAutoSubmitted": false,
+  "mobileQuickChoiceBottoms": [
+    219.96875,
+    219.96875,
+    219.96875
+  ],
+  "clipboardAndFallback": true,
+  "readinessToContextualInquiry": true,
+  "consoleErrors": [],
+  "missingResources": [],
+  "onlyGETRequests": true,
+  "mobile360": true,
+  "summaryPageCounts": {
+    "ax-s-summary.pdf": 1,
+    "ax0-s-summary.pdf": 1,
+    "ax0-summary.pdf": 1,
+    "ax1-summary.pdf": 1,
+    "ax2-summary.pdf": 1,
+    "ax3-summary.pdf": 1,
+    "ax4-summary.pdf": 1,
+    "ax5-summary.pdf": 1,
+    "C01-summary.pdf": 1,
+    "C02-summary.pdf": 1,
+    "C03-summary.pdf": 1,
+    "C04-summary.pdf": 1,
+    "C05-summary.pdf": 1,
+    "P1-summary.pdf": 1,
+    "P2-summary.pdf": 1,
+    "P3-summary.pdf": 1,
+    "P4-summary.pdf": 1
+  }
+}

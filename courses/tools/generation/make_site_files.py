@@ -40,12 +40,12 @@ def main():
     parser.add_argument('output',type=Path,nargs='?')
     args=parser.parse_args();src=args.source.resolve();out=(args.output or src).resolve();out.mkdir(parents=True,exist_ok=True)
     if out!=src:
-        for name in ['app.js','catalog-ui.js','site-ui.css','document-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js']:
+        for name in ['app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js']:
             shutil.copyfile(src/name,out/name)
         shutil.copytree(src/'assets',out/'assets',dirs_exist_ok=True)
         shutil.copytree(src/'data',out/'data',dirs_exist_ok=True)
     # Existing app is canonical; regenerate shell, cache tokens and catalog, never legacy redirects/bands.
-    scripts=''.join(f'<script src="{name}?v={VER}"></script>' for name in ['config.js','data/seed.js','shared.js','visitor-guidance.js','catalog-ui.js','app.js'])
+    scripts=''.join(f'<script src="{name}?v={VER}"></script>' for name in ['config.js','data/seed.js','shared.js','visitor-guidance.js','catalog-ui.js','inquiry-ui.js','app.js'])
     page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="직급·역할별 표준 과정, 직무별 맞춤 조립 패키지와 부서 실행 컨설팅 안내">'
     page+=f'<title>교육·컨설팅 안내 | AI행정혁신연구소</title><link rel="stylesheet" href="style.css?v=mobile-tables-20261204"><link rel="stylesheet" href="visitor-guidance.css?v={VER}"><link rel="stylesheet" href="site-ui.css?v={VER}"></head><body>'+header('courses')+'<main id="app"><p class="loading">교육과정을 불러오는 중입니다.</p></main>'+footer()+'<div id="notice" role="status" aria-live="polite"></div>'+scripts+'</body></html>'
     (out/'index.html').write_text(page,encoding='utf-8')
