@@ -9,6 +9,7 @@
   }
   if(event.target.closest('[data-course-summary]')){document.body.classList.add('course-summary-print');window.print();}
  });
+ const updateOffset=()=>{const bar=document.querySelector('.course-quick-actions');document.documentElement.style.setProperty('--course-action-height',(bar?.getBoundingClientRect().height||0)+'px');};new MutationObserver(updateOffset).observe(document.getElementById('app')||document.body,{childList:true});addEventListener('resize',updateOffset);updateOffset();
  let printedGroups=[];addEventListener('beforeprint',()=>{printedGroups=[...document.querySelectorAll('details.group-introduction')].map(d=>[d,d.open]);for(const [d] of printedGroups)d.open=true;});
  addEventListener('afterprint',()=>{document.body.classList.remove('course-summary-print');for(const [d,open] of printedGroups)d.open=open;printedGroups=[];});
 })();

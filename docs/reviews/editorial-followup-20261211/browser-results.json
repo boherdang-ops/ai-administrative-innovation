@@ -1,0 +1,40 @@
+{
+  "screens": [
+    "units-table-desktop",
+    "dashboard-recommendation-desktop",
+    "C02-overview-desktop",
+    "C02-curriculum-desktop",
+    "C02-operating-plan-desktop",
+    "C03-overview-desktop",
+    "C03-curriculum-desktop",
+    "C03-operating-plan-desktop",
+    "consulting-products-desktop",
+    "C02-mobile"
+  ],
+  "pageTables": {
+    "units": 2,
+    "dashboard": 1,
+    "C01": 9,
+    "C02": 10,
+    "C03": 10,
+    "C04": 10,
+    "C05": 30,
+    "P1": 6,
+    "P2": 6,
+    "P3": 6,
+    "P4": 5,
+    "consulting": 6,
+    "ax0-s": 5,
+    "ax0": 4,
+    "ax1": 5,
+    "ax2": 5,
+    "ax3": 5,
+    "ax4": 5,
+    "ax5": 5,
+    "ax-s": 5
+  },
+  "shortCells1200": true,
+  "onlyGETRequests": true,
+  "consoleErrors": [],
+  "missingResources": []
+}

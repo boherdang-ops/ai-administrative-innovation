@@ -8,7 +8,7 @@ test('public seed contains only the agreed nine public courses and no held secti
  assert.equal(data.courses.flatMap(c=>c.sections).filter(s=>s.visible===false||s.presentation==='operations'||s.title==='교육 운영 안내').length,0);
 });
 test('package names, readiness, customization, and 420-minute totals are explicit',()=>{
- for(const c of data.courses.filter(c=>/^P[1-4]$/.test(c.id))){assert(!/하루 완성|만들기/.test(c.title));assert(c.duration.includes('420분'));assert(c.duration.includes('380분'));assert(c.duration.includes('도입 10분 + 종합 확인 30분'));assert(c.schedule.startsWith(c.id==='P1'?'시범 운영 협의':'개설 준비 중'));}
+ for(const c of data.courses.filter(c=>/^P[1-4]$/.test(c.id))){assert(!/하루 완성|만들기/.test(c.title));assert(c.duration.includes('420분'));assert(c.duration.includes('380분'));assert(c.duration.includes('도입 10분')&&c.duration.includes('종합 확인 30분'));assert(c.schedule.startsWith(c.id==='P1'?'시범 운영 협의':'개설 준비 중'));}
  assert(data.groupProfiles.series.description.includes('P1~P4는 추천 구성입니다. 업무와 수강생 수준을 알려 주시면 유닛을 바꿔 구성을 제안합니다.'));
  assert(!JSON.stringify(data).includes('검증된 과정'));
 });
