@@ -24,7 +24,7 @@ node --test courses/tests/second-followup.test.mjs
 
 CMS 변경은 생성 명령이 수행하지 않습니다. 최신 CMS 전체 백업에 `courses/tools/apply-second-followup.mjs`를 적용한 뒤 운영자가 관리자 화면에서 불러오고 미리보기·공개합니다. 전체 백업과 불러오기 파일은 비공개·숨김 데이터를 포함하므로 저장소 밖에 보관합니다. Pages 빌드에서는 `tools/`, `content-review/`, `tests/`, `docs/`를 제외합니다.
 
-선택·문의 동선 보완 이후에는 `inquiry-ui.js`도 공통 런타임에 포함합니다. 컨설팅의 상담 패널·문의 맥락은 `web_shell.py`의 `consultation()`에서 생성합니다. 웹 문의는 기존 홈페이지로 이동한 뒤 복사한 내용을 ‘질문하기’에 붙여넣는 방식입니다. 교육의 1쪽 요약은 별도 정적 PDF 대신 `catalog-ui.js`가 현재 CMS 과정 값으로 만듭니다.
+선택·문의 동선 보완 이후에는 `inquiry-ui.js`도 공통 런타임에 포함합니다. 컨설팅의 상담 패널·문의 맥락은 `web_shell.py`의 `consultation()`에서 생성합니다. 웹 문의는 기존 홈페이지로 이동한 뒤 복사한 내용을 ‘질문하기’에 붙여넣는 방식입니다. 교육 상세의 중복 상담·1쪽 요약 인쇄 버튼은 8차 보완에서 제거했습니다. 각 절의 확인란과 안내자료 다운로드·인쇄를 사용합니다.
 
 컨설팅 2종 명칭 개편의 CMS 변경분은 `courses/content-review/consulting-two-20261211.json`입니다. `node courses/tools/apply-consulting-two.mjs 최신전체백업.json 저장소밖의새불러오기.json`으로 공개 교육 안내의 연결 문구 세 곳만 바꿉니다. 충돌이 있으면 출력하지 않으며 숨김 과정·비공개 운영 안내·제안서 링크는 보존합니다.
 
@@ -35,3 +35,9 @@ CMS 변경은 생성 명령이 수행하지 않습니다. 최신 CMS 전체 백�
 화면·데이터를 고칠 때는 생성 후 `node courses/tools/capture-portal-defaults.mjs`로 공개 안내 기본값을 확인하고 CMS 변경분도 대조합니다. 이 도구는 로컬 생성 결과만 읽으며 서버에 쓰지 않습니다. 화면 변경과 CMS 변경분의 일치 검사는 `node --test courses/tests/*.test.mjs`와 `node courses/tests/practice-followup-browser.mjs`입니다. 브라우저 검사에는 Playwright 모듈 경로와 로컬 Chrome 실행 경로를 사용합니다.
 
 이번 전체 변경분은 `node courses/tools/apply-practice-followup.mjs 최신전체백업.json 저장소밖의새파일.json`으로 적용합니다. 위에 남긴 이전 PR별 도구는 당시의 좁은 문구 변경용입니다. 이번 변경분과 초기 설정 도구는 기존 숨김·비공개 항목을 보존하며 최근 편집과 충돌하면 출력을 중단합니다. 드라이브의 교재 원본은 생성 명령의 수정 대상이 아닙니다.
+
+## 8차 상담·제안서 연결
+
+변경분: `content-review/contact-followup-20261211.json`. `node courses/tools/apply-contact-followup.mjs 최신전체백업.json 저장소밖의새파일.json`으로 7차 공개본에 적용합니다. 경로가 빈 P1~P4에만 제안서를 연결하며 기존 업로드 경로·표시 이름은 그대로 둡니다. 충돌 시 출력하지 않습니다. `make_site_files.py`는 `data/contact-update.js`도 재생성합니다. PDF 4개는 운영자가 제공한 원본을 그대로 복사했으며 생성 스크립트가 원본을 수정하지 않습니다.
+
+CMS 기본값을 다시 캡처한 뒤 변경분의 블록 변경 전후 값도 대조하세요. 공통 메뉴·바닥글·컨설팅 본문은 이번 변경분에 포함되지 않습니다. 실습 주제 목록 끝의 상담 상자는 CMS의 유닛 카탈로그에서 편집합니다. `node courses/tests/contact-followup-browser.mjs`로 상세 9개·주제 목록·CMS 제안서 교체·선택 인쇄를 검증합니다.
