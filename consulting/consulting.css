@@ -1,0 +1,10 @@
+/* Consulting-only presentation; education and CMS keep their existing styles. */
+@media screen{
+ .consulting-situation{margin:28px 0 32px}.consulting-situation h2{font-size:26px}.consulting-situation .data-table col{width:50%}.consulting-situation a,.common-reference a{color:#1859b5;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+ .common-reference{background:#edf2f7;border:1px solid #a7b6c7;border-left:4px solid #31576a;padding:20px 24px;margin:24px 0}.common-reference p{margin:8px 0 0;color:#40536b}.consulting-cost-note{margin:16px 0;color:#40536b}.common-hub{margin-top:36px;scroll-margin-top:100px}.common-hub>h2{background:#142f3b;color:white;padding:24px 30px;margin-bottom:20px}.direct-contact{margin:20px 0}.direct-contact .button{font-size:17px}.consulting-contact .inquiry-template{margin-top:20px;border-top:1px solid #a7b6c7;padding-top:14px}.consulting-contact .inquiry-template .actions{margin-top:16px}.consulting-web-body .content-section{scroll-margin-top:100px}
+ @media(max-width:700px){.consulting-situation .mobile-wide-table{min-width:0}.consulting-situation .table-scroll-hint{display:none}.consulting-situation .data-table td,.consulting-situation .data-table th{padding:12px;font-size:15px}.consulting-situation .data-table thead th{white-space:normal}.direct-contact{display:grid;grid-template-columns:1fr}.common-hub>h2{padding:22px 20px}}
+}
+@media print{.consulting-situation,.common-reference,.consulting-cost-note{display:none!important}.common-hub{break-before:page}.common-hub>h2{font-size:16pt;border-bottom:1pt solid #667085;padding-bottom:8pt}.common-hub .content-section{margin-top:14pt}}
+
+/* Longer period explanations still fit the product comparison and print. */
+.product-table col.col-period{width:12em}
