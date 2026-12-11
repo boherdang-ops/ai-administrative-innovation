@@ -1,0 +1,22 @@
+/* Semantic tables: a header is identified by markup, never by row position. */
+.data-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:16px;line-height:1.7;background:#fff}
+.data-table th,.data-table td{border:1px solid #9aa8ba;padding:12px 14px;vertical-align:middle;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;color:inherit;font-weight:400;background:transparent}
+.data-table thead th{font-weight:700;text-align:center;white-space:nowrap;background:#edf2f9;color:#142238}
+.data-table .cell-short{white-space:nowrap;text-align:center;overflow-wrap:normal}
+.data-table .cell-text{text-align:left;white-space:pre-wrap}
+.data-table .cell-center{text-align:center}
+.data-table.overview-table{table-layout:fixed}
+.data-table.overview-table col.col-label{width:7em}
+.data-table.overview-table th[scope=row]{text-align:center;white-space:nowrap;font-weight:700;background:#edf2f9;overflow-wrap:normal}
+.data-table col.col-time{width:6em}.data-table col.col-session{width:7em}.data-table col.col-code{width:7em}.data-table col.col-plan{width:7.5em}.data-table col.col-period{width:8em}.data-table col.col-stage{width:12em}
+.data-table.schedule-table{table-layout:fixed}
+.data-table col.col-method{width:12em}.data-table col.col-approval{width:13em}
+.data-table.schedule-table[data-layout=results] col[data-col="2"]{width:32%}
+.data-table.standard-curriculum-table col.col-module,.data-table.curriculum-table col.col-module{width:34%}
+.data-table.unit-catalog-table col.col-unit{width:28%}
+.data-table.product-table col.col-stage{width:6em}.data-table.product-table col.col-product{width:35%}
+.data-table.recommendation-table col[data-col="1"]{width:28%}.data-table.recommendation-table col[data-col="2"]{width:9em}
+.data-table.course-comparison-table{table-layout:auto;min-width:900px}.data-table.course-comparison-table th[scope=row]{text-align:left;background:#fff}.data-table.course-comparison-table td{vertical-align:middle}
+.table-scroll{overflow-x:auto;margin:20px 0;max-width:100%}.table-scroll-hint{display:none}.table-note{font-size:14px;color:#40536b;margin:12px 0}
+@media screen and (max-width:800px){.table-scroll-hint,.prose .table-scroll-hint{display:block;margin:16px 0 6px;font-size:13px;line-height:1.5;color:#40536b}.table-scroll-hint+.table-scroll{margin-top:6px}.mobile-wide-table{min-width:720px}.data-table.overview-table{min-width:0}.data-table td,.data-table th{padding:10px 12px}}
+@media print{.data-table{font-size:9pt;line-height:1.55;border:1pt solid #667085;min-width:0!important}.data-table td,.data-table th{border:.7pt solid #667085;padding:6pt 7pt;color:#111}.data-table thead th{background:#eef0f3;border-bottom:1.2pt solid #344054;font-weight:700;print-color-adjust:exact;-webkit-print-color-adjust:exact}.data-table.overview-table th[scope=row]{background:#eef0f3;print-color-adjust:exact;-webkit-print-color-adjust:exact}.data-table tr{break-inside:avoid}.data-table thead{display:table-header-group}.table-scroll{overflow:visible}.table-scroll-hint{display:none!important}.table-note{font-size:9pt;color:#111}}
