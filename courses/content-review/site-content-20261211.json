@@ -1,0 +1,9 @@
+{
+  "kind": "site-content-initialization",
+  "version": 1,
+  "requiresFreshFullBackup": true,
+  "publicDefaults": "courses/data/portal-content.json",
+  "approvedCopyPatch": "courses/content-review/consulting-two-20261211.json",
+  "applyWith": "node courses/tools/install-site-content.mjs <latest-full-backup.json> <new-output-outside-repository.json>",
+  "coursePreservation": "Existing courses and hidden operating guides are retained; adds public and private site-content envelopes only."
+}
