@@ -22,3 +22,5 @@ node --test courses/tests/second-followup.test.mjs
 ```
 
 CMS 변경은 생성 명령이 수행하지 않습니다. 최신 CMS 전체 백업에 `courses/tools/apply-second-followup.mjs`를 적용한 뒤 운영자가 관리자 화면에서 불러오고 미리보기·공개합니다. 전체 백업과 불러오기 파일은 비공개·숨김 데이터를 포함하므로 저장소 밖에 보관합니다. Pages 빌드에서는 `tools/`, `content-review/`, `tests/`, `docs/`를 제외합니다.
+
+선택·문의 동선 보완 이후에는 `inquiry-ui.js`도 공통 런타임에 포함합니다. 컨설팅의 상담 패널·문의 맥락은 `web_shell.py`의 `consultation()`에서 생성합니다. 웹 문의는 기존 홈페이지로 이동한 뒤 복사한 내용을 ‘질문하기’에 붙여넣는 방식입니다. 교육의 1쪽 요약은 별도 정적 PDF 대신 `catalog-ui.js`가 현재 CMS 과정 값으로 만듭니다.

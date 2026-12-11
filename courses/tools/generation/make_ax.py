@@ -6,7 +6,7 @@
 - 원고 표기: □ ○ - ※ 로 시작하는 줄은 개조식, |a|b| 줄은 표(첫 줄 머리), Q. / A. 는 묻고 답하기."""
 from pathlib import Path
 
-from web_shell import e, section, shell, table
+from web_shell import e, section, shell, table, consultation
 LINE = "AX00_실행컨설팅_라인안내.html"
 
 
@@ -73,7 +73,9 @@ def page(title, subtitle, lead, sections, nav=True):
     if not nav:
         summary='<section class="consulting-choice"><h2>대상 업무에 맞는 컨설팅</h2><div class="product-grid">'+''.join(f'<article><p class="eyebrow">{e(key)} · {e(row[2])}</p><h3>{e(row[0])}</h3><p>{e(row[1])}</p><p><strong>남는 것</strong><br>{e(row[3])}</p><a class="button" href="{row[4]}">상세 안내 →</a></article>' for key,row in PRODUCTS.items())+'</div><p>계약 규모·예산 과목·다음 연도 예산 편성을 위한 상담 시점: 상담 시 안내</p></section>'
     body='<div class="document-body"><div class="ax-lead">'+md(lead)+'</div>'+''.join(section(t,md(b)) for t,b in sections)+'</div>'
-    return shell(title,links+hero+start+summary+actions+body)
+    filename=PRODUCTS[code][4] if nav else ''
+    quick='<nav class="consulting-quick-actions" aria-label="컨설팅 상담"><a class="button primary" href="#consulting-contact">부서 업무 상담하기</a><span>대상 업무·희망 일정·AI 환경을 알려 주세요.</span></nav>'
+    return shell(title,links+hero+quick+start+summary+actions+body+consultation(title,code if nav else '실행 컨설팅',filename))
 
 
 # =============================================================== 공통 원고
@@ -730,12 +732,12 @@ def line_page():
 """),
         ("교육과 무엇이 다른가", """
 |구분|교육|실행 컨설팅|
-|대상|교육생 16~20명|부서와 업무 1건(참여 직원 4~8명과 부서장)|
+|대상|과정별 정원(교육 상세 안내 참조)|부서와 업무 1건(참여 직원 4~8명과 부서장)|
 |활용 자료|교육용 가상 자료|기관의 실제 업무 자료(보안 등급을 정한 범위 안)|
 |수행|교육생이 실습|컨설턴트와 부서가 함께 수행하고, 납품 책임은 컨설턴트|
-|기간|집합 교육과 현업 적용|8~12주, 단계별 판정과 준공 후 6개월 점검|
-|완료 확인|수료|단계별 판정 기록, 납품물 검사|
-|성과 확인|만족도, 과제 완성|도입 전후 처리시간 측정, 후임자 시연|
+|기간|과정별 2~49시간(교육 상세 안내 참조)|8~12주, 단계별 판정과 준공 후 6개월 점검|
+|완료 확인|과정별 실습 결과 확인|단계별 판정 기록, 납품물 검사|
+|성과 확인|실습 산출물, 오류 수정·재시험과 수행 변화 확인(과정별 방식 적용)|도입 전후 처리시간 측정, 후임자 시연|
 |예산 과목·계약 규모|상담 시 안내|상담 시 안내|
 """),
         ("부서에 남는 것", LEFT_COMMON_ROWS + """
