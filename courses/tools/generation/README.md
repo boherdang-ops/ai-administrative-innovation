@@ -27,3 +27,11 @@ CMS 변경은 생성 명령이 수행하지 않습니다. 최신 CMS 전체 백�
 선택·문의 동선 보완 이후에는 `inquiry-ui.js`도 공통 런타임에 포함합니다. 컨설팅의 상담 패널·문의 맥락은 `web_shell.py`의 `consultation()`에서 생성합니다. 웹 문의는 기존 홈페이지로 이동한 뒤 복사한 내용을 ‘질문하기’에 붙여넣는 방식입니다. 교육의 1쪽 요약은 별도 정적 PDF 대신 `catalog-ui.js`가 현재 CMS 과정 값으로 만듭니다.
 
 컨설팅 2종 명칭 개편의 CMS 변경분은 `courses/content-review/consulting-two-20261211.json`입니다. `node courses/tools/apply-consulting-two.mjs 최신전체백업.json 저장소밖의새불러오기.json`으로 공개 교육 안내의 연결 문구 세 곳만 바꿉니다. 충돌이 있으면 출력하지 않으며 숨김 과정·비공개 운영 안내·제안서 링크는 보존합니다.
+
+## 7차 직무 실습 과정·실습 주제 목록
+
+현재 공개 문안은 `courses/data/practice-copy.json`, 과정 본문은 `seed.js`, 주제 이름·산출물·지정된 설명은 `units.py`의 `U`·`WHAT`을 사용합니다. `make_site_files.py`는 `practice-copy.js`와 승인 문구 변경분 `practice-update.js`도 함께 만듭니다. 메뉴·캐시 식별자와 공통 런타임 연결은 `web_shell.py`에서 재현합니다.
+
+화면·데이터를 고칠 때는 생성 후 `node courses/tools/capture-portal-defaults.mjs`로 공개 안내 기본값을 확인하고 CMS 변경분도 대조합니다. 이 도구는 로컬 생성 결과만 읽으며 서버에 쓰지 않습니다. 화면 변경과 CMS 변경분의 일치 검사는 `node --test courses/tests/*.test.mjs`와 `node courses/tests/practice-followup-browser.mjs`입니다. 브라우저 검사에는 Playwright 모듈 경로와 로컬 Chrome 실행 경로를 사용합니다.
+
+이번 전체 변경분은 `node courses/tools/apply-practice-followup.mjs 최신전체백업.json 저장소밖의새파일.json`으로 적용합니다. 위에 남긴 이전 PR별 도구는 당시의 좁은 문구 변경용입니다. 이번 변경분과 초기 설정 도구는 기존 숨김·비공개 항목을 보존하며 최근 편집과 충돌하면 출력을 중단합니다. 드라이브의 교재 원본은 생성 명령의 수정 대상이 아닙니다.

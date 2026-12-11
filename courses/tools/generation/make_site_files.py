@@ -1,52 +1,54 @@
-"""교육 사이트·유닛 카탈로그 생성. app.js는 저장소 원본을 사용하며 문자열 패치를 하지 않는다."""
+"""교육 사이트·실습 주제 목록 생성. app.js는 저장소 원본을 사용하며 문자열 패치를 하지 않는다."""
 from pathlib import Path
 from web_shell import e, section, table, p, h3, bullets, shell, header, footer, VER
-from units import U, ORDER
+from units import U, ORDER, WHAT
 PKG_UNITS = {"P1": ["DOC-01", "DOC-03", "DOC-04", "DOC-05"], "P2": ["XLS-01", "XLS-02", "XLS-03", "XLS-04"],
              "P3": ["PLN-01", "PLN-03", "PLN-04", "PLN-05"], "P4": ["AID-01", "AID-02", "AID-03"]}
 AREA = {"DOC": "문서·회의·안내", "XLS": "엑셀 정리·집계·취합", "PLN": "사업 조사·계획·예산·발표", "AID": "업무 도우미·간이 도구"}
 
 
 def units_page():
-    where = {c: k for k, us in PKG_UNITS.items() for c in us}
-    rows = [("코드", "유닛명", "실습 산출물", "시간", "기본 편성")]
-    for c in ORDER:
-        rows.append((c, U[c]["name"], U[c]["out"], "190분" if c == "AID-03" else "95분",
-                     where.get(c, "교체 유닛")))
-    secs = [
-        section("유닛 카탈로그 안내",
-                p("맞춤 조립 패키지(P1~P4)는 95분 유닛 3~4개로 하루 7시간을 편성합니다. 유닛 하나마다 산출물 1종을 실제 파일로 완성합니다. "
-                  "기관 업무에 맞게 1일 유닛 중 최대 2개까지 아래 유닛으로 바꿀 수 있으며, 3개 이상 바꾸면 맞춤 과정으로 설계합니다.")
-                + bullets(["모든 유닛은 ① 원자료·조건 확인 15분 → ② AI 초안·근거 대조 45분 → ③ 조건 변경 반영 25분 → ④ 저장·재사용 요청문 10분의 4단계로 진행합니다.",
-                           "AID-03은 유닛 2개 분량(190분)을 쓰는 확장 유닛입니다. XLS-04·XLS-05·AID-03은 사전 진단 후 편성합니다.",
-                           "함께 편성을 권장하는 유닛: DOC-02는 DOC-01과, DOC-04는 DOC-03과, PLN-06은 PLN-05와, AID-02는 AID-01과 함께 편성합니다.",
-                           "개설 시기·AI 서비스 및 계정·운영 조건은 상담 시 안내합니다."], "○")),
-        section("전체 유닛(19개)", table(rows, "unit-catalog-table"), True),
-        section("운영 단위", table([
-            ("단위", "구성", "용도"),
-            ("2시간 특강", "유닛 1개 + 안내 15분", "부서 자체 교육, 직무 맛보기"),
-            ("반일(3.5시간)", "유닛 2개 + 시작 진단·종합 확인 축약", "연수원 반일 과목"),
-            ("1일(7시간)", "패키지 1종", "기본 과정"),
-            ("2일(14시간)", "패키지 2종, 또는 패키지 + 교체 유닛 4개", "직무 심화 과정"),
-            ("맞춤", "유닛 목록 지정(교체 규칙 초과 시)", "기관 맞춤 설계"),
-        ], "operating-unit-table"), True),
-    ]
-    hero='<header class="detail-head"><p class="eyebrow">맞춤 조립 패키지</p><h1>유닛 카탈로그</h1><p>산출물 하나를 완성하는 실습 단위, 유닛 19개로 기관의 직무 교육을 구성합니다.</p></header>'
-    return shell('맞춤 조립 패키지 유닛 카탈로그',hero+'<nav class="document-nav"><a href="./#group-series">← 맞춤 조립 패키지</a></nav>'+''.join(secs),area='courses')
+    import json
+    copy=json.loads((Path(__file__).resolve().parents[2]/'data/practice-copy.json').read_text(encoding='utf-8'))
+    titles=copy['titles'];where={c:k for k,us in PKG_UNITS.items() for c in us}
+    companions={'DOC-01':'DOC-02','DOC-02':'DOC-01','DOC-03':'DOC-04','DOC-04':'DOC-03','PLN-05':'PLN-06','PLN-06':'PLN-05','AID-01':'AID-02','AID-02':'AID-01'}
+    descriptions={'DOC':'공문·회의록·업무표·주민 안내문을 쓰는 실습','XLS':'실적·통계 자료를 다루는 실습','PLN':'사업 한 건을 조사부터 설명 자료까지','AID':'반복 질문과 손으로 세는 업무를 도구로'}
+    groups=[]
+    for family in AREA:
+        cards=[]
+        for code in [x for x in ORDER if x.startswith(family+'-')]:
+            u=U[code];pkg=where.get(code);minutes=190 if code=='AID-03' else 95
+            included=f'<a href="./#{pkg}">{e(titles[pkg])}<small class="topic-tag">{pkg}</small> →</a>' if pkg else '바꿔 넣는 주제'
+            fields=[('무엇을 하나요',e(WHAT[code])),('완성하는 파일',e(u['out'])),('들어 있는 과정',included)]
+            if code in companions:
+                c=companions[code];fields.append(('함께 하면 좋은 주제',f'<a href="#topic-{c}">{e(U[c]["name"])}<small class="topic-tag">{c}</small> →</a>'))
+            if code in ['XLS-04','XLS-05']:fields.append(('필요한 기초','엑셀 기초 수식, 파워 쿼리 사용 가능 PC'))
+            if code=='AID-03':fields.append(('필요한 기초','AI 기본 활용, 파일·표 구조 이해'))
+            cards.append(f'<article class="practice-topic-card" id="topic-{code}"><div class="topic-card-heading"><h3>{e(u["name"])}</h3><span class="topic-tag">{code}</span><span class="topic-time">{minutes}분</span></div><dl>'+''.join(f'<div><dt>{e(k)}</dt><dd>{v}</dd></div>' for k,v in fields)+'</dl></article>')
+        title='개인 AI 업무 도우미·간이 도구' if family=='AID' else AREA[family]
+        groups.append(f'<section class="practice-topic-group"><h2>{e(title)}</h2><p>{e(descriptions[family])}</p><div class="practice-topic-grid">'+''.join(cards)+'</div></section>')
+    intro=section('실습 주제는 이렇게 진행합니다','<ol class="practice-stages">'+''.join('<li>'+e(x)+'</li>' for x in copy['stages'])+'</ol>'+p('직무 실습 과정마다 실습 주제 4개가 들어 있고, 2개까지 다른 주제로 바꿀 수 있습니다.')+p('개인 AI 업무 도우미·간이 도구 만들기 실습(P4)은 95분 실습 주제 2개와 190분 실습 주제 1개로 진행합니다.'))
+    hero='<header class="detail-head"><p class="eyebrow">교육 · 직무 실습 과정</p><h1>실습 주제 목록</h1><p>직무 실습 과정을 이루는 95분 실습 19개입니다. 실습 주제마다 업무 파일 1개를 완성합니다.</p></header>'
+    return shell('실습 주제 목록',hero+'<div class="topic-introduction">'+intro+'</div><div class="practice-topic-groups">'+''.join(groups)+'</div><nav class="document-nav topic-return"><a href="./#group-series">← 직무 실습 과정으로</a></nav>',area='courses')
+
 def main():
-    import argparse,shutil
+    import argparse,shutil,json
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path,help='저장소 courses 폴더')
     parser.add_argument('output',type=Path,nargs='?')
     args=parser.parse_args();src=args.source.resolve();out=(args.output or src).resolve();out.mkdir(parents=True,exist_ok=True)
     if out!=src:
-        for name in ['portal-core.js','portal-runtime.js','app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js']:
+        for name in ['editorial-update.js','portal-core.js','portal-runtime.js','app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js']:
             shutil.copyfile(src/name,out/name)
         shutil.copytree(src/'assets',out/'assets',dirs_exist_ok=True)
         shutil.copytree(src/'data',out/'data',dirs_exist_ok=True)
+    copy=json.loads((src/'data/practice-copy.json').read_text(encoding='utf-8'))
+    (out/'data/practice-copy.js').write_text('window.PRACTICE_COPY = '+json.dumps(copy,ensure_ascii=False)+';\n',encoding='utf-8')
+    patch=json.loads((src/'content-review/practice-followup-20261211.json').read_text(encoding='utf-8'))
+    (out/'data/practice-update.js').write_text('window.COURSE_COPY_PATCH = '+json.dumps(patch,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
     # Existing app is canonical; regenerate shell, cache tokens and catalog, never legacy redirects/bands.
-    scripts=''.join(f'<script src="{name}?v={"portal-cms-20261211" if name=="catalog-ui.js" else "portal-cms-20261211" if name in ["shared.js","app.js","portal-core.js","portal-runtime.js"] else VER}"></script>' for name in ['config.js','data/seed.js','shared.js','visitor-guidance.js','catalog-ui.js','portal-core.js','inquiry-ui.js','app.js','portal-runtime.js'])
-    page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="직급·역할별 표준 과정, 직무별 맞춤 조립 패키지와 부서 실행 컨설팅 안내">'
+    scripts=''.join(f'<script src="{name}?v={"practice-followup-20261211" if name=="catalog-ui.js" else "practice-followup-20261211" if name in ["shared.js","app.js","portal-core.js","portal-runtime.js"] else VER}"></script>' for name in ['config.js','data/seed.js','data/practice-copy.js','shared.js','visitor-guidance.js','catalog-ui.js','portal-core.js','data/practice-update.js','editorial-update.js','inquiry-ui.js','app.js','portal-runtime.js'])
+    page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="직급·역할별 표준 과정, 직무 실습 과정와 부서 실행 컨설팅 안내">'
     page+=f'<title>교육·컨설팅 안내 | AI행정혁신연구소</title><link rel="stylesheet" href="style.css?v=mobile-tables-20261204"><link rel="stylesheet" href="visitor-guidance.css?v={VER}"><link rel="stylesheet" href="site-ui.css?v={VER}"><link rel="stylesheet" href="table-layout.css?v={VER}"></head><body>'+header('courses')+'<main id="app"><p class="loading">교육과정을 불러오는 중입니다.</p></main>'+footer()+'<div id="notice" role="status" aria-live="polite"></div>'+scripts+'</body></html>'
     import re,json
     shared=(src/'shared.js').read_text(encoding='utf-8')
@@ -54,5 +56,5 @@ def main():
     (out/'table-layout.css').write_text(css,encoding='utf-8')
     (out/'index.html').write_text(page,encoding='utf-8')
     (out/'units.html').write_text(units_page(),encoding='utf-8')
-    print('교육 사이트·유닛 카탈로그 생성:',out)
+    print('교육 사이트·실습 주제 목록 생성:',out)
 if __name__=='__main__':main()

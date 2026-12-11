@@ -1,0 +1,23 @@
+{
+  "publicCourses": 9,
+  "practiceCourses": 4,
+  "totalMinutes": [
+    420,
+    420,
+    420,
+    420
+  ],
+  "overviewRows": 6,
+  "topicGroups": 4,
+  "topics": 19,
+  "descriptionsExact": true,
+  "oldCMSUpgraded": true,
+  "CMSTabsSeparated": true,
+  "previewResume": true,
+  "hiddenCoursesPreserved": true,
+  "allExistingBlockVisibilityPreserved": true,
+  "mobile390": true,
+  "print": true,
+  "errors": [],
+  "missing": []
+}

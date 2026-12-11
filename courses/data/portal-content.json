@@ -22,8 +22,8 @@
     {
       "id": "units",
       "route": "courses/units.html",
-      "label": "유닛 카탈로그",
-      "area": "consulting"
+      "label": "실습 주제 목록",
+      "area": "units"
     },
     {
       "id": "ax0",
@@ -139,7 +139,7 @@
       "id": "consulting-3",
       "page": "consulting",
       "label": "상품 카드",
-      "html": "<h2>대상 업무에 맞는 컨설팅</h2><div class=\"product-grid\"><article><p class=\"eyebrow\">1주</p><h3>부서 AI 적용 진단</h3><p>무엇부터 바꿀지 정하려는 부서</p><p><strong>남는 것</strong><br>후보 업무 평가·우선순위·권고</p><a class=\"button\" href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax0-s.html\">부서 AI 적용 진단 안내 →</a></article><article><p class=\"eyebrow\">12주</p><h3>업무 AI 전환 실행</h3><p>정산·접수 검토 등 규칙이 정해진 반복업무 담당 부서</p><p><strong>남는 것</strong><br>운영 중인 업무 흐름·절차서·인수인계서</p><a class=\"button\" href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax1.html\">업무 AI 전환 실행 안내 →</a></article></div><p>계약 규모와 예산 과목, 다음 연도 예산 반영 시점은 상담에서 안내합니다.</p>",
+      "html": "<h2>대상 업무에 맞는 컨설팅</h2><div class=\"product-grid\"><article><p class=\"eyebrow\">1주</p><h3>부서 AI 적용 진단</h3><p>무엇부터 바꿀지 정하려는 부서</p><p><strong>남는 것</strong><br>후보 업무 평가·우선순위·권고</p><a class=\"button\" href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax0-s.html\">부서 AI 적용 진단 안내 →</a></article><article><p class=\"eyebrow\">12주</p><h3>업무 AI 전환 실행</h3><p>정산·접수 검토, 정기보고 작성처럼 같은 규칙으로 반복되는 업무를 맡은 부서</p><p><strong>남는 것</strong><br>운영 중인 업무 흐름·절차서·인수인계서</p><a class=\"button\" href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax1.html\">업무 AI 전환 실행 안내 →</a></article></div><p>계약 규모와 예산 과목, 다음 연도 예산 반영 시점은 상담에서 안내합니다.</p>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -181,7 +181,7 @@
       "id": "consulting-6",
       "page": "consulting",
       "label": "왜 실행 컨설팅인가",
-      "html": "<div class=\"section-top\"><h2>왜 실행 컨설팅인가</h2></div><div class=\"prose\"><h3>교육은 개인의 실행 역량을, 컨설팅은 부서의 업무 변화를 완성합니다</h3><p>교육에서 익힌 방법을 현업에 쓰려면 실제 업무 자료, 업무망 환경, 개인정보 제약을 함께 고려해야 합니다</p><p>개인이 익힌 활용법이 순환보직 뒤에도 남도록, 부서 업무 1건의 처리 방식과 인수인계 체계를 함께 정리합니다</p><p>결과는 운영 중인 업무 흐름, 결재된 절차서, 도입 전후 측정 자료로 남습니다</p><h3>교육과 무엇이 다른가요?</h3><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table \"><colgroup><col class=\"col-stage\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"></colgroup><thead><tr><th scope=\"col\">구분</th><th scope=\"col\">교육</th><th scope=\"col\">실행 컨설팅</th></tr></thead><tbody><tr><td class=\"cell-short\">대상</td><td class=\"cell-text\">과정별 정원(교육 상세 안내 참조)</td><td class=\"cell-text\">부서와 업무 1건(참여 직원 4~8명과 부서장)</td></tr><tr><td class=\"cell-short\">활용 자료</td><td class=\"cell-text\">교육용 가상 자료</td><td class=\"cell-text\">기관의 실제 업무 자료(보안 등급을 정한 범위 안)</td></tr><tr><td class=\"cell-short\">수행</td><td class=\"cell-text\">교육생이 실습</td><td class=\"cell-text\">컨설턴트와 부서가 함께 수행하고, 납품 책임은 컨설턴트</td></tr><tr><td class=\"cell-short\">기간</td><td class=\"cell-text\">과정별 2~49시간(교육 상세 안내 참조)</td><td class=\"cell-text\">부서 AI 적용 진단 1주 / 업무 AI 전환 실행 12주</td></tr><tr><td class=\"cell-short\">완료 확인</td><td class=\"cell-text\">과정별 실습 결과 확인</td><td class=\"cell-text\">단계별 판정 기록, 납품물 검사</td></tr><tr><td class=\"cell-short\">성과 확인</td><td class=\"cell-text\">실습 산출물, 오류 수정·재시험과 수행 변화 확인(과정별 방식 적용)</td><td class=\"cell-text\">도입 전후 처리시간 측정, 후임자 시연</td></tr></tbody></table></div><p>계약 규모와 예산 과목, 다음 연도 예산 반영 시점은 상담에서 안내합니다.</p></div>",
+      "html": "<div class=\"section-top\"><h2>왜 실행 컨설팅인가</h2></div><div class=\"prose\"><h3>교육은 개인의 실행 역량을, 컨설팅은 부서의 업무 변화를 완성합니다</h3><p>교육에서 익힌 방법을 현업에 쓰려면 실제 업무 자료, 업무망 환경, 개인정보 제약을 함께 고려해야 합니다</p><p>개인이 익힌 활용법이 순환보직 뒤에도 남도록, 부서 업무 1건의 처리 방식과 인수인계 체계를 함께 정리합니다</p><p>결과는 운영 중인 업무 흐름, 결재된 절차서, 도입 전후 측정 자료로 남습니다</p><h3>교육과 무엇이 다른가요?</h3><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table \"><colgroup><col class=\"col-stage\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"></colgroup><thead><tr><th scope=\"col\">구분</th><th scope=\"col\">교육</th><th scope=\"col\">실행 컨설팅</th></tr></thead><tbody><tr><td class=\"cell-short\">대상</td><td class=\"cell-text\">과정별 정원(교육 상세 안내 참조)</td><td class=\"cell-text\">부서와 업무 1건(참여 직원 4~8명과 부서장)</td></tr><tr><td class=\"cell-short\">활용 자료</td><td class=\"cell-text\">교육용 가상 자료</td><td class=\"cell-text\">기관의 실제 업무 자료(보안 등급을 정한 범위 안)</td></tr><tr><td class=\"cell-short\">수행</td><td class=\"cell-text\">교육생이 실습</td><td class=\"cell-text\">컨설턴트와 부서가 함께 수행하고, 납품 책임은 컨설턴트</td></tr><tr><td class=\"cell-short\">기간</td><td class=\"cell-text\">과정별 2~49시간(교육 상세 안내 참조)</td><td class=\"cell-text\">부서 AI 적용 진단 1주 / 업무 AI 전환 실행 12주</td></tr><tr><td class=\"cell-short\">완료 확인</td><td class=\"cell-text\">과정별 실습 결과 확인</td><td class=\"cell-text\">단계별 판정 기록, 납품물 검사</td></tr><tr><td class=\"cell-short\">성과 확인</td><td class=\"cell-text\">실습 산출물, 오류 수정·재시험과 수행 변화 확인(과정별 방식 적용)</td><td class=\"cell-text\">도입 전후 처리시간 측정, 후임자 시연</td></tr></tbody></table></div></div>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -193,7 +193,7 @@
           "page": "consulting",
           "selector": ".consulting-outline-print>.content-section:nth-of-type(1)",
           "print": true,
-          "printHtml": "<div class=\"section-top\"><h2>왜 실행 컨설팅인가</h2></div><div class=\"prose\"><p class=\"g1\">□ 교육은 개인의 실행 역량을, 컨설팅은 부서의 업무 변화를 완성함</p><p class=\"g2\">○ 교육에서 익힌 방법을 현업에 쓰려면 실제 업무 자료, 업무망 환경, 개인정보 제약을 함께 고려해야 함</p><p class=\"g2\">○ 개인이 익힌 활용법이 순환보직 뒤에도 남도록, 부서 업무 1건의 처리 방식과 인수인계 체계를 함께 정리함</p><p class=\"g2\">○ 결과는 운영 중인 업무 흐름, 결재된 절차서, 도입 전후 측정 자료로 남음</p><h3>교육과 무엇이 다른가요?</h3><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table \"><colgroup><col class=\"col-stage\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"></colgroup><thead><tr><th scope=\"col\">구분</th><th scope=\"col\">교육</th><th scope=\"col\">실행 컨설팅</th></tr></thead><tbody><tr><td class=\"cell-short\">대상</td><td class=\"cell-text\">과정별 정원(교육 상세 안내 참조)</td><td class=\"cell-text\">부서와 업무 1건(참여 직원 4~8명과 부서장)</td></tr><tr><td class=\"cell-short\">활용 자료</td><td class=\"cell-text\">교육용 가상 자료</td><td class=\"cell-text\">기관의 실제 업무 자료(보안 등급을 정한 범위 안)</td></tr><tr><td class=\"cell-short\">수행</td><td class=\"cell-text\">교육생이 실습</td><td class=\"cell-text\">컨설턴트와 부서가 함께 수행하고, 납품 책임은 컨설턴트</td></tr><tr><td class=\"cell-short\">기간</td><td class=\"cell-text\">과정별 2~49시간(교육 상세 안내 참조)</td><td class=\"cell-text\">부서 AI 적용 진단 1주 / 업무 AI 전환 실행 12주</td></tr><tr><td class=\"cell-short\">완료 확인</td><td class=\"cell-text\">과정별 실습 결과 확인</td><td class=\"cell-text\">단계별 판정 기록, 납품물 검사</td></tr><tr><td class=\"cell-short\">성과 확인</td><td class=\"cell-text\">실습 산출물, 오류 수정·재시험과 수행 변화 확인(과정별 방식 적용)</td><td class=\"cell-text\">도입 전후 처리시간 측정, 후임자 시연</td></tr></tbody></table></div><p class=\"gn\">※ 계약 규모와 예산 과목, 다음 연도 예산 반영 시점은 상담에서 안내합니다.</p></div>"
+          "printHtml": "<div class=\"section-top\"><h2>왜 실행 컨설팅인가</h2></div><div class=\"prose\"><p class=\"g1\">□ 교육은 개인의 실행 역량을, 컨설팅은 부서의 업무 변화를 완성함</p><p class=\"g2\">○ 교육에서 익힌 방법을 현업에 쓰려면 실제 업무 자료, 업무망 환경, 개인정보 제약을 함께 고려해야 함</p><p class=\"g2\">○ 개인이 익힌 활용법이 순환보직 뒤에도 남도록, 부서 업무 1건의 처리 방식과 인수인계 체계를 함께 정리함</p><p class=\"g2\">○ 결과는 운영 중인 업무 흐름, 결재된 절차서, 도입 전후 측정 자료로 남음</p><h3>교육과 무엇이 다른가요?</h3><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table \"><colgroup><col class=\"col-stage\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"></colgroup><thead><tr><th scope=\"col\">구분</th><th scope=\"col\">교육</th><th scope=\"col\">실행 컨설팅</th></tr></thead><tbody><tr><td class=\"cell-short\">대상</td><td class=\"cell-text\">과정별 정원(교육 상세 안내 참조)</td><td class=\"cell-text\">부서와 업무 1건(참여 직원 4~8명과 부서장)</td></tr><tr><td class=\"cell-short\">활용 자료</td><td class=\"cell-text\">교육용 가상 자료</td><td class=\"cell-text\">기관의 실제 업무 자료(보안 등급을 정한 범위 안)</td></tr><tr><td class=\"cell-short\">수행</td><td class=\"cell-text\">교육생이 실습</td><td class=\"cell-text\">컨설턴트와 부서가 함께 수행하고, 납품 책임은 컨설턴트</td></tr><tr><td class=\"cell-short\">기간</td><td class=\"cell-text\">과정별 2~49시간(교육 상세 안내 참조)</td><td class=\"cell-text\">부서 AI 적용 진단 1주 / 업무 AI 전환 실행 12주</td></tr><tr><td class=\"cell-short\">완료 확인</td><td class=\"cell-text\">과정별 실습 결과 확인</td><td class=\"cell-text\">단계별 판정 기록, 납품물 검사</td></tr><tr><td class=\"cell-short\">성과 확인</td><td class=\"cell-text\">실습 산출물, 오류 수정·재시험과 수행 변화 확인(과정별 방식 적용)</td><td class=\"cell-text\">도입 전후 처리시간 측정, 후임자 시연</td></tr></tbody></table></div></div>"
         }
       ]
     },
@@ -507,7 +507,7 @@
       "id": "execution-2",
       "page": "execution",
       "label": "상품 요약",
-      "html": "<h2>한눈에 보는 안내</h2><dl><div><dt>대상</dt><dd>정산·접수 검토 등 규칙이 정해진 반복업무 담당 부서</dd></div><div><dt>기간</dt><dd>12주</dd></div><div><dt>부서에 남는 것</dt><dd>운영 중인 업무 흐름·절차서·인수인계서</dd></div><div><dt>부서 부담</dt><dd>업무 전담자 정·부 2명 지정, 단계별 확인과 시범 적용 참여</dd></div></dl><p class=\"summary-contact\">공통 진행 원칙: https://boherdang-ops.github.io/ai-administrative-innovation/consulting/#common-principles<br>AI행정혁신연구소 · 02-717-1318 · contact@happybrain.ai.kr</p>",
+      "html": "<h2>한눈에 보는 안내</h2><dl><div><dt>대상</dt><dd>정산·접수 검토, 정기보고 작성처럼 같은 규칙으로 반복되는 업무를 맡은 부서</dd></div><div><dt>기간</dt><dd>12주</dd></div><div><dt>부서에 남는 것</dt><dd>운영 중인 업무 흐름·절차서·인수인계서</dd></div><div><dt>부서 부담</dt><dd>업무 전담자 정·부 2명 지정, 단계별 확인과 시범 적용 참여</dd></div></dl><p class=\"summary-contact\">공통 진행 원칙: https://boherdang-ops.github.io/ai-administrative-innovation/consulting/#common-principles<br>AI행정혁신연구소 · 02-717-1318 · contact@happybrain.ai.kr</p>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -631,7 +631,7 @@
       "id": "execution-10",
       "page": "execution",
       "label": "적용 업무 유형",
-      "html": "<div class=\"section-top\"><h2>적용 업무 유형</h2></div><div class=\"prose\"><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table  application-types-table\"><colgroup><col class=\"col-type\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"><col class=\"col-text\" data-col=\"3\"></colgroup><thead><tr><th scope=\"col\">유형</th><th scope=\"col\">예시</th><th scope=\"col\">측정 단위</th><th scope=\"col\">유의점</th></tr></thead><tbody><tr><td class=\"cell-short\">정형 검토</td><td class=\"cell-text\">보조금 정산 검토, 신청서 요건 검토, 자료 대조, 접수 분류</td><td class=\"cell-text\">같은 종류의 업무 10~20건, 건별 시작·종료 시각 기록(확인·수정 시간 포함)</td><td class=\"cell-text\">최종 판단과 결재는 담당자가 합니다.</td></tr><tr><td class=\"cell-short\">정기보고</td><td class=\"cell-text\">주간 사업 추진 현황 보고, 월별 자료 취합과 정기보고</td><td class=\"cell-text\">실제 보고 1주기 작성·갱신 시간(취합·계산·검산과 AI 초안 확인·수정 시간 포함)</td><td class=\"cell-text\">숫자는 정해진 산식으로 계산하고, AI는 증감 사유 문장 초안에만 씁니다. 다른 직원이 산식 명세에 따라 독립 검산합니다.</td></tr><tr><td class=\"cell-short\">기록 문서화</td><td class=\"cell-text\">위원회 회의록, 상담 기록, 현장점검 결과보고</td><td class=\"cell-text\">같은 종류의 업무 10~20건, 건별 시작·종료 시각 기록(확인·수정 시간 포함)</td><td class=\"cell-text\">설계 단계에서 담당자가 반드시 확인할 지점과 AI 결과를 쓰지 않고 멈출 기준을 정해 둡니다.</td></tr></tbody></table></div></div>",
+      "html": "<div class=\"section-top\"><h2>적용 업무 유형</h2></div><div class=\"prose\"><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table  application-types-table\"><colgroup><col class=\"col-type\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"><col class=\"col-text\" data-col=\"3\"></colgroup><thead><tr><th scope=\"col\">유형</th><th scope=\"col\">예시</th><th scope=\"col\">측정 단위</th><th scope=\"col\">유의점</th></tr></thead><tbody><tr><td class=\"cell-short\">정형 검토</td><td class=\"cell-text\">보조금 정산 검토, 신청서 요건 검토, 자료 대조, 접수 분류</td><td class=\"cell-text\">같은 종류의 업무 10~20건, 건별 시작·종료 시각 기록(확인·수정 시간 포함)</td><td class=\"cell-text\">최종 판단과 결재는 담당자가 합니다.</td></tr><tr><td class=\"cell-short\">정기보고</td><td class=\"cell-text\">주간 사업 추진 현황 보고, 월별 자료 취합과 정기보고</td><td class=\"cell-text\">실제 보고 1주기 작성·갱신 시간(취합·계산·검산과 AI 초안 확인·수정 시간 포함)</td><td class=\"cell-text\">숫자는 정해진 산식으로 계산하고, AI는 증감 사유 문장 초안에만 씁니다. 다른 직원이 산식 명세에 따라 독립 검산합니다. 원자료가 매 주기 같은 형태로 나옵니다.</td></tr><tr><td class=\"cell-short\">기록 문서화</td><td class=\"cell-text\">위원회 회의록, 상담 기록, 현장점검 결과보고</td><td class=\"cell-text\">같은 종류의 업무 10~20건, 건별 시작·종료 시각 기록(확인·수정 시간 포함)</td><td class=\"cell-text\">설계 단계에서 담당자가 반드시 확인할 지점과 AI 결과를 쓰지 않고 멈출 기준을 정해 둡니다.</td></tr></tbody></table></div></div>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -643,7 +643,7 @@
           "page": "execution",
           "selector": ".consulting-outline-print>.content-section:nth-of-type(2)",
           "print": true,
-          "printHtml": "<div class=\"section-top\"><h2>적용 업무 유형</h2></div><div class=\"prose\"><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table  application-types-table\"><colgroup><col class=\"col-type\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"><col class=\"col-text\" data-col=\"3\"></colgroup><thead><tr><th scope=\"col\">유형</th><th scope=\"col\">예시</th><th scope=\"col\">측정 단위</th><th scope=\"col\">유의점</th></tr></thead><tbody><tr><td class=\"cell-short\">정형 검토</td><td class=\"cell-text\">보조금 정산 검토, 신청서 요건 검토, 자료 대조, 접수 분류</td><td class=\"cell-text\">같은 종류의 업무 10~20건, 건별 시작·종료 시각 기록(확인·수정 시간 포함)</td><td class=\"cell-text\">최종 판단과 결재는 담당자가 합니다.</td></tr><tr><td class=\"cell-short\">정기보고</td><td class=\"cell-text\">주간 사업 추진 현황 보고, 월별 자료 취합과 정기보고</td><td class=\"cell-text\">실제 보고 1주기 작성·갱신 시간(취합·계산·검산과 AI 초안 확인·수정 시간 포함)</td><td class=\"cell-text\">숫자는 정해진 산식으로 계산하고, AI는 증감 사유 문장 초안에만 씁니다. 다른 직원이 산식 명세에 따라 독립 검산합니다.</td></tr><tr><td class=\"cell-short\">기록 문서화</td><td class=\"cell-text\">위원회 회의록, 상담 기록, 현장점검 결과보고</td><td class=\"cell-text\">같은 종류의 업무 10~20건, 건별 시작·종료 시각 기록(확인·수정 시간 포함)</td><td class=\"cell-text\">설계 단계에서 담당자가 반드시 확인할 지점과 AI 결과를 쓰지 않고 멈출 기준을 정해 둡니다.</td></tr></tbody></table></div></div>"
+          "printHtml": "<div class=\"section-top\"><h2>적용 업무 유형</h2></div><div class=\"prose\"><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table  application-types-table\"><colgroup><col class=\"col-type\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"><col class=\"col-text\" data-col=\"3\"></colgroup><thead><tr><th scope=\"col\">유형</th><th scope=\"col\">예시</th><th scope=\"col\">측정 단위</th><th scope=\"col\">유의점</th></tr></thead><tbody><tr><td class=\"cell-short\">정형 검토</td><td class=\"cell-text\">보조금 정산 검토, 신청서 요건 검토, 자료 대조, 접수 분류</td><td class=\"cell-text\">같은 종류의 업무 10~20건, 건별 시작·종료 시각 기록(확인·수정 시간 포함)</td><td class=\"cell-text\">최종 판단과 결재는 담당자가 합니다.</td></tr><tr><td class=\"cell-short\">정기보고</td><td class=\"cell-text\">주간 사업 추진 현황 보고, 월별 자료 취합과 정기보고</td><td class=\"cell-text\">실제 보고 1주기 작성·갱신 시간(취합·계산·검산과 AI 초안 확인·수정 시간 포함)</td><td class=\"cell-text\">숫자는 정해진 산식으로 계산하고, AI는 증감 사유 문장 초안에만 씁니다. 다른 직원이 산식 명세에 따라 독립 검산합니다. 원자료가 매 주기 같은 형태로 나옵니다.</td></tr><tr><td class=\"cell-short\">기록 문서화</td><td class=\"cell-text\">위원회 회의록, 상담 기록, 현장점검 결과보고</td><td class=\"cell-text\">같은 종류의 업무 10~20건, 건별 시작·종료 시각 기록(확인·수정 시간 포함)</td><td class=\"cell-text\">설계 단계에서 담당자가 반드시 확인할 지점과 AI 결과를 쓰지 않고 멈출 기준을 정해 둡니다.</td></tr></tbody></table></div></div>"
         }
       ]
     },
@@ -671,7 +671,7 @@
       "id": "execution-12",
       "page": "execution",
       "label": "대상 업무와 부서",
-      "html": "<div class=\"section-top\"><h2>대상 업무와 부서</h2></div><div class=\"prose\"><h3>이런 업무에 적합합니다</h3><p>정형 업무 처리: 보조금 정산 검토, 신청서 요건 검토, 자료 대조, 접수 분류</p><p>기록을 정형 문서로 바꾸는 업무: 위원회 회의록, 상담 기록, 현장점검 결과보고</p><p>정형 검토·기록 문서화: 월 처리 건수가 많고, 같은 규칙으로 반복되며, 업무 전담자 2명을 지정할 수 있는 부서가 대상입니다</p><p>정기보고: 같은 형식으로 주기적으로 작성하고, 자료 취합·계산에 시간이 많이 드는 보고</p><p>정기보고 원자료(엑셀, 시스템 출력 자료)가 매 주기 같은 형태로 나오는 보고</p><h3>이런 경우에는 다른 방법을 권합니다</h3><p>월 몇 건 안 되는 정형 검토·기록 문서화 업무 → 담당자 교육이 비용 대비 효과가 큽니다</p><p>주민의 권리·급부를 AI가 직접 결정해야 하는 업무 → 최종 판단은 반드시 담당자가 하는 구조로만 진행합니다</p><h3>대상 업무를 정하는 방법</h3><p>어떤 업무를 바꿀지 아직 정하지 못한 부서 → 부서 AI 적용 진단을 먼저 권합니다</p><p>대상 업무가 정해져 있으면 바로 업무 AI 전환 실행을 시작할 수 있습니다. 착수 후 3주 안에 실제 자료로 대상 업무를 확정합니다.</p></div>",
+      "html": "<div class=\"section-top\"><h2>대상 업무와 부서</h2></div><div class=\"prose\"><h3>이런 업무에 적합합니다</h3><p>같은 규칙으로 반복되고 건수나 주기가 정해진 업무</p><p>업무 전담자 2명을 지정할 수 있는 부서가 대상입니다</p><h3>이런 경우에는 다른 방법을 권합니다</h3><p>월 몇 건 안 되는 정형 검토·기록 문서화 업무 → 담당자 교육이 비용 대비 효과가 큽니다</p><p>주민의 권리·급부를 AI가 직접 결정해야 하는 업무 → 최종 판단은 반드시 담당자가 하는 구조로만 진행합니다</p><h3>대상 업무를 정하는 방법</h3><p>어떤 업무를 바꿀지 아직 정하지 못한 부서 → 부서 AI 적용 진단을 먼저 권합니다</p><p>대상 업무가 정해져 있으면 바로 업무 AI 전환 실행을 시작할 수 있습니다. 착수 후 3주 안에 실제 자료로 대상 업무를 확정합니다.</p></div>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -683,7 +683,7 @@
           "page": "execution",
           "selector": ".consulting-outline-print>.content-section:nth-of-type(4)",
           "print": true,
-          "printHtml": "<div class=\"section-top\"><h2>대상 업무와 부서</h2></div><div class=\"prose\"><p class=\"g1\">□ 이런 업무에 적합함</p><p class=\"g2\">○ 정형 업무 처리: 보조금 정산 검토, 신청서 요건 검토, 자료 대조, 접수 분류</p><p class=\"g2\">○ 기록을 정형 문서로 바꾸는 업무: 위원회 회의록, 상담 기록, 현장점검 결과보고</p><p class=\"g2\">○ 정형 검토·기록 문서화: 월 처리 건수가 많고, 같은 규칙으로 반복되며, 업무 전담자 2명을 지정할 수 있는 부서</p><p class=\"g2\">○ 정기보고: 같은 형식으로 주기적으로 작성하고, 자료 취합·계산에 시간이 많이 드는 보고</p><p class=\"g2\">○ 정기보고 원자료(엑셀, 시스템 출력 자료)가 매 주기 같은 형태로 나오는 보고</p><p class=\"g1\">□ 이런 경우에는 다른 방법을 권함</p><p class=\"g2\">○ 월 몇 건 안 되는 정형 검토·기록 문서화 업무 → 담당자 교육이 비용 대비 효과가 큼</p><p class=\"g2\">○ 주민의 권리·급부를 AI가 직접 결정해야 하는 업무 → 최종 판단은 반드시 담당자가 하는 구조로만 진행함</p><p class=\"g1\">□ 대상 업무를 정하는 방법</p><p class=\"g2\">○ 어떤 업무를 바꿀지 아직 정하지 못한 부서 → 부서 AI 적용 진단을 먼저 권함</p><p class=\"g2\">○ 대상 업무가 정해져 있으면 바로 업무 AI 전환 실행을 시작할 수 있습니다. 착수 후 3주 안에 실제 자료로 대상 업무를 확정합니다.</p></div>"
+          "printHtml": "<div class=\"section-top\"><h2>대상 업무와 부서</h2></div><div class=\"prose\"><p class=\"g1\">□ 이런 업무에 적합함</p><p class=\"g2\">○ 같은 규칙으로 반복되고 건수나 주기가 정해진 업무</p><p class=\"g2\">○ 업무 전담자 2명을 지정할 수 있는 부서</p><p class=\"g1\">□ 이런 경우에는 다른 방법을 권함</p><p class=\"g2\">○ 월 몇 건 안 되는 정형 검토·기록 문서화 업무 → 담당자 교육이 비용 대비 효과가 큼</p><p class=\"g2\">○ 주민의 권리·급부를 AI가 직접 결정해야 하는 업무 → 최종 판단은 반드시 담당자가 하는 구조로만 진행함</p><p class=\"g1\">□ 대상 업무를 정하는 방법</p><p class=\"g2\">○ 어떤 업무를 바꿀지 아직 정하지 못한 부서 → 부서 AI 적용 진단을 먼저 권함</p><p class=\"g2\">○ 대상 업무가 정해져 있으면 바로 업무 AI 전환 실행을 시작할 수 있습니다. 착수 후 3주 안에 실제 자료로 대상 업무를 확정합니다.</p></div>"
         }
       ]
     },
@@ -791,7 +791,7 @@
       "id": "units-0",
       "page": "units",
       "label": "큰 제목·소개",
-      "html": "<p class=\"eyebrow\">맞춤 조립 패키지</p><h1>유닛 카탈로그</h1><p>산출물 하나를 완성하는 실습 단위, 유닛 19개로 기관의 직무 교육을 구성합니다.</p>",
+      "html": "<p class=\"eyebrow\">교육 · 직무 실습 과정</p><h1>실습 주제 목록</h1><p>직무 실습 과정을 이루는 95분 실습 19개입니다. 실습 주제마다 업무 파일 1개를 완성합니다.</p>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -804,42 +804,28 @@
     {
       "id": "units-1",
       "page": "units",
-      "label": "유닛 카탈로그 안내",
-      "html": "<div class=\"section-top\"><h2>유닛 카탈로그 안내</h2></div><div class=\"prose\"><p>맞춤 조립 패키지(P1~P4)는 95분 유닛 3~4개로 하루 7시간을 편성합니다. 유닛 하나마다 산출물 1종을 실제 파일로 완성합니다. 기관 업무에 맞게 1일 유닛 중 최대 2개까지 아래 유닛으로 바꿀 수 있으며, 3개 이상 바꾸면 맞춤 과정으로 설계합니다.</p><ul><li>모든 유닛은 ① 원자료·조건 확인 15분 → ② AI 초안·근거 대조 45분 → ③ 조건 변경 반영 25분 → ④ 저장·재사용 요청문 10분의 4단계로 진행합니다.</li><li>AID-03은 유닛 2개 분량(190분)을 쓰는 확장 유닛입니다. XLS-04·XLS-05·AID-03은 사전 진단 후 편성합니다.</li><li>함께 편성을 권장하는 유닛: DOC-02는 DOC-01과, DOC-04는 DOC-03과, PLN-06은 PLN-05와, AID-02는 AID-01과 함께 편성합니다.</li><li>개설 시기·AI 서비스 및 계정·운영 조건은 상담 시 안내합니다.</li></ul></div>",
+      "label": "실습 주제 진행 안내",
+      "html": "<section class=\"content-section\"><div class=\"section-top\"><h2>실습 주제는 이렇게 진행합니다</h2></div><div class=\"prose\"><ol class=\"practice-stages\"><li>자료와 조건 확인 15분</li><li>AI로 초안을 만들고 원문과 대조 45분</li><li>바뀐 조건을 반영해 수정본 저장 25분</li><li>저장하고 다시 쓸 AI 요청문 남기기 10분</li></ol><p>직무 실습 과정마다 실습 주제 4개가 들어 있고, 2개까지 다른 주제로 바꿀 수 있습니다.</p><p>개인 AI 업무 도우미·간이 도구 만들기 실습(P4)은 95분 실습 주제 2개와 190분 실습 주제 1개로 진행합니다.</p></div></section>",
       "visible": true,
       "edited": false,
       "targets": [
         {
           "page": "units",
-          "selector": "main>.content-section:nth-of-type(1)"
+          "selector": ".topic-introduction"
         }
       ]
     },
     {
       "id": "units-2",
       "page": "units",
-      "label": "전체 유닛(19개)",
-      "html": "<div class=\"section-top\"><h2>전체 유닛(19개)</h2></div><div class=\"prose\"><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table unit-catalog-table\"><colgroup><col class=\"col-code\" data-col=\"0\"><col class=\"col-unit\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"><col class=\"col-time\" data-col=\"3\"><col class=\"col-plan\" data-col=\"4\"></colgroup><thead><tr><th scope=\"col\">코드</th><th scope=\"col\">유닛명</th><th scope=\"col\">실습 산출물</th><th scope=\"col\">시간</th><th scope=\"col\">기본 편성</th></tr></thead><tbody><tr><td class=\"cell-short\">DOC-01</td><td class=\"cell-text\">자료제출 회신공문·결재보고</td><td class=\"cell-text\">회신공문·1쪽 결재보고·실적표</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P1</td></tr><tr><td class=\"cell-short\">DOC-02</td><td class=\"cell-text\">결재 반려·수정 지시 반영</td><td class=\"cell-text\">공문·보고·붙임 일괄 수정본·수정 대조표</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">교체 유닛</td></tr><tr><td class=\"cell-short\">DOC-03</td><td class=\"cell-text\">회의록 작성</td><td class=\"cell-text\">교정 전사·결정/제안/보류 회의록</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P1</td></tr><tr><td class=\"cell-short\">DOC-04</td><td class=\"cell-text\">후속 업무표</td><td class=\"cell-text\">담당·기한·미정 구분 업무표</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P1</td></tr><tr><td class=\"cell-short\">DOC-05</td><td class=\"cell-text\">주민 안내문·문자·FAQ</td><td class=\"cell-text\">안내문·200자 문자·자주 묻는 질문 5개</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P1</td></tr><tr><td class=\"cell-short\">XLS-01</td><td class=\"cell-text\">원자료 정리 규칙</td><td class=\"cell-text\">정리 이력·유지/수정/제외 대조</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P2</td></tr><tr><td class=\"cell-short\">XLS-02</td><td class=\"cell-text\">검산 집계표</td><td class=\"cell-text\">조건별 합계 수식(SUMIFS) 집계·독립 검산</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P2</td></tr><tr><td class=\"cell-short\">XLS-03</td><td class=\"cell-text\">차트·1쪽 현황 메모</td><td class=\"cell-text\">차트 2종·메모</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P2</td></tr><tr><td class=\"cell-short\">XLS-04</td><td class=\"cell-text\">월별 파일 취합·갱신</td><td class=\"cell-text\">엑셀 파일 자동 취합 기능(Power Query) 취합본·파일별 검산</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P2</td></tr><tr><td class=\"cell-short\">XLS-05</td><td class=\"cell-text\">취합 오류 진단·복구</td><td class=\"cell-text\">오류별 재실행 기록</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">교체 유닛</td></tr><tr><td class=\"cell-short\">PLN-01</td><td class=\"cell-text\">사례 3건 비교표</td><td class=\"cell-text\">원문·기준일 목록·비교표(원문 제공)</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P3</td></tr><tr><td class=\"cell-short\">PLN-02</td><td class=\"cell-text\">적용 대안·조건 검토 메모</td><td class=\"cell-text\">대안 2개·필요 조건·1쪽 메모</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">교체 유닛</td></tr><tr><td class=\"cell-short\">PLN-03</td><td class=\"cell-text\">사업 운영계획·일정</td><td class=\"cell-text\">활동·담당·일정표</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P3</td></tr><tr><td class=\"cell-short\">PLN-04</td><td class=\"cell-text\">수식 예산표·지표</td><td class=\"cell-text\">예산 수식·한도 판정·지표 정의</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P3</td></tr><tr><td class=\"cell-short\">PLN-05</td><td class=\"cell-text\">정책 설명 PPT 구성</td><td class=\"cell-text\">5~7장 편집 가능 PPT</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P3</td></tr><tr><td class=\"cell-short\">PLN-06</td><td class=\"cell-text\">발표 메모·예상 질문</td><td class=\"cell-text\">발표 메모·질의 대응·자료 변경 대조</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">교체 유닛</td></tr><tr><td class=\"cell-short\">AID-01</td><td class=\"cell-text\">규정·서식 자료 정리</td><td class=\"cell-text\">현행·보관 자료 목록·답변 지침</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P4</td></tr><tr><td class=\"cell-short\">AID-02</td><td class=\"cell-text\">개인 AI 업무 도우미 구성·시험</td><td class=\"cell-text\">저장형 도우미·근거 시험표</td><td class=\"cell-short\">95분</td><td class=\"cell-short\">P4</td></tr><tr><td class=\"cell-short\">AID-03</td><td class=\"cell-text\">간이 업무 도구 제작·시험·인계</td><td class=\"cell-text\">설치 없이 여는 웹 파일 도구(HTML)·시험표·다른 PC 실행 기록·사용 안내 1쪽</td><td class=\"cell-short\">190분</td><td class=\"cell-short\">P4</td></tr></tbody></table></div></div>",
+      "label": "직무별 실습 주제 19개",
+      "html": "<section class=\"practice-topic-group\"><h2>문서·회의·안내</h2><p>공문·회의록·업무표·주민 안내문을 쓰는 실습</p><div class=\"practice-topic-grid\"><article class=\"practice-topic-card\" id=\"topic-DOC-01\"><div class=\"topic-card-heading\"><h3>자료제출 회신공문·결재보고</h3><span class=\"topic-tag\">DOC-01</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>요청 공문과 부서 메모에서 확인된 사실만 가려, 회신공문·1쪽 결재보고·실적표를 같은 사실로 작성합니다.</dd></div><div><dt>완성하는 파일</dt><dd>회신공문·1쪽 결재보고·실적표</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P1\">문서·회의·주민 안내 실습<small class=\"topic-tag\">P1</small> →</a></dd></div><div><dt>함께 하면 좋은 주제</dt><dd><a href=\"#topic-DOC-02\">결재 반려·수정 지시 반영<small class=\"topic-tag\">DOC-02</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-DOC-02\"><div class=\"topic-card-heading\"><h3>결재 반려·수정 지시 반영</h3><span class=\"topic-tag\">DOC-02</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>결재 반려나 상사의 수정 지시를 '바로 고칠 것·확인할 것·되물을 것'으로 나누고, 공문·보고·붙임을 함께 고칩니다. 지시하지 않은 문장은 그대로 둡니다.</dd></div><div><dt>완성하는 파일</dt><dd>공문·보고·붙임 일괄 수정본·수정 대조표</dd></div><div><dt>들어 있는 과정</dt><dd>바꿔 넣는 주제</dd></div><div><dt>함께 하면 좋은 주제</dt><dd><a href=\"#topic-DOC-01\">자료제출 회신공문·결재보고<small class=\"topic-tag\">DOC-01</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-DOC-03\"><div class=\"topic-card-heading\"><h3>회의록 작성</h3><span class=\"topic-tag\">DOC-03</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>회의 음성을 받아 적어 날짜·숫자·발언자를 바로잡고, 결정·제안·보류를 구분한 회의록을 씁니다.</dd></div><div><dt>완성하는 파일</dt><dd>받아 적은 글 교정본·결정/제안/보류 회의록</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P1\">문서·회의·주민 안내 실습<small class=\"topic-tag\">P1</small> →</a></dd></div><div><dt>함께 하면 좋은 주제</dt><dd><a href=\"#topic-DOC-04\">후속 업무표<small class=\"topic-tag\">DOC-04</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-DOC-04\"><div class=\"topic-card-heading\"><h3>후속 업무표</h3><span class=\"topic-tag\">DOC-04</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>회의록에서 후속 업무를 뽑아 담당·기한·근거가 있는 업무표를 만들고, 정해지지 않은 것은 '미정'으로 남깁니다.</dd></div><div><dt>완성하는 파일</dt><dd>담당·기한·미정 구분 업무표</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P1\">문서·회의·주민 안내 실습<small class=\"topic-tag\">P1</small> →</a></dd></div><div><dt>함께 하면 좋은 주제</dt><dd><a href=\"#topic-DOC-03\">회의록 작성<small class=\"topic-tag\">DOC-03</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-DOC-05\"><div class=\"topic-card-heading\"><h3>주민 안내문·문자·자주 묻는 질문</h3><span class=\"topic-tag\">DOC-05</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>모집 공고의 조건을 표로 정리해, 홈페이지 안내문·200자 문자·자주 묻는 질문 5개를 같은 조건으로 씁니다.</dd></div><div><dt>완성하는 파일</dt><dd>안내문·200자 문자·자주 묻는 질문 5개</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P1\">문서·회의·주민 안내 실습<small class=\"topic-tag\">P1</small> →</a></dd></div></dl></article></div></section><section class=\"practice-topic-group\"><h2>엑셀 정리·집계·취합</h2><p>실적·통계 자료를 다루는 실습</p><div class=\"practice-topic-grid\"><article class=\"practice-topic-card\" id=\"topic-XLS-01\"><div class=\"topic-card-heading\"><h3>원자료 정리 규칙</h3><span class=\"topic-tag\">XLS-01</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>표 자료의 빈칸·0·중복을 구분해 정리 규칙을 정하고, 무엇을 고치고 뺐는지 기록을 남깁니다.</dd></div><div><dt>완성하는 파일</dt><dd>정리 이력·유지/수정/제외 대조</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P2\">엑셀 정리·집계·취합 실습<small class=\"topic-tag\">P2</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-XLS-02\"><div class=\"topic-card-heading\"><h3>검산 집계표</h3><span class=\"topic-tag\">XLS-02</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>AI가 제안한 수식으로 월별·시설별 집계표를 만들고, 따로 계산한 값과 대조해 검산합니다.</dd></div><div><dt>완성하는 파일</dt><dd>조건별 합계 수식(SUMIFS) 집계·독립 검산</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P2\">엑셀 정리·집계·취합 실습<small class=\"topic-tag\">P2</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-XLS-03\"><div class=\"topic-card-heading\"><h3>차트·1쪽 현황 메모</h3><span class=\"topic-tag\">XLS-03</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>집계표에 연결된 차트 2개를 만들고, 관찰한 사실과 추정을 구분한 1쪽 현황 메모를 씁니다.</dd></div><div><dt>완성하는 파일</dt><dd>차트 2종·메모</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P2\">엑셀 정리·집계·취합 실습<small class=\"topic-tag\">P2</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-XLS-04\"><div class=\"topic-card-heading\"><h3>월별 파일 취합·갱신</h3><span class=\"topic-tag\">XLS-04</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>같은 양식의 월별 파일을 엑셀 자동 취합 기능(파워 쿼리)으로 합치고, 새 파일이 오면 새로 고침으로 갱신합니다.</dd></div><div><dt>완성하는 파일</dt><dd>엑셀 자동 취합 기능(파워 쿼리) 취합본·파일별 검산</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P2\">엑셀 정리·집계·취합 실습<small class=\"topic-tag\">P2</small> →</a></dd></div><div><dt>필요한 기초</dt><dd>엑셀 기초 수식, 파워 쿼리 사용 가능 PC</dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-XLS-05\"><div class=\"topic-card-heading\"><h3>취합 오류 진단·복구</h3><span class=\"topic-tag\">XLS-05</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>월별 취합에서 생긴 오류의 원인을 찾아 고치고, 오류마다 다시 실행한 기록을 남깁니다.</dd></div><div><dt>완성하는 파일</dt><dd>오류별 재실행 기록</dd></div><div><dt>들어 있는 과정</dt><dd>바꿔 넣는 주제</dd></div><div><dt>필요한 기초</dt><dd>엑셀 기초 수식, 파워 쿼리 사용 가능 PC</dd></div></dl></article></div></section><section class=\"practice-topic-group\"><h2>사업 조사·계획·예산·발표</h2><p>사업 한 건을 조사부터 설명 자료까지</p><div class=\"practice-topic-grid\"><article class=\"practice-topic-card\" id=\"topic-PLN-01\"><div class=\"topic-card-heading\"><h3>사례 3건 비교표</h3><span class=\"topic-tag\">PLN-01</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>다른 지자체 사례 3건의 공식 원문을 같은 기준으로 비교하고, 값마다 원문 위치를 붙입니다.</dd></div><div><dt>완성하는 파일</dt><dd>원문·기준일 목록·비교표(원문 제공)</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P3\">사업 조사·계획·예산·발표 실습<small class=\"topic-tag\">P3</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-PLN-02\"><div class=\"topic-card-heading\"><h3>적용 대안·조건 검토 메모</h3><span class=\"topic-tag\">PLN-02</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>비교한 사례를 우리 기관에 적용할 대안 2개와 필요한 조건을 1쪽 메모로 정리합니다.</dd></div><div><dt>완성하는 파일</dt><dd>대안 2개·필요 조건·1쪽 메모</dd></div><div><dt>들어 있는 과정</dt><dd>바꿔 넣는 주제</dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-PLN-03\"><div class=\"topic-card-heading\"><h3>사업 운영계획·일정</h3><span class=\"topic-tag\">PLN-03</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>사업의 준비·모집·운영·정리 활동을 담당·일정과 함께 겹치지 않게 배치합니다.</dd></div><div><dt>완성하는 파일</dt><dd>활동·담당·일정표</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P3\">사업 조사·계획·예산·발표 실습<small class=\"topic-tag\">P3</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-PLN-04\"><div class=\"topic-card-heading\"><h3>수식 예산표·지표</h3><span class=\"topic-tag\">PLN-04</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>단가·수량·횟수 수식으로 예산표와 한도 판정을 만들고, 예산이 줄면 활동과 목표를 함께 고칩니다.</dd></div><div><dt>완성하는 파일</dt><dd>예산 수식·한도 판정·지표 정의</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P3\">사업 조사·계획·예산·발표 실습<small class=\"topic-tag\">P3</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-PLN-05\"><div class=\"topic-card-heading\"><h3>정책 설명 PPT 구성</h3><span class=\"topic-tag\">PLN-05</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>정책 자료의 결론·근거·미확정 사항을 나누고, 청중에 맞춘 편집 가능한 설명 PPT 5~7장을 만듭니다.</dd></div><div><dt>완성하는 파일</dt><dd>5~7장 편집 가능 PPT</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P3\">사업 조사·계획·예산·발표 실습<small class=\"topic-tag\">P3</small> →</a></dd></div><div><dt>함께 하면 좋은 주제</dt><dd><a href=\"#topic-PLN-06\">발표 메모·예상 질문<small class=\"topic-tag\">PLN-06</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-PLN-06\"><div class=\"topic-card-heading\"><h3>발표 메모·예상 질문</h3><span class=\"topic-tag\">PLN-06</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>설명 자료의 발표 메모와 예상 질문·답변을 만들고, 자료가 바뀌면 함께 고칩니다.</dd></div><div><dt>완성하는 파일</dt><dd>발표 메모·질의 대응·자료 변경 대조</dd></div><div><dt>들어 있는 과정</dt><dd>바꿔 넣는 주제</dd></div><div><dt>함께 하면 좋은 주제</dt><dd><a href=\"#topic-PLN-05\">정책 설명 PPT 구성<small class=\"topic-tag\">PLN-05</small> →</a></dd></div></dl></article></div></section><section class=\"practice-topic-group\"><h2>개인 AI 업무 도우미·간이 도구</h2><p>반복 질문과 손으로 세는 업무를 도구로</p><div class=\"practice-topic-grid\"><article class=\"practice-topic-card\" id=\"topic-AID-01\"><div class=\"topic-card-heading\"><h3>규정·서식 자료 정리</h3><span class=\"topic-tag\">AID-01</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>업무 지침·서식에서 현행본과 구판을 나누고, AI 도우미가 답할 범위와 '답·근거·보류' 규칙을 정합니다.</dd></div><div><dt>완성하는 파일</dt><dd>현행·보관 자료 목록·답변 지침</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P4\">개인 AI 업무 도우미·간이 도구 만들기 실습<small class=\"topic-tag\">P4</small> →</a></dd></div><div><dt>함께 하면 좋은 주제</dt><dd><a href=\"#topic-AID-02\">개인 AI 업무 도우미 구성·시험<small class=\"topic-tag\">AID-02</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-AID-02\"><div class=\"topic-card-heading\"><h3>개인 AI 업무 도우미 구성·시험</h3><span class=\"topic-tag\">AID-02</span><span class=\"topic-time\">95분</span></div><dl><div><dt>무엇을 하나요</dt><dd>정리한 자료와 규칙을 저장해 두고 다시 쓰는 개인 AI 업무 도우미를 만들고, 자료 밖 질문 등으로 시험합니다.</dd></div><div><dt>완성하는 파일</dt><dd>자료를 저장해 두고 다시 쓰는 AI 도우미·근거 시험표</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P4\">개인 AI 업무 도우미·간이 도구 만들기 실습<small class=\"topic-tag\">P4</small> →</a></dd></div><div><dt>함께 하면 좋은 주제</dt><dd><a href=\"#topic-AID-01\">규정·서식 자료 정리<small class=\"topic-tag\">AID-01</small> →</a></dd></div></dl></article><article class=\"practice-topic-card\" id=\"topic-AID-03\"><div class=\"topic-card-heading\"><h3>간이 업무 도구 제작·시험·인계</h3><span class=\"topic-tag\">AID-03</span><span class=\"topic-time\">190분</span></div><dl><div><dt>무엇을 하나요</dt><dd>접수 현황처럼 손으로 세던 일을 설치 없이 여는 웹 파일 도구로 만들고, 백업·복원과 다른 PC 실행까지 확인합니다(190분).</dd></div><div><dt>완성하는 파일</dt><dd>설치 없이 여는 웹 파일 도구(HTML)·시험표·다른 PC 실행 기록·사용 안내 1쪽</dd></div><div><dt>들어 있는 과정</dt><dd><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/#P4\">개인 AI 업무 도우미·간이 도구 만들기 실습<small class=\"topic-tag\">P4</small> →</a></dd></div><div><dt>필요한 기초</dt><dd>AI 기본 활용, 파일·표 구조 이해</dd></div></dl></article></div></section>",
       "visible": true,
       "edited": false,
       "targets": [
         {
           "page": "units",
-          "selector": "main>.content-section:nth-of-type(2)"
-        }
-      ]
-    },
-    {
-      "id": "units-3",
-      "page": "units",
-      "label": "운영 단위",
-      "html": "<div class=\"section-top\"><h2>운영 단위</h2></div><div class=\"prose\"><p class=\"table-scroll-hint\">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table operating-unit-table\"><colgroup><col class=\"col-method\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"></colgroup><thead><tr><th scope=\"col\">단위</th><th scope=\"col\">구성</th><th scope=\"col\">용도</th></tr></thead><tbody><tr><td class=\"cell-short\">2시간 특강</td><td class=\"cell-text\">유닛 1개 + 안내 15분</td><td class=\"cell-text\">부서 자체 교육, 직무 맛보기</td></tr><tr><td class=\"cell-short\">반일(3.5시간)</td><td class=\"cell-text\">유닛 2개 + 시작 진단·종합 확인 축약</td><td class=\"cell-text\">연수원 반일 과목</td></tr><tr><td class=\"cell-short\">1일(7시간)</td><td class=\"cell-text\">패키지 1종</td><td class=\"cell-text\">기본 과정</td></tr><tr><td class=\"cell-short\">2일(14시간)</td><td class=\"cell-text\">패키지 2종, 또는 패키지 + 교체 유닛 4개</td><td class=\"cell-text\">직무 심화 과정</td></tr><tr><td class=\"cell-short\">맞춤</td><td class=\"cell-text\">유닛 목록 지정(교체 규칙 초과 시)</td><td class=\"cell-text\">기관 맞춤 설계</td></tr></tbody></table></div></div>",
-      "visible": true,
-      "edited": false,
-      "targets": [
-        {
-          "page": "units",
-          "selector": "main>.content-section:nth-of-type(3)"
+          "selector": ".practice-topic-groups"
         }
       ]
     },
@@ -1029,7 +1015,7 @@
       "id": "dashboard-1",
       "page": "dashboard",
       "label": "빠른 선택 메뉴",
-      "html": "<a href=\"#group-administrative\">표준 과정 →</a><a href=\"#group-series\">맞춤 조립 패키지 →</a><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/\">실행 컨설팅 →</a>",
+      "html": "<a href=\"#group-administrative\">표준 과정 →</a><a href=\"#group-series\">직무 실습 과정 →</a><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/\">실행 컨설팅 →</a>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -1070,7 +1056,7 @@
     {
       "id": "dashboard-4",
       "page": "dashboard",
-      "label": "패키지 카드 기간",
+      "label": "직무 실습 과정 카드 기간",
       "html": "1일 7시간 · 12~16명 집중 실습",
       "visible": true,
       "edited": false,
@@ -1099,7 +1085,7 @@
       "id": "dashboard-6",
       "page": "dashboard",
       "label": "상황별 추천 안내",
-      "html": "<h2>이런 교육을 찾고 계신가요?</h2><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"상황별 선택 안내\"><table class=\"data-table recommendation-table\"><colgroup><col data-col=\"0\"><col data-col=\"1\"><col data-col=\"2\"></colgroup><thead><tr><th scope=\"col\">기관의 필요</th><th scope=\"col\">운영 규모</th><th scope=\"col\">추천 안내</th></tr></thead><tbody><tr><td class=\"cell-text\">간부 대상 정책 판단 특강</td><td class=\"cell-short\">2시간</td><td class=\"cell-short\"><a href=\"#C01\">C01 →</a></td></tr><tr><td class=\"cell-text\">전 직원 AI 기본교육</td><td class=\"cell-short\">1일 · 약 30명</td><td class=\"cell-short\"><a href=\"#C02\">C02 →</a></td></tr><tr><td class=\"cell-text\">정책 검토·보고 심화</td><td class=\"cell-short\">2일</td><td class=\"cell-short\"><a href=\"#C03\">C03 →</a></td></tr><tr><td class=\"cell-text\">신규 사업·공모 기획</td><td class=\"cell-short\">2일</td><td class=\"cell-short\"><a href=\"#C04\">C04 →</a></td></tr><tr><td class=\"cell-text\">핵심 인재 장기 육성</td><td class=\"cell-short\">7일</td><td class=\"cell-short\"><a href=\"#C05\">C05 →</a></td></tr><tr><td class=\"cell-text\">같은 직무의 소수 인원 실습</td><td class=\"cell-short\">1일 · 12~16명</td><td class=\"cell-short\"><a href=\"#group-series\">P1~P4 →</a></td></tr><tr><td class=\"cell-text\">무엇부터 바꿀지 정하려는 부서</td><td class=\"cell-short\">1주</td><td class=\"cell-short\"><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax0-s.html\">부서 AI 적용 진단 →</a></td></tr><tr><td class=\"cell-text\">부서 업무 1건의 실제 변화</td><td class=\"cell-short\">12주</td><td class=\"cell-short\"><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax1.html\">업무 AI 전환 실행 →</a></td></tr></tbody></table></div><ul class=\"scenario-mobile\"><li><div><strong>간부 대상 정책 판단 특강</strong><small>2시간</small></div><a href=\"#C01\">C01 →</a></li><li><div><strong>전 직원 AI 기본교육</strong><small>1일 · 약 30명</small></div><a href=\"#C02\">C02 →</a></li><li><div><strong>정책 검토·보고 심화</strong><small>2일</small></div><a href=\"#C03\">C03 →</a></li><li><div><strong>신규 사업·공모 기획</strong><small>2일</small></div><a href=\"#C04\">C04 →</a></li><li><div><strong>핵심 인재 장기 육성</strong><small>7일</small></div><a href=\"#C05\">C05 →</a></li><li><div><strong>같은 직무의 소수 인원 실습</strong><small>1일 · 12~16명</small></div><a href=\"#group-series\">P1~P4 →</a></li><li><div><strong>무엇부터 바꿀지 정하려는 부서</strong><small>1주</small></div><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax0-s.html\">부서 AI 적용 진단 →</a></li><li><div><strong>부서 업무 1건의 실제 변화</strong><small>12주</small></div><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax1.html\">업무 AI 전환 실행 →</a></li></ul>",
+      "html": "<h2>이런 교육을 찾고 계신가요?</h2><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"상황별 선택 안내\"><table class=\"data-table recommendation-table\"><colgroup><col data-col=\"0\"><col data-col=\"1\"><col data-col=\"2\"></colgroup><thead><tr><th scope=\"col\">기관의 필요</th><th scope=\"col\">운영 규모</th><th scope=\"col\">추천 안내</th></tr></thead><tbody><tr><td class=\"cell-text\">간부 대상 정책 판단 특강</td><td class=\"cell-short\">2시간</td><td class=\"cell-short\"><a href=\"#C01\">C01 →</a></td></tr><tr><td class=\"cell-text\">전 직원 AI 기본교육</td><td class=\"cell-short\">1일 · 약 30명</td><td class=\"cell-short\"><a href=\"#C02\">C02 →</a></td></tr><tr><td class=\"cell-text\">정책 검토·보고 심화</td><td class=\"cell-short\">2일</td><td class=\"cell-short\"><a href=\"#C03\">C03 →</a></td></tr><tr><td class=\"cell-text\">신규 사업·공모 기획</td><td class=\"cell-short\">2일</td><td class=\"cell-short\"><a href=\"#C04\">C04 →</a></td></tr><tr><td class=\"cell-text\">핵심 인재 장기 육성</td><td class=\"cell-short\">7일</td><td class=\"cell-short\"><a href=\"#C05\">C05 →</a></td></tr><tr><td class=\"cell-text\">한 직무의 업무 파일을 깊게 실습</td><td class=\"cell-short\">1일 · 12~16명</td><td class=\"cell-short\"><a href=\"#group-series\">직무 실습 과정 →</a></td></tr><tr><td class=\"cell-text\">무엇부터 바꿀지 정하려는 부서</td><td class=\"cell-short\">1주</td><td class=\"cell-short\"><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax0-s.html\">부서 AI 적용 진단 →</a></td></tr><tr><td class=\"cell-text\">부서 업무 1건의 실제 변화</td><td class=\"cell-short\">12주</td><td class=\"cell-short\"><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax1.html\">업무 AI 전환 실행 →</a></td></tr></tbody></table></div><ul class=\"scenario-mobile\"><li><div><strong>간부 대상 정책 판단 특강</strong><small>2시간</small></div><a href=\"#C01\">C01 →</a></li><li><div><strong>전 직원 AI 기본교육</strong><small>1일 · 약 30명</small></div><a href=\"#C02\">C02 →</a></li><li><div><strong>정책 검토·보고 심화</strong><small>2일</small></div><a href=\"#C03\">C03 →</a></li><li><div><strong>신규 사업·공모 기획</strong><small>2일</small></div><a href=\"#C04\">C04 →</a></li><li><div><strong>핵심 인재 장기 육성</strong><small>7일</small></div><a href=\"#C05\">C05 →</a></li><li><div><strong>한 직무의 업무 파일을 깊게 실습</strong><small>1일 · 12~16명</small></div><a href=\"#group-series\">직무 실습 과정 →</a></li><li><div><strong>무엇부터 바꿀지 정하려는 부서</strong><small>1주</small></div><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax0-s.html\">부서 AI 적용 진단 →</a></li><li><div><strong>부서 업무 1건의 실제 변화</strong><small>12주</small></div><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/ax1.html\">업무 AI 전환 실행 →</a></li></ul>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -1112,8 +1098,8 @@
     {
       "id": "group-0",
       "page": "group",
-      "label": "영역 소개 접기·펼치기 제목",
-      "html": "영역 소개·대상·결과",
+      "label": "소개 접기·펼치기 제목",
+      "html": "소개·대상·결과",
       "visible": true,
       "edited": false,
       "targets": [
@@ -1155,13 +1141,69 @@
       "id": "group-3",
       "page": "group",
       "label": "비교 안내 제목",
-      "html": "다른 영역과 어떻게 다른가요?",
+      "html": "다른 과정과 어떻게 다른가요?",
       "visible": true,
       "edited": false,
       "targets": [
         {
           "page": "group",
           "selector": ".group-comparison h2"
+        }
+      ]
+    },
+    {
+      "id": "units-3",
+      "page": "group",
+      "label": "교육 길이 고르기",
+      "html": "<div class=\"section-top\"><h2>교육 길이 고르기</h2></div><p class=\"table-scroll-hint\">표를 좌우로 밀어 전체 내용을 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table mobile-table-cols-3 operating-unit-table\"><colgroup><col class=\"col-period\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"></colgroup><thead><tr><th scope=\"col\" data-col=\"0\">교육 길이</th><th scope=\"col\" data-col=\"1\">구성</th><th scope=\"col\" data-col=\"2\">이런 때</th></tr></thead><tbody><tr><td data-col=\"0\" class=\"cell-short\">2시간</td><td data-col=\"1\" class=\"cell-text\">실습 주제 1개(95분)와 과정 안내</td><td data-col=\"2\" class=\"cell-text\">부서 자체 교육, 직무 맛보기</td></tr><tr><td data-col=\"0\" class=\"cell-short\">반일(3.5시간)</td><td data-col=\"1\" class=\"cell-text\">실습 주제 2개와 시작 과제·혼자 다시 하기 확인</td><td data-col=\"2\" class=\"cell-text\">연수원 반일 과목</td></tr><tr><td data-col=\"0\" class=\"cell-short\">1일(7시간)</td><td data-col=\"1\" class=\"cell-text\">직무 실습 과정 1개</td><td data-col=\"2\" class=\"cell-text\">기본 과정</td></tr><tr><td data-col=\"0\" class=\"cell-short\">2일(14시간)</td><td data-col=\"1\" class=\"cell-text\">직무 실습 과정 2개, 또는 1개와 바꿔 넣는 실습 주제 4개</td><td data-col=\"2\" class=\"cell-text\">직무 심화</td></tr><tr><td data-col=\"0\" class=\"cell-short\">별도 설계</td><td data-col=\"1\" class=\"cell-text\">실습 주제를 3개 이상 바꾸거나 직접 고를 때</td><td data-col=\"2\" class=\"cell-text\">기관 맞춤</td></tr></tbody></table></div><p>16명을 넘으면 반을 나누어 운영합니다.</p>",
+      "visible": true,
+      "edited": false,
+      "targets": [
+        {
+          "page": "group",
+          "selector": ".operating-lengths"
+        }
+      ]
+    },
+    {
+      "id": "group-5",
+      "page": "group",
+      "label": "실습 용어",
+      "html": "<h2>실습 용어</h2><dl><div><dt>혼자 다시 하기 확인</dt><dd>강사 도움 없이 혼자 다시 해 보는 확인</dd></div><div><dt>다시 쓰는 AI 요청문</dt><dd>다음 업무에 다시 쓰는 AI 요청문</dd></div><div><dt>수정본(v2)</dt><dd>바뀐 조건을 반영해 고친 두 번째 파일</dd></div><div><dt>조건 변경 안내</dt><dd>실습 중 바뀐 조건을 알려 주는 안내</dd></div></dl>",
+      "visible": true,
+      "edited": false,
+      "targets": [
+        {
+          "page": "group",
+          "selector": ".practice-glossary"
+        }
+      ]
+    },
+    {
+      "id": "group-6",
+      "page": "group",
+      "label": "과정과 교육 길이 선택 안내",
+      "html": "<h2>이렇게 정합니다</h2><ol><li>직무에 맞는 과정 1개를 고릅니다.</li><li>업무에 맞지 않는 실습 주제는 2개까지 다른 주제로 바꿀 수 있습니다(<a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/units.html\">실습 주제 목록 →</a>).</li><li>교육 길이를 고릅니다(아래 표).</li></ol><p>교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p>",
+      "visible": true,
+      "edited": false,
+      "targets": [
+        {
+          "page": "group",
+          "selector": ".practice-selection"
+        }
+      ]
+    },
+    {
+      "id": "group-7",
+      "page": "group",
+      "label": "공통 준비물",
+      "html": "모든 과정 공통 준비물: 실습 파일 저장 위치, AI 계정",
+      "visible": true,
+      "edited": false,
+      "targets": [
+        {
+          "page": "group",
+          "selector": ".practice-common-prep"
         }
       ]
     },
@@ -1197,7 +1239,7 @@
       "id": "shared-0",
       "page": "shared",
       "label": "상단 로고·이름·메뉴",
-      "html": "<a class=\"brand\" href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/\"><img src=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/assets/kai-logo.png\" alt=\"한국공공자치연구원\"><span>AI행정혁신연구소<small>교육·컨설팅 안내</small></span></a><nav aria-label=\"주 메뉴\"><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/\" aria-label=\"교육·컨설팅 안내\"><span class=\"nav-full\">교육·컨설팅 안내</span><span class=\"nav-compact\" aria-hidden=\"true\">교육·컨설팅 안내</span></a><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/\">실행 컨설팅</a><a class=\"nav-contact\" href=\"https://happybrain.ai.kr/contact/\" target=\"_blank\" rel=\"noopener\">상담 신청 ↗</a><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/units.html\">유닛 카탈로그</a><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/learning/\">러닝 허브</a><a href=\"https://happybrain.ai.kr/\">공식 홈페이지 ↗</a></nav>",
+      "html": "<a class=\"brand\" href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/\"><img src=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/assets/kai-logo.png\" alt=\"한국공공자치연구원\"><span>AI행정혁신연구소<small>교육·컨설팅 안내</small></span></a><nav aria-label=\"주 메뉴\"><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/\" aria-label=\"교육·컨설팅 안내\"><span class=\"nav-full\">교육·컨설팅 안내</span><span class=\"nav-compact\" aria-hidden=\"true\">교육·컨설팅 안내</span></a><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/consulting/\">실행 컨설팅</a><a class=\"nav-contact\" href=\"https://happybrain.ai.kr/contact/\" target=\"_blank\" rel=\"noopener\">상담 신청 ↗</a><a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/learning/\">러닝 허브</a><a href=\"https://happybrain.ai.kr/\">공식 홈페이지 ↗</a></nav>",
       "visible": true,
       "edited": false,
       "targets": [
