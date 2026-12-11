@@ -1,3 +1,4 @@
+-- 이력 보관용. 현재 기준 정의는 supabase/schema/ 를 본다. 이 파일을 다시 실행하지 않는다.
 -- Additive migration: originals remain private; only an explicit reviewed projection is public.
 begin;
 create table public.practice_cases (
