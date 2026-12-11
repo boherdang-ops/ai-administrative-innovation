@@ -12,12 +12,12 @@
     "status": "public"
   },
   "AX2": {
-    "visible": true,
-    "status": "conditional"
+    "visible": false,
+    "status": "inactive"
   },
   "AX3": {
-    "visible": true,
-    "status": "public"
+    "visible": false,
+    "status": "inactive"
   },
   "AX4": {
     "visible": false,

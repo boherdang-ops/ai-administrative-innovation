@@ -8,15 +8,16 @@ def bullets(items,marker="○"): return '<ul>'+''.join(f'<li>{e(s)}</li>' for s 
 
 def role(label):
     label=''.join(label.split())
-    for name,labels in {'time':['시간','운영시간','교육시간'],'session':['회차','주차'],'code':['코드','번호'],'plan':['기본편성','편성'],'approval':['부서확인(승인)'],'method':['방법','단위'],'period':['기간'],'stage':['구분','단계','기존단계','시점'],'count':['인원','교육인원','권장인원'],'unit':['유닛명'],'product':['상품']}.items():
+    for name,labels in {'time':['시간','운영시간','교육시간'],'session':['회차','주차'],'code':['코드','번호'],'plan':['기본편성','편성'],'approval':['부서확인(승인)'],'method':['방법','단위'],'period':['기간'],'stage':['구분','단계','기존단계','시점'],'count':['인원','교육인원','권장인원'],'unit':['유닛명'],'product':['상품'],'type':['유형']}.items():
         if label in labels:return name
     return 'text'
 
 def table(rows,classes=""):
     head,*body=rows
     if head==['구분','상품','기간','부서에 남는 것']:classes+=' product-table'
+    if list(head)==['유형','예시','측정 단위','유의점']:classes+=' application-types-table'
     roles=[role(c) for c in head]
-    short={'time','session','code','plan','method','period','stage','count','approval'}
+    short={'time','session','code','plan','method','period','stage','count','approval','type'}
     cols='<colgroup>'+''.join(f'<col class="col-{v}" data-col="{i}">' for i,v in enumerate(roles))+'</colgroup>'
     return '<p class="table-scroll-hint">작은 화면에서는 표를 좌우로 밀어 확인하세요.</p><div class="table-scroll" tabindex="0" role="region" aria-label="좌우로 스크롤하는 표">'+f'<table class="data-table mobile-wide-table {classes}">'+cols+'<thead><tr>'+''.join(f'<th scope="col">{e(c)}</th>' for c in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td class="cell-{"short" if roles[i] in short and not (roles[i]=="approval" and len(c)>14) else "text"}">{e(c)}</td>' for i,c in enumerate(row))+'</tr>' for row in body)+'</tbody></table></div>'
 
@@ -37,7 +38,8 @@ def shell(title,content,area='consulting',styles=(),contact_anchor=None,scripts=
 
 
 def consultation(title, code, filename,direct_first=False):
-    text='\n'.join(['관심 컨설팅: '+code+' · '+title,'안내 주소: https://boherdang-ops.github.io/ai-administrative-innovation/consulting/'+filename,'','기관·담당 부서:','해결하려는 업무와 현재의 어려움:','희망 일정:','사용 가능한 AI 환경·자료 제공 제약:','확인할 사항: 진단 또는 실행 범위, 착수 가능 시기, 계약 규모·예산 과목'])
+    label=title if code==title or code=='실행 컨설팅' else code+' · '+title
+    text='\n'.join(['관심 컨설팅: '+label,'안내 주소: https://boherdang-ops.github.io/ai-administrative-innovation/consulting/'+filename,'','기관·담당 부서:','해결하려는 업무와 현재의 어려움:','희망 일정:','사용 가능한 AI 환경·자료 제공 제약:','확인할 사항: 진단 또는 실행 범위, 착수 가능 시기, 계약 규모·예산 과목'])
     from urllib.parse import quote
     mail='mailto:contact@happybrain.ai.kr?subject='+quote(code+' 컨설팅 문의')+'&body='+quote(text)
     if direct_first:

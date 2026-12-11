@@ -1,0 +1,44 @@
+{
+  "screens": [
+    "consulting-desktop",
+    "application-types-desktop",
+    "ax3-transition-desktop",
+    "courses-consulting-card",
+    "consulting-mobile"
+  ],
+  "active": [
+    "ax0-s",
+    "ax1"
+  ],
+  "inactive": [
+    "ax0",
+    "ax2",
+    "ax3",
+    "ax4",
+    "ax5",
+    "ax-s"
+  ],
+  "source": "Full CMS backup with copy-only migration",
+  "print": [
+    "ax0-s",
+    "ax1"
+  ],
+  "mobile": [
+    "consulting/",
+    "consulting/ax0-s.html",
+    "consulting/ax1.html",
+    "consulting/ax0.html",
+    "consulting/ax2.html",
+    "consulting/ax3.html",
+    "consulting/ax4.html",
+    "consulting/ax5.html",
+    "consulting/ax-s.html",
+    "courses/",
+    "courses/#C01",
+    "courses/#P2",
+    "courses/#P4"
+  ],
+  "onlyGET": true,
+  "consoleErrors": [],
+  "missingResources": []
+}
