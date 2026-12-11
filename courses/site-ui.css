@@ -64,3 +64,6 @@
 /* Editorial controls and screen/print separation. */
 @media screen{.section-select{display:none!important}.selection-mode .section-select{display:inline-flex!important}.side{top:calc(var(--course-action-height,0px) + 24px)!important}.consulting-outline-print{display:none}.intro-note span{display:block;font-size:18px;font-weight:600;line-height:2}.path-subtitle{font-size:15px;color:#52657c}.consulting-web-body .g1,.consulting-web-body .g2{margin-left:0}}
 @media print{.consulting-web-body{display:none!important}.consulting-outline-print{display:block}.quick-paths,[data-selection-mode]{display:none!important}}
+
+/* CMS preview controls never appear in print. */
+[data-portal-hidden]{display:none!important}.portal-preview-return{background:#fff2c8;border-bottom:1px solid #b78c2d;padding:12px 24px;position:relative;z-index:100}@media print{.portal-preview-return{display:none!important}}
