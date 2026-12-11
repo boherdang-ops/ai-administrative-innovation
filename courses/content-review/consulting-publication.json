@@ -1,0 +1,34 @@
+{
+  "AX0-S": {
+    "visible": true,
+    "status": "public"
+  },
+  "AX0": {
+    "visible": false,
+    "status": "inactive"
+  },
+  "AX1": {
+    "visible": true,
+    "status": "public"
+  },
+  "AX2": {
+    "visible": true,
+    "status": "conditional"
+  },
+  "AX3": {
+    "visible": true,
+    "status": "public"
+  },
+  "AX4": {
+    "visible": false,
+    "status": "inactive"
+  },
+  "AX5": {
+    "visible": false,
+    "status": "inactive"
+  },
+  "AX-S": {
+    "visible": false,
+    "status": "inactive"
+  }
+}
