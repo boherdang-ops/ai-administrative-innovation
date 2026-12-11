@@ -41,3 +41,11 @@ CMS 변경은 생성 명령이 수행하지 않습니다. 최신 CMS 전체 백�
 변경분: `content-review/contact-followup-20261211.json`. `node courses/tools/apply-contact-followup.mjs 최신전체백업.json 저장소밖의새파일.json`으로 7차 공개본에 적용합니다. 경로가 빈 P1~P4에만 제안서를 연결하며 기존 업로드 경로·표시 이름은 그대로 둡니다. 충돌 시 출력하지 않습니다. `make_site_files.py`는 `data/contact-update.js`도 재생성합니다. PDF 4개는 운영자가 제공한 원본을 그대로 복사했으며 생성 스크립트가 원본을 수정하지 않습니다.
 
 CMS 기본값을 다시 캡처한 뒤 변경분의 블록 변경 전후 값도 대조하세요. 공통 메뉴·바닥글·컨설팅 본문은 이번 변경분에 포함되지 않습니다. 실습 주제 목록 끝의 상담 상자는 CMS의 유닛 카탈로그에서 편집합니다. `node courses/tests/contact-followup-browser.mjs`로 상세 9개·주제 목록·CMS 제안서 교체·선택 인쇄를 검증합니다.
+
+## 9차 교육 인원·제안서 v2
+
+현재 적용에는 `node courses/tools/apply-capacity-followup.mjs 최신전체백업.json 저장소밖의새파일.json`을 사용합니다. `content-review/capacity-followup-20261211.json`은 PR #16 변경분도 포함합니다. PR #16을 적용하지 않은 백업과 적용한 백업 모두 이 명령 한 번으로 처리하며, 이전 적용 도구를 먼저 실행할 필요가 없습니다. 이미 적용된 결과에 다시 실행해도 같습니다.
+
+확정된 인원·강사 문구, 제안서 강조 순서, 준비 안내 조건, 교체 주제의 줄바꿈을 반영합니다. 제안서는 빈 값 또는 제공했던 v1 기본 경로만 v2로 바꿉니다. CMS에 별도로 올린 주소·표시 이름과 숨김·비공개·공개 상태는 유지합니다. 원본과 충돌하면 출력하지 않습니다. v1 PDF는 보존하며 Drive 폴더를 변경하지 않습니다.
+
+`make_site_files.py`는 `data/capacity-update.js`도 재생성합니다. `capacity-update.js`는 승인된 이전 값과 정확히 일치하는 필드만 변경하고, CMS·미리보기·공개 화면에서 같은 규칙을 사용합니다. 이 PR 이후 화면 검사는 `node courses/tests/capacity-followup-browser.mjs`입니다. 이전 PR 이름의 브라우저 기록은 해당 시점의 계약을 검증한 기록입니다.
