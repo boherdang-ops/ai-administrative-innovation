@@ -18,7 +18,7 @@ def units_page():
         cards=[]
         for code in [x for x in ORDER if x.startswith(family+'-')]:
             u=U[code];pkg=where.get(code);minutes=190 if code=='AID-03' else 95
-            included=f'<a href="./#{pkg}">{e(titles[pkg])}<small class="topic-tag">{pkg}</small> →</a>' if pkg else '어느 과정에나 바꿔 넣어 진행합니다'+''.join(f' <a href="./#{k}">{e(titles[k])}<small class="topic-tag">{k}</small> →</a>' for k,items in {'P1':['DOC-02'],'P2':['XLS-05'],'P3':['PLN-02','PLN-06']}.items() if code in items)
+            included=f'<a href="./#{pkg}">{e(titles[pkg])}<small class="topic-tag">{pkg}</small> →</a>' if pkg else '어느 과정에나 바꿔 넣어 진행합니다.'+''.join(f'<br><span class="topic-replacement-course">바꿔 넣는 주제로 소개한 과정: <a href="./#{k}">{e(titles[k])}({k}) →</a></span>' for k,items in {'P1':['DOC-02'],'P2':['XLS-05'],'P3':['PLN-02','PLN-06']}.items() if code in items)
             fields=[('무엇을 하나요',e(WHAT[code])),('완성하는 파일',e(u['out'])),('들어 있는 과정',included)]
             if code in companions:
                 c=companions[code];fields.append(('함께 하면 좋은 주제',f'<a href="#topic-{c}">{e(U[c]["name"])}<small class="topic-tag">{c}</small> →</a>'))
@@ -31,7 +31,7 @@ def units_page():
     hero='<header class="detail-head"><p class="eyebrow">교육 · 직무 실습 과정</p><h1>실습 주제 목록</h1><p>직무 실습 과정을 이루는 실습 주제 19개입니다. 주제 하나는 95분이고, 간이 업무 도구 제작(AID-03)만 190분입니다.</p></header>'
     contact='<aside class="topic-contact consulting-contact"><h2>실습 주제 선택 후 상담</h2><p>과정과 바꿀 실습 주제를 고르셨다면 상담에서 알려 주세요. 교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><a class="button primary" href="https://happybrain.ai.kr/contact/" target="_blank" rel="noopener">상담 신청 ↗</a></aside>'
     page=shell('실습 주제 목록',hero+'<div class="topic-introduction">'+intro+'</div><div class="practice-topic-groups">'+''.join(groups)+'</div>'+contact+'<nav class="document-nav topic-return"><a href="./#group-series">← 직무 실습 과정으로</a></nav>',area='courses')
-    return page.replace('<script src="./portal-runtime.js', '<script src="./data/contact-update.js?v=contact-followup-20261211"></script><script src="./contact-update.js?v=contact-followup-20261211"></script><script src="./portal-runtime.js').replace('site-ui.css?v='+VER,'site-ui.css?v=contact-followup-20261211')
+    return page.replace('<script src="./portal-runtime.js', '<script src="./data/contact-update.js?v=contact-followup-20261211"></script><script src="./contact-update.js?v=contact-followup-20261211"></script><script src="./portal-runtime.js').replace('<script src="./portal-runtime.js', '<script src="./data/capacity-update.js?v=capacity-followup-20261211"></script><script src="./capacity-update.js?v=capacity-followup-20261211"></script><script src="./portal-runtime.js').replace('site-ui.css?v='+VER,'site-ui.css?v=contact-followup-20261211')
 
 def main():
     import argparse,shutil,json
@@ -40,7 +40,7 @@ def main():
     parser.add_argument('output',type=Path,nargs='?')
     args=parser.parse_args();src=args.source.resolve();out=(args.output or src).resolve();out.mkdir(parents=True,exist_ok=True)
     if out!=src:
-        for name in ['contact-update.js','editorial-update.js','portal-core.js','portal-runtime.js','app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js']:
+        for name in ['capacity-update.js','contact-update.js','editorial-update.js','portal-core.js','portal-runtime.js','app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js']:
             shutil.copyfile(src/name,out/name)
         shutil.copytree(src/'assets',out/'assets',dirs_exist_ok=True)
         shutil.copytree(src/'data',out/'data',dirs_exist_ok=True)
@@ -50,8 +50,10 @@ def main():
     (out/'data/practice-update.js').write_text('window.COURSE_COPY_PATCH = '+json.dumps(patch,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
     contact=json.loads((src/'content-review/contact-followup-20261211.json').read_text(encoding='utf-8'))
     (out/'data/contact-update.js').write_text('window.COURSE_CONTACT_PATCH = '+json.dumps(contact,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
+    capacity=json.loads((src/'content-review/capacity-followup-20261211.json').read_text(encoding='utf-8'))
+    (out/'data/capacity-update.js').write_text('window.COURSE_CAPACITY_PATCH = '+json.dumps(capacity,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
     # Existing app is canonical; regenerate shell, cache tokens and catalog, never legacy redirects/bands.
-    scripts=''.join(f'<script src="{name}?v={"contact-followup-20261211" if name in ["data/seed.js","visitor-guidance.js","catalog-ui.js","data/contact-update.js","contact-update.js","app.js"]  else "practice-followup-20261211" if name in ["shared.js","app.js","portal-core.js","portal-runtime.js"] else VER}"></script>' for name in ['config.js','data/seed.js','data/practice-copy.js','shared.js','visitor-guidance.js','catalog-ui.js','portal-core.js','data/practice-update.js','editorial-update.js','data/contact-update.js','contact-update.js','inquiry-ui.js','app.js','portal-runtime.js'])
+    scripts=''.join(f'<script src="{name}?v={"capacity-followup-20261211" if name in ["data/seed.js","data/practice-copy.js","visitor-guidance.js","catalog-ui.js","data/capacity-update.js","capacity-update.js","app.js"] else "contact-followup-20261211" if name in ["data/contact-update.js","contact-update.js"]  else "practice-followup-20261211" if name in ["shared.js","app.js","portal-core.js","portal-runtime.js"] else VER}"></script>' for name in ['config.js','data/seed.js','data/practice-copy.js','shared.js','visitor-guidance.js','catalog-ui.js','portal-core.js','data/practice-update.js','editorial-update.js','data/contact-update.js','contact-update.js','data/capacity-update.js','capacity-update.js','inquiry-ui.js','app.js','portal-runtime.js'])
     page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="직급·역할별 표준 과정, 직무 실습 과정과 부서 실행 컨설팅 안내">'
     page+=f'<title>교육·컨설팅 안내 | AI행정혁신연구소</title><link rel="stylesheet" href="style.css?v=mobile-tables-20261204"><link rel="stylesheet" href="visitor-guidance.css?v={VER}"><link rel="stylesheet" href="site-ui.css?v=contact-followup-20261211"><link rel="stylesheet" href="table-layout.css?v={VER}"></head><body>'+header('courses')+'<main id="app"><p class="loading">교육과정을 불러오는 중입니다.</p></main>'+footer()+'<div id="notice" role="status" aria-live="polite"></div>'+scripts+'</body></html>'
     import re,json
