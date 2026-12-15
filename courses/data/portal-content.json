@@ -1155,7 +1155,7 @@
       "id": "units-3",
       "page": "group",
       "label": "교육 길이 고르기",
-      "html": "<div class=\"section-top\"><h2>교육 길이 고르기</h2></div><p class=\"table-scroll-hint\">표를 좌우로 밀어 전체 내용을 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table mobile-table-cols-3 operating-unit-table\"><colgroup><col class=\"col-period\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"></colgroup><thead><tr><th scope=\"col\" data-col=\"0\">교육 길이</th><th scope=\"col\" data-col=\"1\">구성</th><th scope=\"col\" data-col=\"2\">이런 때</th></tr></thead><tbody><tr><td data-col=\"0\" class=\"cell-short\">2시간</td><td data-col=\"1\" class=\"cell-text\">실습 주제 1개(95분)와 과정 안내</td><td data-col=\"2\" class=\"cell-text\">부서 자체 교육, 직무 맛보기</td></tr><tr><td data-col=\"0\" class=\"cell-short\">반일(3.5시간)</td><td data-col=\"1\" class=\"cell-text\">실습 주제 2개와 시작 과제·혼자 다시 하기 확인</td><td data-col=\"2\" class=\"cell-text\">연수원 반일 과목</td></tr><tr><td data-col=\"0\" class=\"cell-short\">1일(7시간)</td><td data-col=\"1\" class=\"cell-text\">직무 실습 과정 1개</td><td data-col=\"2\" class=\"cell-text\">기본 과정</td></tr><tr><td data-col=\"0\" class=\"cell-short\">2일(14시간)</td><td data-col=\"1\" class=\"cell-text\">직무 실습 과정 2개, 또는 1개와 바꿔 넣는 실습 주제 4개</td><td data-col=\"2\" class=\"cell-text\">직무 심화</td></tr><tr><td data-col=\"0\" class=\"cell-short\">별도 설계</td><td data-col=\"1\" class=\"cell-text\">실습 주제를 3개 이상 바꾸거나 직접 고를 때</td><td data-col=\"2\" class=\"cell-text\">기관 맞춤</td></tr></tbody></table></div><p>P1~P3는 30명, P4는 25명을 넘으면 반을 나누어 운영합니다.</p>",
+      "html": "<div class=\"section-top\"><h2>교육 길이 고르기</h2></div><p class=\"table-scroll-hint\">표를 좌우로 밀어 전체 내용을 확인하세요.</p><div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"좌우로 스크롤하는 표\"><table class=\"data-table mobile-wide-table mobile-table-cols-3 operating-unit-table\"><colgroup><col class=\"col-period\" data-col=\"0\"><col class=\"col-text\" data-col=\"1\"><col class=\"col-text\" data-col=\"2\"></colgroup><thead><tr><th scope=\"col\" data-col=\"0\">교육 길이</th><th scope=\"col\" data-col=\"1\">구성</th><th scope=\"col\" data-col=\"2\">이런 때</th></tr></thead><tbody><tr><td data-col=\"0\" class=\"cell-short\">2시간</td><td data-col=\"1\" class=\"cell-text\">95분 주제 1개와 시작·정리 25분</td><td data-col=\"2\" class=\"cell-text\">부서 자체 교육, 직무 맛보기</td></tr><tr><td data-col=\"0\" class=\"cell-short\">반일(3.5시간)</td><td data-col=\"1\" class=\"cell-text\">95분 주제 2개 또는 190분 주제 1개와 시작·정리 20분</td><td data-col=\"2\" class=\"cell-text\">연수원 반일 과목</td></tr><tr><td data-col=\"0\" class=\"cell-short\">1일(7시간)</td><td data-col=\"1\" class=\"cell-text\">직무 실습 과정 1개</td><td data-col=\"2\" class=\"cell-text\">기본 과정</td></tr><tr><td data-col=\"0\" class=\"cell-short\">2일(14시간)</td><td data-col=\"1\" class=\"cell-text\">직무 실습 과정 2개, 또는 1개와 바꿔 넣는 실습 주제 4개</td><td data-col=\"2\" class=\"cell-text\">직무 심화</td></tr><tr><td data-col=\"0\" class=\"cell-short\">별도 설계</td><td data-col=\"1\" class=\"cell-text\">실습 주제를 3개 이상 바꾸거나 직접 고를 때</td><td data-col=\"2\" class=\"cell-text\">기관 맞춤</td></tr></tbody></table></div><p>P1~P3는 30명, P4는 25명을 넘으면 반을 나누어 운영합니다.</p>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -1183,7 +1183,7 @@
       "id": "group-6",
       "page": "group",
       "label": "과정과 교육 길이 선택 안내",
-      "html": "<h2>이렇게 정합니다</h2><ol><li>직무에 맞는 과정 1개를 고릅니다.</li><li>업무에 맞지 않는 실습 주제는 2개까지 다른 주제로 바꿀 수 있습니다(<a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/units.html\">실습 주제 목록 →</a>).</li><li>교육 길이를 고릅니다(아래 표).</li></ol><p>교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><a class=\"button primary practice-topics-link\" href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/units.html\">실습 주제 19개 보기 →</a>",
+      "html": "<h2>이렇게 정합니다</h2><ol><li>직무에 맞는 과정 1개를 고릅니다.</li><li>95분을 한 단위로 최대 2개 교체합니다. P4의 190분 주제는 95분 주제 2개로 교체합니다(<a href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/units.html\">실습 주제 목록 →</a>).</li><li>교육 길이를 고릅니다(아래 표).</li></ol><p>교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><a class=\"button primary practice-topics-link\" href=\"https://boherdang-ops.github.io/ai-administrative-innovation/courses/units.html\">실습 주제 19개 보기 →</a>",
       "visible": true,
       "edited": false,
       "targets": [
@@ -1507,13 +1507,31 @@
       "id": "units-contact",
       "page": "units",
       "label": "실습 주제 선택 후 상담",
-      "html": "<h2>실습 주제 선택 후 상담</h2><p>과정과 바꿀 실습 주제를 고르셨다면 상담에서 알려 주세요. 교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><a class=\"button primary\" href=\"https://happybrain.ai.kr/contact/\" target=\"_blank\" rel=\"noopener\">상담 신청 ↗</a>",
+      "html": "<h2>실습 주제 선택 후 상담</h2><p>과정과 바꿀 실습 주제를 고르셨다면 상담에서 알려 주세요. 교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><a class=\"button primary\" href=\"https://happybrain.ai.kr/contact/#question-toggle\" target=\"_blank\" rel=\"noopener\">상담 신청 ↗</a><p>‘문의 내용 복사’ 후 이동한 페이지에서 ‘질문하기’를 열어 붙여넣어 주세요.</p><button type=\"button\" data-copy-topic-inquiry=\"\">문의 내용 복사</button>",
       "visible": true,
       "edited": false,
       "targets": [
         {
           "page": "units",
           "selector": ".topic-contact"
+        }
+      ]
+    },
+    {
+      "id": "planning-rules",
+      "page": "group",
+      "label": "교육 길이·주제 교체 기준",
+      "html": "<h2>교육 길이·주제 교체 기준</h2><ul><li>2시간: 95분 주제 1개와 시작·정리 25분으로 편성합니다. 190분 간이 업무 도구 제작은 2시간에 편성하지 않습니다.</li><li>반일(3.5시간): 95분 주제 2개 또는 190분 간이 업무 도구 제작 1개와 시작·정리 20분으로 편성합니다. 190분 주제는 제작·시험·백업·복원·인계까지 모두 진행합니다.</li><li>1일(7시간): 실습 380분, 시작 과제 10분, 마무리 확인 30분을 유지합니다. P1~P3 기본은 95분 주제 4개, P4 기본은 95분 주제 2개와 190분 주제 1개입니다.</li><li>P1~P3는 95분 주제를 같은 길이의 주제로 최대 2개 교체합니다. 190분 주제를 포함하려면 P4 또는 별도 설계로 편성합니다.</li><li>P4는 95분을 한 교체 단위로 계산합니다. 95분 주제는 95분 주제로 교체하고, 190분 주제를 빼면 95분 주제 2개를 넣습니다. 이때 2개 교체로 계산하며, 다른 주제는 유지합니다.</li><li>P4는 최대 2개 교체 단위까지 바꿉니다. 190분 주제를 95분 주제 1개로만 줄이거나 전반 95분만 떼어 편성하지 않습니다. 190분 주제를 95분 주제 2개로 바꾸면 하루 실습 주제는 4개가 됩니다.</li><li>앞 주제의 결과가 필요한 실습을 단독 편성하거나 교체할 때는 기준 자료를 사용합니다. 2일은 하루 7시간씩 편성하고, 이 기준을 넘는 변경은 별도 설계로 정리합니다.</li></ul>",
+      "visible": true,
+      "edited": false,
+      "targets": [
+        {
+          "page": "group",
+          "selector": ".planning-rules"
+        },
+        {
+          "page": "units",
+          "selector": ".planning-rules"
         }
       ]
     }

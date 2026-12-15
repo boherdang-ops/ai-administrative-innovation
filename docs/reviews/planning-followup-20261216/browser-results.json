@@ -1,0 +1,14 @@
+{
+  "publicPDFDownloads": 4,
+  "baselineMinutes": 420,
+  "atomic190MinuteRules": true,
+  "shortCourseAndMax2Guards": true,
+  "choiceSurvivesReloadAndCourseReturn": true,
+  "inquiryIncludesSelectedTopics": true,
+  "CMSPlanningEditable": true,
+  "hiddenAndPrivatePreserved": true,
+  "mobile390NoOverflow": true,
+  "selectionPrintPreserved": true,
+  "errors": [],
+  "missing": []
+}
