@@ -1,0 +1,116 @@
+{
+  "description": "승인된 기관 검토용 표준 교육제안서 9개 PDF 연결만 변경",
+  "date": "2026-12-16",
+  "documents": [
+    {
+      "id": "C01",
+      "before": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/2dfa87ff-1e54-404b-8318-d8a07f905872.pdf",
+      "after": "downloads/C01_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    },
+    {
+      "id": "C02",
+      "before": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/647a3ccb-38e9-4581-9c6b-93db3806938a.pdf",
+      "after": "downloads/C02_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    },
+    {
+      "id": "C03",
+      "before": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/98c63dcd-5cc5-4828-ad85-54dfd2afe3a7.pdf",
+      "after": "downloads/C03_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    },
+    {
+      "id": "C04",
+      "before": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/c11e2d78-fb05-4e4e-8ae0-c518b89cceb1.pdf",
+      "after": "downloads/C04_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    },
+    {
+      "id": "C05",
+      "before": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/897f9e58-67eb-4b33-a8b2-31054b9c1610.pdf",
+      "after": "downloads/C05_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    },
+    {
+      "id": "P1",
+      "before": "downloads/P1_Proposal_v3.pdf",
+      "after": "downloads/P1_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    },
+    {
+      "id": "P2",
+      "before": "downloads/P2_Proposal_v3.pdf",
+      "after": "downloads/P2_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    },
+    {
+      "id": "P3",
+      "before": "downloads/P3_Proposal_v3.pdf",
+      "after": "downloads/P3_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    },
+    {
+      "id": "P4",
+      "before": "downloads/P4_Proposal_v3.pdf",
+      "after": "downloads/P4_Standard_Proposal_v1.pdf",
+      "label": "교육 제안서 다운로드"
+    }
+  ],
+  "files": [
+    {
+      "id": "C01",
+      "file": "C01_Standard_Proposal_v1.pdf",
+      "sha256": "24428ae8c9e342ea1522532abee437b0aa7e2f72deadc660e585167cef0c68e1",
+      "bytes": 430969
+    },
+    {
+      "id": "C02",
+      "file": "C02_Standard_Proposal_v1.pdf",
+      "sha256": "be3e01916539de68c01c34f66f3af80ab8d1552dc0c05d3fdd16d95064f78dc9",
+      "bytes": 441677
+    },
+    {
+      "id": "C03",
+      "file": "C03_Standard_Proposal_v1.pdf",
+      "sha256": "d84c67aec362aa0daa120be23a4a78f6296080b4910b8f0d430d24fb41cd91fc",
+      "bytes": 461839
+    },
+    {
+      "id": "C04",
+      "file": "C04_Standard_Proposal_v1.pdf",
+      "sha256": "1360cab597a1668cc08f981cef256fc6ddeb88618d8a6f5e35509efd34052511",
+      "bytes": 457179
+    },
+    {
+      "id": "C05",
+      "file": "C05_Standard_Proposal_v1.pdf",
+      "sha256": "2857523951694661eb5bb2faccc5f0f6ae831cfd8a96567e510a838ff0d39476",
+      "bytes": 787941
+    },
+    {
+      "id": "P1",
+      "file": "P1_Standard_Proposal_v1.pdf",
+      "sha256": "d7be849059d757ab2fd1b989e6852bcf9c7567a08dfba86b907e34942dc72d39",
+      "bytes": 432205
+    },
+    {
+      "id": "P2",
+      "file": "P2_Standard_Proposal_v1.pdf",
+      "sha256": "e7cc5d32dff2884eb045c091e884ebfc4841279dd9eb6b6547c310ca9264be4a",
+      "bytes": 436417
+    },
+    {
+      "id": "P3",
+      "file": "P3_Standard_Proposal_v1.pdf",
+      "sha256": "3429d8d4015d4341a6f11bdaea5d47a2667b03a3fe98f309683bc6ca63cc637f",
+      "bytes": 432532
+    },
+    {
+      "id": "P4",
+      "file": "P4_Standard_Proposal_v1.pdf",
+      "sha256": "352c0192f4dc10df51aefa347543200cb240ef01dbd4a1aa91ad3983e0e4f5ac",
+      "bytes": 431755
+    }
+  ]
+}

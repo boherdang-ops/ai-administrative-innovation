@@ -17,7 +17,7 @@
       "audience": "단체장 및 과장급 이상 간부 공무원",
       "capacity": "30~60명",
       "category": "최고위 정책 판단",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/2dfa87ff-1e54-404b-8318-d8a07f905872.pdf",
+      "document": "downloads/C01_Standard_Proposal_v1.pdf",
       "duration": "2시간(7개 모듈)",
       "schedule": "협의 후 결정",
       "sections": [
@@ -63,7 +63,7 @@
       "audience": "지자체 전 직원",
       "capacity": "30명 내외",
       "category": "행정 실무",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/647a3ccb-38e9-4581-9c6b-93db3806938a.pdf",
+      "document": "downloads/C02_Standard_Proposal_v1.pdf",
       "duration": "7시간(8개 모듈)",
       "schedule": "협의 후 결정",
       "sections": [
@@ -109,7 +109,7 @@
       "audience": "지자체 전 직원",
       "capacity": "30명 내외",
       "category": "실무·정책기획",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/98c63dcd-5cc5-4828-ad85-54dfd2afe3a7.pdf",
+      "document": "downloads/C03_Standard_Proposal_v1.pdf",
       "duration": "14시간(2일, 8개 모듈)",
       "schedule": "협의 후 결정",
       "sections": [
@@ -155,7 +155,7 @@
       "audience": "기획·정책·예산·공모사업 담당 실무자 (6~7급 중심)",
       "capacity": "30명 내외",
       "category": "제로빌드 기획",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/c11e2d78-fb05-4e4e-8ae0-c518b89cceb1.pdf",
+      "document": "downloads/C04_Standard_Proposal_v1.pdf",
       "duration": "14시간(2일, 8개 모듈)",
       "schedule": "협의 후 결정",
       "sections": [
@@ -201,7 +201,7 @@
       "audience": "부서별 핵심 인재",
       "capacity": "20명 내외",
       "category": "혁신리더 양성",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/897f9e58-67eb-4b33-a8b2-31054b9c1610.pdf",
+      "document": "downloads/C05_Standard_Proposal_v1.pdf",
       "duration": "49시간(6회차·7일, 28개 모듈)",
       "schedule": "협의 후 결정",
       "sections": [
