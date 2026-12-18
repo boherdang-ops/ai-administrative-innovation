@@ -1,7 +1,7 @@
 /* Public catalogue: CMS copy stays editable; shared semantic table rules apply throughout. */
 (()=>{'use strict';const E=v=>Course.esc(String(v??'')),L=v=>E(v).replace(/\n/g,'<br>'),T=v=>CourseVisitor.listingText(v);
 const P=window.PRACTICE_COPY;const choices={C01:['간부 대상 정책 판단 특강','입문','간부의 실제 정책·사업 과제'],C02:['전 직원이 문서·자료·엑셀 업무를 두루 연습할 때','입문','기본 PC 조작과 파일 저장'],C03:['실무 자료를 분석하고 정책 검토·보고까지 심화할 때','심화','AI 기본 활용 및 문서·엑셀 기초'],C04:['신규 사업·공모사업의 기획안을 구체화할 때','심화','AI 기본 활용 및 사업 아이디어'],C05:['핵심 인재가 현안 해결과 혁신 실행을 집중 훈련할 때','심화','담당 현안 또는 개선할 업무 문제'],P1:['같은 직무의 소수 인원이 공문·회의록·주민 안내 파일을 완성할 때','기초','PC 조작·파일 저장, AI 요청문 입력'],P2:['같은 직무의 소수 인원이 엑셀 정리·집계·월별 취합을 익힐 때','기초','엑셀 기초 수식·파일 조작, 엑셀 파일 자동 취합 기능(Power Query) 조건 확인'],P3:['사업 조사부터 계획·예산·발표 파일까지 집중 실습할 때','기초','PC 조작·AI 요청문 입력, 사업 관련 자료 읽기'],P4:['개인 AI 업무 도우미나 간이 도구를 직접 구성할 때','심화','AI 기본 활용·파일과 표의 구조 이해, 전체 PC 사전 실행 확인']};
-function preparations(c){return ({C01:['담당 정책·사업 과제 1건','본인 스마트기기'],C04:['AI 기본 활용','사업 아이디어'],C05:['담당 현안 또는 개선할 업무 문제','담당 현안 또는 개선할 업무 문제']})[c.id]||[meta(c)[2],'실습 파일 저장 위치·AI 계정'];}
+function preparations(c){return ({C01:['담당 정책·사업 과제 1건','본인 스마트기기'],C04:['AI 기본 활용','사업 아이디어'],C05:[meta(c)[2],'실습 파일 저장 위치·AI 계정']})[c.id]||[meta(c)[2],'실습 파일 저장 위치·AI 계정'];}
 function meta(c){const v=choices[c.id]||[c.audience,'상담 시 안내','상담 시 안내'];const q=P?.cards?.[c.id];return [c.siteDetails?.selection||q?.fit||v[0],c.siteDetails?.level||q?.levelPrior.split(' · ')[0]||v[1],c.siteDetails?.prior||q?.levelPrior.split(' · ')[1]||v[2]];}
 function shortDuration(c){
  const base=c.duration.split('(')[0].trim(),days=c.duration.match(/(\d+)일/);
