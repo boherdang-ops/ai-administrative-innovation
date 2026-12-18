@@ -75,3 +75,6 @@
 /* Public selection memo; no submission or CMS edits occur here. */
 .inquiry-choice{border:1px solid #94a3b8;background:#f0f5fa;padding:24px;margin:24px 0}.inquiry-choice label{display:block;margin:12px 0;font-weight:700}.inquiry-choice select{display:block;max-width:100%;width:100%;padding:10px;margin-top:6px;font:inherit;background:#fff;color:#112438;border:1px solid #64748b}.inquiry-choice button,.practice-topic-card>[data-topic-select]{margin:6px 0}.practice-topic-card>[aria-pressed=true]{background:#173a52;color:#fff}.inquiry-choice p{overflow-wrap:anywhere}.inquiry-choice textarea{width:100%;min-height:180px}.planning-rules li{margin:10px 0}
 @media print{.inquiry-choice,[data-topic-select],[data-copy-topic-inquiry]{display:none!important}}
+
+/* Optional terms and detailed rules remain readable and CMS editable. */
+.practice-extra{margin:16px 0;border:1px solid #9aa8ba;background:#fff}.practice-extra>summary{padding:16px 20px;font-weight:700;cursor:pointer}.practice-extra>.content-section,.practice-extra>.practice-glossary{margin:0;border:0}.practice-selection .actions{justify-content:flex-start;margin:20px 0}.practice-selection .actions a{white-space:normal;max-width:100%}
