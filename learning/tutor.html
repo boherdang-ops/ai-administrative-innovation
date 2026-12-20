@@ -517,15 +517,22 @@ html.font-lg .hint-line,html.font-lg .starter-chip{font-size:13.5px}
   #print-sheet th{background:#f1f5f9;font-weight:800}
   #print-sheet .ps-foot{margin-top:16px;font-size:10.5px;color:#64748b;text-align:right}
 }
-/* 상단 메뉴: 글자 끊김 방지, 좁은 화면에서는 로고와 겹치는 링크 숨김 */
+/* 상단 메뉴: 글자 끊김 방지, 실전 연습 로고 */
 .top .brand,.top nav a,.font-btn{white-space:nowrap}
-@media(max-width:560px){.top nav{gap:4px}.top nav a:last-of-type{display:none}}
+.drill-brand{display:inline-flex;align-items:center;gap:9px;letter-spacing:-.02em;border-radius:8px}
+.drill-brand svg{width:32px;height:32px;flex:none}
+.drill-brand b{font-size:18px;font-weight:900;color:#102039}
+.drill-brand i{font-style:normal;color:#2563eb}
+.hub-short{display:none}
+@media(max-width:560px){.top nav{gap:2px}.top nav a{padding:6px 8px}.hub-long{display:none}.hub-short{display:inline}.drill-brand{gap:7px}.drill-brand svg{width:28px;height:28px}.drill-brand b{font-size:16px}}
+/* 아주 좁은 화면: 로고와 같은 곳으로 가는 ‘소개’를 숨김 */
+@media(max-width:400px){#nav-intro{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="https://boherdang-ops.github.io/ai-administrative-innovation/learning/index.html"><span>AI ADMINISTRATIVE INNOVATION </span>LEARNING HUB</a>
-  <nav><a href="#top" id="nav-intro">소개</a><a href="#top" id="nav-list">과제 선택</a><a href="https://boherdang-ops.github.io/ai-administrative-innovation/learning/index.html">LEARNING HUB</a><button type="button" class="font-btn" id="font-toggle" title="글자 크기 크게 보기" aria-pressed="false">가+</button></nav>
+  <a class="brand drill-brand" id="brand" href="tutor.html" target="_self" aria-label="실전 연습 첫 화면"><svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect width="56" height="56" rx="13" fill="#102039"/><path d="M13 18h30M13 28h14M13 38h10" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M31 35l6 6 10-13" stroke="#7099FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>실전 <i>연습</i></b></a>
+  <nav><a href="#top" id="nav-intro">소개</a><a href="#top" id="nav-list">과제 선택</a><a href="https://boherdang-ops.github.io/ai-administrative-innovation/learning/index.html"><span class="hub-long">LEARNING HUB</span><span class="hub-short">러닝허브</span></a><button type="button" class="font-btn" id="font-toggle" title="글자 크기 크게 보기" aria-pressed="false">가+</button></nav>
 </header>
 <div id="app"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -6954,6 +6961,8 @@ function navigateTo(nextHref){
   renderRoute(nextSearch);
   window.scrollTo(0, 0);
 }
+const brand = document.getElementById('brand');
+if (brand) brand.href = href({}); /* target=_self: 화면 전환이 아니라 첫 화면을 새로 불러옴 */
 if (navIntro) navIntro.addEventListener('click', e => { e.preventDefault(); navigateTo(href({})); });
 if (navList) navList.addEventListener('click', e => { e.preventDefault(); navigateTo(href({view:'list'})); });
 document.addEventListener('click', e => {
