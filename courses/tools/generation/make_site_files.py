@@ -29,11 +29,17 @@ def units_page():
         groups.append(f'<section class="practice-topic-group"><h2>{e(title)}</h2><p>{e(descriptions[family])}</p><div class="practice-topic-grid">'+''.join(cards)+'</div></section>')
     intro=section('실습 주제는 이렇게 진행합니다','<ol class="practice-stages">'+''.join('<li>'+e(x)+'</li>' for x in copy['stages'])+'</ol>'+p('P1~P4는 기본 워크숍 구성입니다. 기본 구성에서 최대 2개 단위를 바꾸거나, 주제를 직접 골라 별도 설계합니다.')+p('개인 AI 업무 도우미·간이 도구 제작 워크숍(P4)은 95분 실습 주제 2개와 190분 실습 주제 1개로 진행합니다.'))
     hero='<header class="detail-head"><p class="eyebrow">교육 · 직무 실습 과정</p><h1>실습 주제 목록</h1><p>직무 실습 과정을 이루는 실습 주제 19개입니다. 주제 하나는 95분이고, 간이 업무 도구 제작(AID-03)만 190분입니다.</p></header>'
-    contact='<aside class="topic-contact consulting-contact"><h2>실습 주제 선택 후 상담</h2><p>기본 워크숍과 바꿀 주제, 또는 직접 고른 실습 주제를 상담에서 알려 주세요. 교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><a class="button primary" href="https://happybrain.ai.kr/contact/#question-toggle" target="_blank" rel="noopener">상담 신청 ↗</a><p>‘문의 내용 복사’ 후 이동한 페이지에서 ‘질문하기’를 열어 붙여넣어 주세요.</p><button type="button" data-copy-topic-inquiry>문의 내용 복사</button></aside>'
+    contact='<aside class="topic-contact consulting-contact"><h2>실습 주제 선택 후 상담</h2><p>기본 워크숍과 바꿀 주제, 또는 직접 고른 실습 주제를 상담에서 알려 주세요. 교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><p>① 문의 내용 복사 → ② 상담 신청 → ③ 홈페이지의 ‘질문하기’에 붙여넣기</p><div class="actions"><button class="primary" type="button" data-copy-topic-inquiry>문의 내용 복사</button><a class="button" href="https://happybrain.ai.kr/contact/#question-toggle" target="_blank" rel="noopener">상담 신청 ↗</a></div><p>선택 내용은 상담 양식에 자동 전달되지 않습니다. 복사한 문의 내용을 붙여넣어 주세요.</p></aside>'
     planning='<section class="planning-rules content-section"><h2>교육 길이·주제 교체 기준</h2><ul>'+''.join('<li>'+e(x)+'</li>' for x in copy['planning'])+'</ul></section>'
     page=shell('실습 주제 목록',hero+'<div class="topic-introduction">'+intro+'</div><div class="practice-topic-groups">'+''.join(groups)+'</div>'+planning+contact+'<nav class="document-nav topic-return"><a href="./#group-series">← 직무 실습 과정으로</a></nav>',area='courses')
     page=page.replace('<script src="./portal-runtime.js','<script src="./data/final-alignment.js?v=final-alignment-20261219"></script><script src="./final-alignment.js?v=final-alignment-20261219"></script><script src="./portal-runtime.js')
     return page.replace('<script src="./portal-runtime.js', '<script src="./data/contact-update.js?v=contact-followup-20261211"></script><script src="./contact-update.js?v=contact-followup-20261211"></script><script src="./portal-runtime.js').replace('<script src="./portal-runtime.js', '<script src="./data/capacity-update.js?v=capacity-followup-20261211"></script><script src="./capacity-update.js?v=capacity-followup-20261211"></script><script src="./portal-runtime.js').replace('<script src="./portal-runtime.js','<script src="./data/practice-copy.js?v=planning-followup-20261216"></script><script src="./data/planning-update.js?v=planning-followup-20261216"></script><script src="./planning-update.js?v=planning-followup-20261216"></script><script src="./planning-ui.js?v=planning-followup-20261216"></script><script src="./portal-runtime.js').replace('site-ui.css?v='+VER,'site-ui.css?v=final-alignment-20261219').replace('planning-ui.js?v=planning-followup-20261216','planning-ui.js?v=final-alignment-20261219').replace('data/practice-copy.js?v=planning-followup-20261216','data/practice-copy.js?v=final-alignment-20261219')
+
+def followup_shell(page):
+    import re
+    for name in ['app.js','catalog-ui.js','planning-ui.js','site-ui.css','data/seed.js','portal-runtime.js']:
+        page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>workshop-choice-20261220',page)
+    return page.replace('<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js', '<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'data/workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js')
 
 def main():
     import argparse,shutil,json
@@ -42,7 +48,7 @@ def main():
     parser.add_argument('output',type=Path,nargs='?')
     args=parser.parse_args();src=args.source.resolve();out=(args.output or src).resolve();out.mkdir(parents=True,exist_ok=True)
     if out!=src:
-        for name in ['final-alignment.js','planning-update.js','planning-ui.js','capacity-update.js','contact-update.js','editorial-update.js','portal-core.js','portal-runtime.js','app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js']:
+        for name in ['workshop-choice.js','final-alignment.js','planning-update.js','planning-ui.js','capacity-update.js','contact-update.js','editorial-update.js','portal-core.js','portal-runtime.js','app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js']:
             shutil.copyfile(src/name,out/name)
         shutil.copytree(src/'assets',out/'assets',dirs_exist_ok=True)
         shutil.copytree(src/'data',out/'data',dirs_exist_ok=True)
@@ -56,6 +62,8 @@ def main():
     (out/'data/capacity-update.js').write_text('window.COURSE_CAPACITY_PATCH = '+json.dumps(capacity,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
     planning=json.loads((src/'content-review/planning-followup-20261216.json').read_text(encoding='utf-8'))
     (out/'data/planning-update.js').write_text('window.COURSE_PLANNING_PATCH = '+json.dumps(planning,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
+    choice=json.loads((src/'content-review/workshop-choice-20261220.json').read_text(encoding='utf-8'))
+    (out/'data/workshop-choice.js').write_text('window.COURSE_WORKSHOP_CHOICE_PATCH = '+json.dumps(choice,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
     # Existing app is canonical; regenerate shell, cache tokens and catalog, never legacy redirects/bands.
     scripts=''.join(f'<script src="{name}?v={"planning-followup-20261216" if name in ["data/seed.js","data/practice-copy.js","catalog-ui.js","data/planning-update.js","planning-update.js","planning-ui.js"] else "capacity-followup-20261211" if name in ["data/seed.js","data/practice-copy.js","visitor-guidance.js","catalog-ui.js","data/capacity-update.js","capacity-update.js","app.js"] else "contact-followup-20261211" if name in ["data/contact-update.js","contact-update.js"]  else "practice-followup-20261211" if name in ["shared.js","app.js","portal-core.js","portal-runtime.js"] else VER}"></script>' for name in ['config.js','data/seed.js','data/practice-copy.js','shared.js','visitor-guidance.js','catalog-ui.js','portal-core.js','data/practice-update.js','editorial-update.js','data/contact-update.js','contact-update.js','data/capacity-update.js','capacity-update.js','data/planning-update.js','planning-update.js','planning-ui.js','data/final-alignment.js','final-alignment.js','inquiry-ui.js','app.js','portal-runtime.js'])
     page='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="직급·역할별 표준 과정, 직무 실습 과정과 부서 실행 컨설팅 안내">'
@@ -67,7 +75,8 @@ def main():
     shared=(src/'shared.js').read_text(encoding='utf-8')
     css=json.loads(re.search(r'const tableStyle=(.*?);\nconst mobileTableStyle',shared).group(1))
     (out/'table-layout.css').write_text(css,encoding='utf-8')
+    page=followup_shell(page)
     (out/'index.html').write_text(page,encoding='utf-8')
-    (out/'units.html').write_text(units_page(),encoding='utf-8')
+    (out/'units.html').write_text(followup_shell(units_page()),encoding='utf-8')
     print('교육 사이트·실습 주제 목록 생성:',out)
 if __name__=='__main__':main()

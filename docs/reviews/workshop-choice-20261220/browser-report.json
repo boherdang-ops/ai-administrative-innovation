@@ -1,0 +1,12 @@
+{
+  "cmsBefore": 62,
+  "checks": [
+    "old CMS dashboard copy replaced",
+    "comparison click, history, reload and legacy direct link",
+    "190-minute direct choice allowed half/day/two days; 2h and P1-P3 default replacements blocked",
+    "interest time warning, copy and reload preservation",
+    "mobile390 no overflow, fixed selection and copy",
+    "proposal link and existing print rules preserved"
+  ],
+  "errors": []
+}

@@ -1,0 +1,15 @@
+{
+  "baselinePublicVersion": 62,
+  "records": 27,
+  "all25CourseRecordsExactlyPreserved": true,
+  "allUploadsAndVisibilityPreserved": true,
+  "privateEnvelopeExactlyPreserved": true,
+  "homeDashboardAndGroupProfilesPreserved": true,
+  "changedBlocks": [
+    "dashboard-4",
+    "dashboard-6",
+    "units-1",
+    "group-6",
+    "units-contact"
+  ]
+}
