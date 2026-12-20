@@ -517,6 +517,9 @@ html.font-lg .hint-line,html.font-lg .starter-chip{font-size:13.5px}
   #print-sheet th{background:#f1f5f9;font-weight:800}
   #print-sheet .ps-foot{margin-top:16px;font-size:10.5px;color:#64748b;text-align:right}
 }
+/* 상단 메뉴: 글자 끊김 방지, 좁은 화면에서는 로고와 겹치는 링크 숨김 */
+.top .brand,.top nav a,.font-btn{white-space:nowrap}
+@media(max-width:560px){.top nav{gap:4px}.top nav a:last-of-type{display:none}}
 </style>
 </head>
 <body>
