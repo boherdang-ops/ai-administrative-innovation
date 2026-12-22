@@ -13,7 +13,7 @@ function tableRole(label){
 function tableHTML(input,options={}){
  let rows=input.map(r=>r.map(c=>String(c))),header=rows[0]||[],overview=header.length===2&&header[0].replace(/\s/g,'')==='과정명';
  if(header.join('|')==='항목|내용'&&rows[1]?.[0].replace(/\s/g,'')==='과정명'){rows=rows.slice(1);header=rows[0];overview=true;}
- const originalHeader=header.slice(),standard=header.join('|')==='회차|모듈|핵심 실습·산출물|시간',sessions=header.length===4&&header[0]==='회차',curriculum=(header[0]==='구분'&&header[1]==='모듈명')||header[0]==='순서',schedule=header.length===3&&header[0]==='시간';
+ const originalHeader=header.slice(),standard=/^회차\|모듈\|핵심 (?:실습·산출물|활동·제공자료)\|시간$/.test(header.join('|')),sessions=header.length===4&&header[0]==='회차',curriculum=(header[0]==='구분'&&header[1]==='모듈명')||header[0]==='순서',schedule=header.length===3&&header[0]==='시간';
  let single=false;
  if(options.singleSession&&sessions){const labels=[...new Set(rows.slice(1).map(r=>r[0].trim()).filter(Boolean))];if(labels.length===1){single=true;rows=rows.map(r=>r.slice(1));header=rows[0];}}
  const roles=overview?['label','text']:header.map(tableRole),kind=overview?'overview-table':standard?'standard-curriculum-table':sessions?'session-table':curriculum?'curriculum-table':schedule?'schedule-table':'';
@@ -27,7 +27,7 @@ function tableHTML(input,options={}){
   const role=roles[j],short=role!=='text'&&role!=='label',rowHead=(overview&&j===0)||(options.rowHeaders&&j===0),tag=rowHead?'th':'td',originalCol=single?j+1:j,alias=standard?' standard-col-'+originalCol:sessions?' session-col-'+originalCol:'';
   let text=options.cellHTML?options.cellHTML(value,i+1,j):esc(value);
   if(standard&&originalCol===2)text=esc(value).replace(/([①②③④])\s*([^①②③④]*)/g,(_,num,t)=>'<div class="syllabus-line"><span class="syllabus-marker">'+num+'</span><span class="syllabus-text">'+t.trim()+'</span></div>');
-  return '<'+tag+(rowHead?' scope="row"':'')+' data-col="'+j+'" class="'+(short?'cell-short':'cell-text')+alias+(sessions&&!single&&j===0?' session-cell':'')+'"'+(sessions&&!single&&j===0?' rowspan="'+spans[i]+'"':'')+'>'+text+'</'+tag+'>';
+  return '<'+tag+(rowHead?' scope="row"':'')+' data-col="'+j+'" class="'+(short?'cell-short':'cell-text')+alias+(originalHeader[2]==='핵심 활동·제공자료'&&originalCol===1?' cell-center':'')+(sessions&&!single&&j===0?' session-cell':'')+'"'+(sessions&&!single&&j===0?' rowspan="'+spans[i]+'"':'')+'>'+text+'</'+tag+'>';
  }).join('')+'</tr>').join('')+'</tbody>';
  return (single?'<p class="table-note">단일 회차 과정</p>':'')+(wide?'<p class="table-scroll-hint">표를 좌우로 밀어 전체 내용을 확인하세요.</p>':'')+'<div class="table-scroll"'+(wide?' tabindex="0" role="region" aria-label="좌우로 스크롤하는 표"':'')+'><table class="'+classes+'"'+(schedule?' data-layout="'+(originalHeader[2]==='방법'?'methods':'results')+'"':'')+'>'+cols+head+body+'</table></div>';
 }
