@@ -33,4 +33,15 @@ rm -rf -- "$site_dir"
 mkdir -- "$site_dir"
 tar --create --file=- "${excludes[@]}" . |
   tar --extract --file=- --directory="$site_dir"
+# 방문 집계 코드를 공개 페이지에 넣습니다. (관리자 하위 폴더는 제외)
+# 원본 HTML은 바꾸지 않으므로 실무지원처럼 빌드 결과를 덮어쓰는 사이트도 빠지지 않습니다.
+for section in courses diagnosis learning practice; do
+  for page in "$site_dir/$section"/*.html; do
+    if grep -q '</body>' "$page"; then
+      sed -i 's#</body>#<script defer src="../js/visit-count.js?v=1"></script></body>#' "$page"
+    else
+      echo "Warning: no </body>, visit counter skipped: $page" >&2
+    fi
+  done
+done
 printf 'Pages files assembled in %s\n' "$site_dir"
