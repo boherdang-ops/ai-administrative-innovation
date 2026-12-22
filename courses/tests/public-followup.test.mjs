@@ -34,7 +34,7 @@ test('offline CMS patch stops when a targeted field was subsequently edited',()=
  const input=structuredClone(before);input.courses.find(c=>c.id==='P3').schedule='새 일정 협의 완료';
  assert.throws(()=>applyPublicCopy(input,patch),/최근 편집과 충돌/);assert.equal(input.courses.find(c=>c.id==='P3').schedule,'새 일정 협의 완료');
 });
-test('common preparation retains smartphone C01 and makes no unconfirmed claims',()=>{
- for(const id of ['C01','C02','C03','C04','C05','P1','P2','P3','P4']){const html=guide.preparationHTML(id);assert(html.includes('교육 전 준비 사항'));assert(html.includes('1인 1PC'));assert(html.includes('기관 보안 담당자'));assert(!/수료증|이수증|상시학습|교육비/.test(html));}
- assert(guide.preparationHTML('C01').includes('본인 스마트기기'));assert.equal(guide.preparationHTML('C06'),'');
+test('common preparation distinguishes C01 lecture from PC workshops and makes no unconfirmed claims',()=>{
+ for(const id of ['C01','C02','C03','C04','C05','P1','P2','P3','P4']){const html=guide.preparationHTML(id);assert(html.includes('교육 전 준비 사항'));if(id!=='C01')assert(html.includes('1인 1PC'));assert(html.includes('기관 보안 담당자'));assert(!/수료증|이수증|상시학습|교육비/.test(html));}
+ assert(guide.preparationHTML('C01').includes('개인 노트북 지참, 스마트폰 앱 설치·조작 없이'));assert(guide.preparationHTML('C01').includes('대형 화면'));assert.equal(guide.preparationHTML('C06'),'');
 });

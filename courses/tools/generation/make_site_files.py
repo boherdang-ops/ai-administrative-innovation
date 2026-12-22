@@ -39,6 +39,8 @@ def followup_shell(page):
     import re
     for name in ['app.js','catalog-ui.js','planning-ui.js','site-ui.css','data/seed.js','portal-runtime.js']:
         page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>workshop-choice-20261220',page)
+    for name in ['app.js','catalog-ui.js','data/seed.js','visitor-guidance.js','shared.js']:
+        page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>c01-policy-lecture-20261222',page)
     return page.replace('<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js', '<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'data/workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js')
 
 def main():

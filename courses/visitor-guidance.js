@@ -11,9 +11,8 @@ function listingText(value){
 }
 function preparationHTML(courseId){
  if(!/^(?:C0[1-5]|P[1-4])$/.test(courseId))return '';
- const device=courseId==='C01'
-  ?'C01은 기존 안내대로 본인 스마트기기로 실습합니다. PC 실습 과정을 함께 편성할 때는 인터넷이 되는 PC실과 1인 1PC를 준비합니다.'
-  :'인터넷이 되는 PC실과 1인 1PC를 준비합니다.';
+ if(courseId==='C01')return "<aside class=\"preparation-panel\" aria-labelledby=\"preparation-heading\"><h2 id=\"preparation-heading\">교육 전 준비 사항</h2><ul><li><strong>참여자 준비</strong> 별도 사전 과제, 개인 노트북 지참, 스마트폰 앱 설치·조작 없이 참여합니다.</li><li><strong>특강장·시연 화면</strong> 특강장과 대형 화면을 준비하고 강사 시연 화면의 가독성을 확인합니다.</li><li><strong>시연 환경</strong> 강사가 사용할 기기·시연 자료와 AI 서비스 접속 허용 여부를 기관 보안 담당자와 확인하고, 시연에 필요한 계정·파일을 사전 점검합니다.</li><li><strong>좌석 배포자료</strong> 앞면은 간부용 AI 결재·용역 검증 10대 질문 카드, 뒷면은 부서 AI 시범적용 안전·면책 가이드라인인 A4 양면 1장을 준비합니다.</li></ul></aside>";
+ const device='인터넷이 되는 PC실과 1인 1PC를 준비합니다.';
  return '<aside class="preparation-panel" aria-labelledby="preparation-heading"><h2 id="preparation-heading">교육 전 준비 사항</h2><ul>'+
   ['<strong>실습 기기</strong> '+device,
    '<strong>AI 서비스 접속</strong> 기관 보안 담당자에게 교육에 쓸 AI 서비스 접속 허용 여부를 확인합니다.',
