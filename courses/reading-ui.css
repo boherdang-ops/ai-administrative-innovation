@@ -98,3 +98,5 @@
  .reading-dashboard .path-link{grid-column:2;grid-row:1;font-size:0;min-height:40px;min-width:68px;margin:0;padding:6px 10px}
  .reading-dashboard .path-link:after{content:'보기 →';font-size:14px}
 }
+
+@media screen{.reading-detail .detail-actions .back{margin-bottom:0}.simple-course-contact .actions{margin:14px 0}.simple-course-contact .contact-direct{font-size:14px;overflow-wrap:anywhere;margin:12px 0 0}.simple-course-contact .contact-direct a{text-decoration:underline;text-underline-offset:3px}}

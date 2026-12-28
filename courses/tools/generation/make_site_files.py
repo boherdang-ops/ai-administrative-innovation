@@ -42,8 +42,10 @@ def followup_shell(page):
     for name in ['app.js','catalog-ui.js','data/seed.js','visitor-guidance.js','shared.js']:
         page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>c01-policy-lecture-20261222',page)
     page=page.replace('data/seed.js?v=c01-policy-lecture-20261222','data/seed.js?v=c01-cross-lecture-20261223')
+    for name in ['catalog-ui.js','app.js']:
+        page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>simple-contact-20261229',page)
     if 'reading-ui.css' not in page:
-        page=page.replace('</head>', '<link rel="stylesheet" href="./reading-ui.css?v=reading-dashboard-20261229"></head>').replace('</body>', '<script src="./reading-ui.js?v=reading-dashboard-20261229"></script></body>')
+        page=page.replace('</head>', '<link rel="stylesheet" href="./reading-ui.css?v=reading-contact-20261229"></head>').replace('</body>', '<script src="./reading-ui.js?v=reading-contact-20261229"></script></body>')
     return page.replace('<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js', '<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'data/workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js')
 
 def main():
