@@ -1,0 +1,62 @@
+{
+  "checks": [
+    "All nine courses: unchanged curriculum rows and proposal URLs, mobile card parity, module link, close/reload, hidden downloads and visible contact",
+    "C05 selected session persists across curriculum/plans, all eight session6 modules, last-module deep link, close-all/reload and browser Back",
+    "C03 and C04 day/session filters follow curriculum module membership",
+    "Legacy module links infer correct session; close-all persists in full view",
+    "390px: labelled menu appears before facts, no outer/card overflow, full curriculum/time/result cards, 44px session targets, linked modules and keyboard close",
+    "One-click copies inquiry then opens only the contact URL; denied clipboard reveals manual copy and safe direct link; no real clipboard or inquiry submission",
+    "Blocked popup falls back to same-tab contact navigation without losing the copy step",
+    "Public print ignores folded/filtered screen state; print restores URL and selected module; C05/C01/P1 PDFs generated",
+    "CMS preview retains proposal/download/selection controls",
+    "CMS preview still supports section-selected printing"
+  ],
+  "courses": [
+    {
+      "id": "C01",
+      "rows": 5,
+      "cards": 5
+    },
+    {
+      "id": "C02",
+      "rows": 8,
+      "cards": 8
+    },
+    {
+      "id": "C03",
+      "rows": 8,
+      "cards": 8
+    },
+    {
+      "id": "C04",
+      "rows": 8,
+      "cards": 8
+    },
+    {
+      "id": "C05",
+      "rows": 28,
+      "cards": 28
+    },
+    {
+      "id": "P1",
+      "rows": 6,
+      "cards": 6
+    },
+    {
+      "id": "P2",
+      "rows": 6,
+      "cards": 6
+    },
+    {
+      "id": "P3",
+      "rows": 6,
+      "cards": 6
+    },
+    {
+      "id": "P4",
+      "rows": 5,
+      "cards": 5
+    }
+  ],
+  "errors": []
+}

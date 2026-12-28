@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "desktop": {
+        "hero": 152.09375,
+        "cardsBottom": 593.265625,
+        "viewport": 720,
+        "overflow": false
+      }
+    },
+    "All four detail panes align with sidebar; duplicate status stays screen-reader only",
+    "Mobile has three clear category paths without overflow; standard and workshop links work"
+  ],
+  "courses": [],
+  "errors": []
+}
