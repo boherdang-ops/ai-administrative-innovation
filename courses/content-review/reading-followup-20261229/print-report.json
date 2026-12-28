@@ -1,0 +1,22 @@
+{
+  "C05-print": {
+    "pages": 23,
+    "blankPages": 0,
+    "lastPageChars": 477
+  },
+  "C01-print": {
+    "pages": 5,
+    "blankPages": 0,
+    "lastPageChars": 750
+  },
+  "P1-print": {
+    "pages": 5,
+    "blankPages": 0,
+    "lastPageChars": 811
+  },
+  "P1-preview-curriculum": {
+    "pages": 1,
+    "blankPages": 0,
+    "lastPageChars": 745
+  }
+}
