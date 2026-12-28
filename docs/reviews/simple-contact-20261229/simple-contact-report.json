@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "C05 one-click opens real built homepage form; course context present, consent unchecked, draft preserved, toggle still works",
+    "P1 one-click opens real built homepage form; course context present, consent unchecked, draft preserved, toggle still works",
+    "Mobile form opens without horizontal overflow; plain visit stays collapsed, legacy anchor opens, invalid course ignored; zero inquiry POSTs"
+  ],
+  "courses": [],
+  "errors": []
+}
