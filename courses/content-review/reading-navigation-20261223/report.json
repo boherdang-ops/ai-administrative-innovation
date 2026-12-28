@@ -1,0 +1,60 @@
+{
+  "courses": [
+    {
+      "id": "C05",
+      "bodyStart": 536.828125,
+      "height": 2034
+    },
+    {
+      "id": "P1",
+      "bodyStart": 536.828125,
+      "height": 2414
+    },
+    {
+      "id": "C01",
+      "bodyStart": 536.828125,
+      "height": 2041
+    },
+    {
+      "id": "C02",
+      "bodyStart": 536.828125,
+      "height": 2034
+    },
+    {
+      "id": "C03",
+      "bodyStart": 560.84375,
+      "height": 2115
+    },
+    {
+      "id": "C04",
+      "bodyStart": 536.828125,
+      "height": 2091
+    },
+    {
+      "id": "P2",
+      "bodyStart": 536.828125,
+      "height": 2549
+    },
+    {
+      "id": "P3",
+      "bodyStart": 536.828125,
+      "height": 2485
+    },
+    {
+      "id": "P4",
+      "bodyStart": 559.328125,
+      "height": 2599
+    }
+  ],
+  "checks": [
+    "All nine courses: four working views, existing proposal/contact, accessible modules",
+    "C05 6 sessions/28 modules, browser back, reload and module deep link, full view for browser Find",
+    "Print expands hidden panes/modules/sessions and respects section selection; view state restored; selected HTML export preserved",
+    "390px mobile: no outer overflow, menu, keyboard module opening and proposal/contact reachable",
+    "Workshop cards precede optional comparison; existing comparison direct link opens it",
+    "19 topics appear earlier; quick selectors preserve 190-minute restriction, selection and contact memo",
+    "Consulting compact screen retains scope/contact and independent print layout"
+  ],
+  "errors": [],
+  "topicsStart": 661.75
+}
