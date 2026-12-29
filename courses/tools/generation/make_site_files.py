@@ -28,8 +28,8 @@ def units_page():
         title='개인 AI 업무 도우미·간이 도구' if family=='AID' else AREA[family]
         groups.append(f'<section class="practice-topic-group"><h2>{e(title)}</h2><p>{e(descriptions[family])}</p><div class="practice-topic-grid">'+''.join(cards)+'</div></section>')
     intro=section('실습 주제는 이렇게 진행합니다','<ol class="practice-stages">'+''.join('<li>'+e(x)+'</li>' for x in copy['stages'])+'</ol>'+p('P1~P4는 기본 워크숍 구성입니다. 기본 구성에서 최대 2개 단위를 바꾸거나, 주제를 직접 골라 별도 설계합니다.')+p('개인 AI 업무 도우미·간이 도구 제작 워크숍(P4)은 95분 실습 주제 2개와 190분 실습 주제 1개로 진행합니다.'))
-    hero='<header class="detail-head"><p class="eyebrow">교육 · 직무 실습 과정</p><h1>실습 주제 목록</h1><p>직무 실습 과정을 이루는 실습 주제 19개입니다. 주제 하나는 95분이고, 간이 업무 도구 제작(AID-03)만 190분입니다.</p></header>'
-    contact='<aside class="topic-contact consulting-contact"><h2>실습 주제 선택 후 상담</h2><p>기본 워크숍과 바꿀 주제, 또는 직접 고른 실습 주제를 상담에서 알려 주세요. 교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><p>① 문의 내용 복사 → ② 상담 신청 → ③ 홈페이지의 ‘질문하기’에 붙여넣기</p><div class="actions"><button class="primary" type="button" data-copy-topic-inquiry>문의 내용 복사</button><a class="button" href="https://happybrain.ai.kr/contact/#question-toggle" target="_blank" rel="noopener">상담 신청 ↗</a></div><p>선택 내용은 상담 양식에 자동 전달되지 않습니다. 복사한 문의 내용을 붙여넣어 주세요.</p></aside>'
+    hero='<header class="detail-head"><p class="eyebrow">직무 실습 맞춤 워크숍</p><h1>1. 필요한 실습 주제를 고르세요</h1><p>업무 분야를 골라 관심 주제를 선택하세요. 선택 목록을 확인한 뒤 상담을 신청하면 주제와 희망 교육 길이가 문의 양식에 들어갑니다.</p></header>'
+    contact='<aside class="topic-contact consulting-contact"><h3>3. 상담 신청</h3><p>선택한 주제와 희망 교육 길이를 문의 양식에서 확인하고 교육대상·인원·일정을 적어 주세요.</p><a class="button primary" data-topic-consult href="https://happybrain.ai.kr/contact/?workshop=custom#question-panel" target="_blank" rel="noopener">선택한 주제로 상담 신청 ↗</a><p class="hint">교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.</p><a class="topic-help" href="https://happybrain.ai.kr/contact/?workshop=custom#question-panel" target="_blank" rel="noopener">주제를 정하기 어려우면 상담부터 →</a></aside>'
     planning='<section class="planning-rules content-section"><h2>교육 길이·주제 교체 기준</h2><ul>'+''.join('<li>'+e(x)+'</li>' for x in copy['planning'])+'</ul></section>'
     page=shell('실습 주제 목록',hero+'<div class="topic-introduction">'+intro+'</div><div class="practice-topic-groups">'+''.join(groups)+'</div>'+planning+contact+'<nav class="document-nav topic-return"><a href="./#group-series">← 직무 실습 과정으로</a></nav>',area='courses')
     page=page.replace('<script src="./portal-runtime.js','<script src="./data/final-alignment.js?v=final-alignment-20261219"></script><script src="./final-alignment.js?v=final-alignment-20261219"></script><script src="./portal-runtime.js')
@@ -42,11 +42,14 @@ def followup_shell(page):
     for name in ['app.js','catalog-ui.js','data/seed.js','visitor-guidance.js','shared.js']:
         page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>c01-policy-lecture-20261222',page)
     page=page.replace('data/seed.js?v=c01-policy-lecture-20261222','data/seed.js?v=c01-cross-lecture-20261223')
-    for name in ['catalog-ui.js','app.js']:
-        page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>simple-contact-20261229',page)
+    for name in ['catalog-ui.js','planning-ui.js','app.js']:
+        version='simple-contact-20261229' if name=='app.js' else 'topic-choice-20261230'
+        page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>'+version,page)
     if 'reading-ui.css' not in page:
-        page=page.replace('</head>', '<link rel="stylesheet" href="./reading-ui.css?v=reading-contact-20261229"></head>').replace('</body>', '<script src="./reading-ui.js?v=reading-contact-20261229"></script></body>')
-    return page.replace('<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js', '<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'data/workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js')
+        page=page.replace('</head>', '<link rel="stylesheet" href="./reading-ui.css?v=topic-choice-20261230"></head>').replace('</body>', '<script src="./reading-ui.js?v=topic-choice-20261230"></script></body>')
+    page=page.replace('<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js', '<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'data/workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js')
+    page=re.sub(r'(<script src="(?:\./)?)(portal-runtime\.js)',r'\1data/topic-choice.js?v=topic-choice-20261230"></script>\1topic-choice.js?v=topic-choice-20261230"></script>\1\2',page)
+    return page
 
 def main():
     import argparse,shutil,json
@@ -55,7 +58,7 @@ def main():
     parser.add_argument('output',type=Path,nargs='?')
     args=parser.parse_args();src=args.source.resolve();out=(args.output or src).resolve();out.mkdir(parents=True,exist_ok=True)
     if out!=src:
-        for name in ['workshop-choice.js','final-alignment.js','planning-update.js','planning-ui.js','capacity-update.js','contact-update.js','editorial-update.js','portal-core.js','portal-runtime.js','app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js','reading-ui.js','reading-ui.css']:
+        for name in ['workshop-choice.js','final-alignment.js','planning-update.js','planning-ui.js','capacity-update.js','contact-update.js','editorial-update.js','portal-core.js','portal-runtime.js','app.js','catalog-ui.js','site-ui.css','document-ui.js','inquiry-ui.js','visitor-guidance.js','visitor-guidance.css','style.css','shared.js','config.js','reading-ui.js','reading-ui.css','topic-choice.js']:
             shutil.copyfile(src/name,out/name)
         shutil.copytree(src/'assets',out/'assets',dirs_exist_ok=True)
         shutil.copytree(src/'data',out/'data',dirs_exist_ok=True)

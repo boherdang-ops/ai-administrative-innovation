@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "First visitor: group → choose topics → filter/select/remove → length warning and 190-minute rule → actual built homepage form receives exact choices, no clipboard or submit",
+    "Selection UI becomes idle after rendering; no recurring DOM rebuild loop",
+    "Blocked session storage still permits choosing topics in current page memory",
+    "390px: one bottom selection link, exact choices visible, no horizontal overflow, clear and keyboard selection work; print retains all topics; zero inquiry POSTs"
+  ],
+  "courses": [],
+  "errors": []
+}
