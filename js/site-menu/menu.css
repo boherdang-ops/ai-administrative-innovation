@@ -1,0 +1,65 @@
+.isn-menu-disclosure{position:static}.isn-menu-toggle{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 17px;list-style:none;background:#142e3b;color:#fff;border:1px solid #142e3b;border-radius:4px;font:600 14px/1.4 var(--isn-font);white-space:nowrap;cursor:pointer;user-select:none}.isn-menu-toggle::-webkit-details-marker{display:none}.isn-menu-toggle::marker{content:''}.isn-menu-toggle:hover,.isn-menu-disclosure[open] .isn-menu-toggle{background:#254857}.isn-menu-bars{fill:none;stroke:currentColor;stroke-width:1.5;flex:none}.isn-menu-chevron{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-left:3px;margin-top:-3px}.isn-menu-disclosure[open] .isn-menu-chevron{transform:rotate(225deg);margin-top:3px}
+.isn-menu-panel{position:absolute;top:calc(100% - 1px);left:0;right:0;padding:12px 22px 16px;background:#fff;color:#1b2d3d;border:1px solid #d7e1e1;border-top:3px solid #142e3b;border-radius:0 0 7px 7px;box-shadow:0 16px 34px #142e3b24;max-height:calc(100vh - 110px);max-height:min(76dvh,660px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;z-index:55}.isn-menu-panel-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:6px;margin-bottom:12px;border-bottom:1px solid #e1e8e8}.isn-menu-panel-head>strong{font:650 18px/1.4 var(--isn-font);letter-spacing:-.03em}.isn-menu-close{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:64px;min-height:36px;padding:4px 8px;border:0;border-radius:3px;background:transparent;color:#647983;font:500 12px var(--isn-font);cursor:pointer}.isn-menu-close span{font-size:26px;line-height:1}.isn-menu-close:hover{background:#eef3f3;color:#142e3b}.isn-menu-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.isn-menu-group h2{font:650 14px/1.5 var(--isn-font);color:#294c55;letter-spacing:-.02em;margin:0 0 8px;padding-left:11px;border-left:2px solid #d9bc87}.isn-menu-group ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}.isn-menu-group a,.isn-menu-shortcuts a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding:7px 12px;border-radius:4px;color:#1b2d3d;background:#f4f7f6;font:500 14px/1.5 var(--isn-font);word-break:keep-all;overflow-wrap:anywhere}.isn-menu-group a:hover,.isn-menu-shortcuts a:hover{background:#e7efed;color:#164a5f;text-decoration:none}.isn-menu-arrow{font-size:15px;color:#789097;flex:none}.isn-menu-shortcuts{display:none}
+@media(max-width:900px){.isn-menu-panel{padding-inline:20px}.isn-menu-groups{gap:18px}}
+@media(max-width:640px){.isn-menu-toggle{min-height:44px;gap:8px;padding:10px 12px;font-size:13px}.isn-menu-chevron{display:none}.isn-menu-panel{left:-8px;right:-8px;padding:8px 16px 12px;max-height:calc(100vh - 95px);max-height:min(78dvh,660px)}.isn-menu-panel-head{padding-bottom:3px;margin-bottom:8px}.isn-menu-panel-head>strong{font-size:16px}.isn-menu-close{min-height:44px}.isn-menu-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.isn-menu-shortcuts a{min-height:44px;font-size:13px;font-weight:600;border:1px solid #d7e2e0;background:#fff}.isn-menu-groups{grid-template-columns:1fr;gap:12px}.isn-menu-group+ .isn-menu-group{border-top:1px solid #e5ebeb;padding-top:10px}.isn-menu-group h2{font-size:13px;margin-bottom:6px}.isn-menu-group ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.isn-menu-group a{min-height:44px;font-size:13px;padding:8px 11px;gap:8px}}
+@media(max-width:360px){.isn-menu-toggle{padding-inline:10px;font-size:12px;gap:7px}.isn-menu-panel{left:-12px;right:-12px;padding-inline:12px}}
+@media print{.header-actions,.isn-menu-panel{display:none!important}}
+
+.isn-menu-disclosure{--isn-font:Pretendard,"Noto Sans KR",system-ui,sans-serif;margin-left:auto;flex:none;text-align:left;line-height:1.5;letter-spacing:normal}
+.isn-menu-disclosure *{box-sizing:border-box}
+.isn-menu-disclosure:not([open])>.isn-menu-panel{display:none}
+.isn-menu-disclosure>.isn-menu-panel{position:fixed;top:var(--isn-top,76px);left:max(48px,calc((100vw - 1160px)/2));right:max(48px,calc((100vw - 1160px)/2));width:auto;z-index:1000;font-family:var(--isn-font);max-height:min(76dvh,calc(100dvh - var(--isn-top,76px) - 12px),660px)}
+.isn-menu-disclosure a{text-decoration:none!important}
+.isn-menu-disclosure :is(a,summary,button):focus-visible{outline:3px solid #3988c0;outline-offset:3px}
+.isn-menu-disclosure .isn-menu-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.isn-menu-disclosure .isn-menu-shortcuts a{border:1px solid #d7e2e0;background:#fff}
+.isn-menu-disclosure summary{height:auto;outline-offset:3px}
+.isn-menu-host{position:relative;overflow:visible!important;z-index:100;gap:16px}
+.isn-menu-host>.isn-menu-disclosure{align-self:center}
+body.isn-courses header.top>nav,body.isn-consulting header.top>nav{display:none}
+body.isn-diagnosis header #top{display:none}
+body.isn-diagnosis header .wrap:has(nav){flex-direction:row;align-items:center;gap:16px;padding-block:8px}
+body.isn-learning .masthead{justify-content:space-between}
+body.isn-practice .header-inner{flex-wrap:wrap}
+body.isn-practice .header-inner>.isn-menu-disclosure{order:2}
+body.isn-practice .header-inner>.account{order:3}
+body.isn-practice .header-inner>.primary-nav{order:4}
+@media(max-width:640px){
+ .isn-menu-disclosure>.isn-menu-panel{left:12px;right:12px;max-height:min(78dvh,calc(100dvh - var(--isn-top,76px) - 12px),660px)}
+ .isn-menu-host{gap:10px}
+ body:is(.isn-courses,.isn-consulting) header.top{padding-block:10px;height:auto;min-height:66px;flex-direction:row;align-items:center}
+ body.isn-diagnosis header .brand span{font-size:16px}
+ body.isn-tutor header.top{height:auto;min-height:64px;flex-wrap:wrap;padding-block:8px}
+ body.isn-tutor header.top>nav{flex:1;justify-content:flex-end;gap:12px}
+ body.isn-tutor header.top>nav>a[href*="learning/index.html"]{display:none}
+ body.isn-tutor header.top>.isn-menu-disclosure{margin-left:auto}
+ body.isn-practice .header-inner>.isn-menu-disclosure{margin-left:auto}
+ body.isn-practice .header-inner>.account{order:4}
+}
+@media(max-width:360px){.isn-menu-disclosure>.isn-menu-panel{left:8px;right:8px}}
+@media print{.isn-menu-disclosure{display:none!important}}
+
+.isn-menu-disclosure .isn-menu-panel nav{display:block!important;padding:0!important;margin:0!important;background:transparent!important;height:auto!important}
+.isn-menu-disclosure .isn-menu-panel a{display:flex!important;font-family:var(--isn-font);letter-spacing:normal;white-space:normal;text-transform:none;line-height:1.5}
+.isn-menu-disclosure .isn-menu-group a[aria-current=page]{background:#e7efed;color:#164a5f;font-weight:650}
+.isn-menu-disclosure>summary.isn-menu-toggle{color:#fff!important;font-family:var(--isn-font);font-weight:600;letter-spacing:normal;line-height:1.4}
+.isn-menu-disclosure>summary.isn-menu-toggle>span{color:inherit!important}
+.isn-menu-disclosure .isn-menu-panel :is(h2,strong){font-family:var(--isn-font);letter-spacing:-.02em}
+#integrated-site-menu{width:auto;min-width:0;border:0;padding:0;background:transparent}
+#integrated-site-menu>summary{display:flex!important;align-items:center;justify-content:center;gap:8px;min-width:104px;padding:10px 12px;list-style:none!important}
+#integrated-site-menu>summary::-webkit-details-marker{display:none!important}
+#integrated-site-menu>summary::marker{content:''}
+#integrated-site-menu>summary::before{display:none!important}
+#integrated-site-menu>summary .isn-menu-bars{display:block;width:18px;height:18px;flex:none}
+@media(max-width:640px){
+ body:is(.isn-courses,.isn-consulting) header.top>.brand{min-width:0;flex-shrink:1}
+}
+@media(max-width:360px){
+ body:is(.isn-courses,.isn-consulting) header.top>.brand{gap:6px;font-size:13px}
+ body:is(.isn-courses,.isn-consulting) header.top>.brand img{width:32px}
+ body:is(.isn-courses,.isn-consulting) header.top>.brand small{font-size:10px}
+ body.isn-learning .masthead{padding-inline:16px;gap:8px}
+ body.isn-learning .masthead .brand{gap:6px;min-width:0}
+ body.isn-learning .masthead .brand-symbol{width:26px;height:26px}
+ body.isn-learning .masthead .brand-wordmark{font-size:14px}
+}

@@ -44,4 +44,13 @@ for section in courses diagnosis learning practice; do
     fi
   done
 done
+# Shared navigation also survives future prebuilt service updates.
+for section in courses consulting diagnosis learning practice; do
+  for page in "$site_dir/$section"/*.html; do
+    [[ "$(basename "$page")" == admin.html ]] && continue
+    if ! grep -q 'js/site-menu/menu.js' "$page" && grep -q '</body>' "$page"; then
+      sed -i 's#</body>#<script type="module" src="../js/site-menu/menu.js?v=20261230"></script></body>#' "$page"
+    fi
+  done
+done
 printf 'Pages files assembled in %s\n' "$site_dir"

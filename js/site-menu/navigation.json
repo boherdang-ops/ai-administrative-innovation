@@ -1,0 +1,62 @@
+{
+  "menuLabel": "전체 메뉴",
+  "panelLabel": "전체 서비스",
+  "closeLabel": "닫기",
+  "groups": [
+    {
+      "title": "교육·컨설팅",
+      "items": [
+        {
+          "label": "교육 안내",
+          "url": "https://boherdang-ops.github.io/ai-administrative-innovation/courses/"
+        },
+        {
+          "label": "실행 컨설팅",
+          "url": "https://boherdang-ops.github.io/ai-administrative-innovation/consulting/"
+        },
+        {
+          "label": "역량진단",
+          "url": "https://boherdang-ops.github.io/ai-administrative-innovation/diagnosis/"
+        }
+      ]
+    },
+    {
+      "title": "학습·업무 적용",
+      "items": [
+        {
+          "label": "Learning Hub",
+          "url": "https://boherdang-ops.github.io/ai-administrative-innovation/learning/"
+        },
+        {
+          "label": "실전 연습",
+          "url": "https://boherdang-ops.github.io/ai-administrative-innovation/learning/tutor.html"
+        },
+        {
+          "label": "실무지원",
+          "url": "https://boherdang-ops.github.io/ai-administrative-innovation/practice/"
+        },
+        {
+          "label": "실무지원앱",
+          "url": "https://happybrain.ai.kr/apps/"
+        }
+      ]
+    },
+    {
+      "title": "영상·소식",
+      "items": [
+        {
+          "label": "영상",
+          "url": "https://happybrain.ai.kr/videos/"
+        },
+        {
+          "label": "공지·소식",
+          "url": "https://happybrain.ai.kr/news/"
+        },
+        {
+          "label": "인사이트",
+          "url": "https://happybrain.ai.kr/writing/"
+        }
+      ]
+    }
+  ]
+}
