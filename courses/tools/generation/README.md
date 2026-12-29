@@ -49,3 +49,11 @@ CMS 기본값을 다시 캡처한 뒤 변경분의 블록 변경 전후 값도 �
 확정된 인원·강사 문구, 제안서 강조 순서, 준비 안내 조건, 교체 주제의 줄바꿈을 반영합니다. 제안서는 빈 값 또는 제공했던 v1 기본 경로만 v2로 바꿉니다. CMS에 별도로 올린 주소·표시 이름과 숨김·비공개·공개 상태는 유지합니다. 원본과 충돌하면 출력하지 않습니다. v1 PDF는 보존하며 Drive 폴더를 변경하지 않습니다.
 
 `make_site_files.py`는 `data/capacity-update.js`도 재생성합니다. `capacity-update.js`는 승인된 이전 값과 정확히 일치하는 필드만 변경하고, CMS·미리보기·공개 화면에서 같은 규칙을 사용합니다. 이 PR 이후 화면 검사는 `node courses/tests/capacity-followup-browser.mjs`입니다. 이전 PR 이름의 브라우저 기록은 해당 시점의 계약을 검증한 기록입니다.
+
+## 직무 실습 주제 선택 개편
+
+현재 선택 흐름은 planning-ui.js가 담당합니다. 기본 워크숍/직접 선택을 다시 고르는 메뉴와 복사 절차를 없애고, 업무 분야 → 주제 → 선택 목록 → 상담으로 이어집니다. 기존 sessionStorage 선택 기록은 보존하며 저장 차단 시 현재 페이지 메모리로 동작합니다.
+
+CMS 공개 안내 3곳의 변경분은 content-review/topic-choice-20261230.json입니다. node courses/tools/apply-topic-choice.mjs 최신전체백업.json 저장소밖의새파일.json 으로 불러오기 파일을 만듭니다. 숨김·비공개를 포함한 전체 백업만 허용하고 직접 편집 충돌이 있으면 중단합니다. 기존 업로드·과정 본문·교육시간·공개 상태는 변경하지 않습니다.
+
+홈페이지 happybrain-site PR #2를 먼저 배포한 뒤 교육 사이트 변경을 배포합니다. node courses/tests/topic-choice-browser.mjs는 HOMEPAGE_BUILD에 실제 Astro 빌드 경로를 지정해 선택 주제가 문의 양식에 들어가는지 검증합니다. 문의를 전송하지 않습니다. 생성 스크립트는 새 안내 기본값과 런타임 자산을 함께 재현합니다.
