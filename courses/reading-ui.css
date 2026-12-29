@@ -121,3 +121,5 @@
 @media print{.topic-family-nav,.topic-builder-summary,.topic-builder-mobile,[data-topic-select],.topic-status,[data-topic-error]{display:none!important}.topic-builder{display:block}.topic-choice-page .practice-topic-group:not([data-portal-hidden]){display:block!important}.topic-extra>summary{display:none}.topic-extra dl{display:block}.topic-reference{border:0}.topic-reference>summary{display:none}}
 
 @media screen and (min-width:701px){.topic-builder-summary{max-height:calc(100vh - 32px);overflow:auto}}
+
+@media screen{.topic-time-fix:not([hidden]){display:flex;flex-direction:column;gap:8px;margin:10px 0}.topic-time-fix button{min-height:44px;font:inherit;font-size:14px}.topic-time-fix a{font-size:13px;text-decoration:underline}.topic-prerequisite{font-size:13px;line-height:1.6;background:#eef3f8;padding:8px;margin:8px 0}.topic-builder-summary [data-topic-length-guide]{margin:8px 0}.topic-builder-summary [data-selected-topics]:focus{outline:2px solid #1859b5}}
