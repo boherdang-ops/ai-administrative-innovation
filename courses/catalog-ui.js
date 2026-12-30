@@ -41,7 +41,7 @@ function contact(c){if(c.siteDetails?.contact!==undefined)return SiteContent.cle
  return '<aside class="course-contact simple-course-contact" id="course-contact" tabindex="-1"><h2>교육 상담</h2><p>교육대상·인원·희망 일정과 필요한 교육 내용을 알려 주세요.</p><div class="actions"><a class="button primary" href="'+E(url.href)+'" target="_blank" rel="noopener">상담 신청 ↗</a></div><p class="contact-direct"><a href="tel:027171318">전화 02-717-1318</a><span aria-hidden="true"> · </span><a href="mailto:contact@happybrain.ai.kr">이메일 contact@happybrain.ai.kr</a></p></aside>';
 }
 function detailActions(c){
- return '<nav class="course-quick-actions" aria-label="과정 상담·요약"><a class="button primary" href="#'+E(c.id)+'" data-scroll="course-contact">상담 신청</a><button type="button" data-course-summary>1쪽 요약 인쇄 / PDF</button></nav>';
+ return '<nav class="course-quick-actions" aria-label="과정 상담·요약"><a class="button primary" href="#'+E(c.id)+'" data-scroll="course-contact">상담 신청</a></nav>';
 }
 function onePage(c){
  const [fit,level,prior]=meta(c),device=c.id==='C01'?'특강장과 대형 시연 화면을 준비합니다. 참여자 개인 기기 조작은 없습니다.':'인터넷이 되는 PC실·1인 1PC와 파일 저장 위치를 준비합니다.';

@@ -87,3 +87,30 @@
  body.consulting-overview .overview-redundant,body.consulting-overview .overview-disclosure .section-top{display:none}
  body.consulting-overview .overview-disclosure>summary::after,body.consulting-overview .common-disclosure>summary::after{line-height:1}
 }
+/* Product details share the compact overview layout; all long-form source remains CMS-editable. */
+@media screen{
+ body.consulting-detail .product-summary{border:0;border-bottom:1px solid #d7e0e3;background:transparent;border-radius:0;padding:0 0 20px;margin:26px 0 0}
+ body.consulting-detail .product-summary>h2{font-size:18px;margin:0 0 16px}
+ body.consulting-detail .product-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;margin:0}
+ body.consulting-detail .product-summary dl>div{padding:12px 0 0;border-top:1px solid #d7e0e3}
+ body.consulting-detail .product-summary dt{font-size:12px;line-height:1.5;font-weight:500;color:#607480}
+ body.consulting-detail .product-summary dd{font-size:16px;line-height:1.75;margin:5px 0 0;color:#153643}
+ body.consulting-detail .start-callout{display:none}
+ body.consulting-detail .consulting-cost-note{font-size:12px;line-height:1.75;color:#607480;margin:12px 0 0}
+ body.consulting-detail .overview-detail-heading{margin:0 0 12px}
+ body.consulting-detail .common-reference{border:0;border-bottom:1px solid #d7e0e3;background:transparent;padding:16px 0;margin:0;font-size:14px}
+ body.consulting-detail .common-reference p{font-size:12px;line-height:1.75;margin:6px 0 0}
+ body.consulting-detail .detail-fold{border:0;border-top:1px solid #d7e0e3;background:transparent;margin:0;border-radius:0}
+ body.consulting-detail .detail-fold>summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;font-size:16px;font-weight:600;line-height:1.75;color:#153643;padding:17px 2px;cursor:pointer}
+ body.consulting-detail .detail-fold>summary::after{content:'+';font-size:22px;line-height:1;color:#617b86;font-weight:400}
+ body.consulting-detail .detail-fold[open]>summary::after{content:'−'}
+ body.consulting-detail .detail-fold>summary:focus-visible{outline:3px solid #2c7498;outline-offset:3px}
+ body.consulting-detail .detail-fold-body{padding:0 0 12px}
+ body.consulting-detail .detail-fold-body .ax-lead{background:#f2f6f6;padding:18px 20px;margin:0 0 20px;border:0}
+ body.consulting-detail .detail-fold-body .section-top{border:0;padding:0;margin:12px 0}
+ body.consulting-detail .detail-fold-body .section-top h2{font-size:20px;line-height:1.5;margin:0}
+ body.consulting-detail .detail-fold-body .content-section{padding:12px 0 20px}
+ body.consulting-detail .detail-fold-body .prose>h3{font-size:16px;line-height:1.75}
+ body.consulting-detail .document-body{padding-top:0}
+ @media(max-width:700px){body.consulting-detail .product-summary dl{grid-template-columns:1fr;gap:12px}body.consulting-detail .product-summary dd{font-size:14px}body.consulting-detail .detail-fold-body .section-top h2{font-size:18px}}
+}
