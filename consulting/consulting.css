@@ -32,3 +32,53 @@
 .application-types-table col.col-type{width:7em}
 @media screen{.preparation-list{list-style:disc;padding-left:1.5em}.preparation-list li{padding:7px 0}}
 @media screen{.inactive-notice .button{margin:8px 8px 0 0}}
+/* Overview: two choices, one contact point, optional detail. No product terms change. */
+@media screen{
+ body.consulting-overview{background:#fff}
+ body.consulting-overview main.web-document{padding-bottom:30px}
+ body.consulting-overview .consulting-situation{display:none}
+ body.consulting-overview .consulting-choice{margin:28px 0 24px}
+ body.consulting-overview .consulting-choice>h2{margin:0 0 18px}
+ body.consulting-overview .product-grid{gap:0;margin:0;border-top:1px solid #aebdc4;border-bottom:1px solid #d7e0e3}
+ body.consulting-overview .product-grid article{border:0;border-radius:0;box-shadow:none;padding:24px 28px 24px 0;background:transparent}
+ body.consulting-overview .product-grid article+article{border-left:1px solid #d7e0e3;padding-left:28px;padding-right:0}
+ body.consulting-overview .product-grid article h3{font-size:23px;line-height:1.35;margin:0 0 12px}
+ body.consulting-overview .product-grid article>p{margin:0 0 14px;line-height:1.75}
+ body.consulting-overview .product-grid article>.eyebrow{font-size:12px;letter-spacing:.04em;color:#526e79;margin:0 0 10px}
+ body.consulting-overview .product-grid article>.button{border:0;background:transparent;padding:4px 0;color:#153e51;min-height:32px;text-decoration:underline;text-underline-offset:5px}
+ body.consulting-overview .consulting-choice>p{font-size:12px;color:#607480;margin:12px 0 0}
+ body.consulting-overview .consulting-contact{margin:24px 0 30px;padding:22px 26px;background:#f2f6f6;border:0;border-radius:0}
+ body.consulting-overview .consulting-contact h2{margin:0 0 10px}
+ body.consulting-overview .consulting-contact>p{margin:0;max-width:780px}
+ body.consulting-overview .direct-contact{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+ body.consulting-overview .direct-contact .button{font-size:14px;min-height:40px;padding:8px 14px;border-radius:3px}
+ body.consulting-overview .direct-contact .primary{background:#153643;border-color:#153643}
+ body.consulting-overview .consulting-contact .inquiry-template{margin-top:14px;padding-top:12px;border-color:#d7e0e3}
+ body.consulting-overview .inquiry-template>summary{font-size:13px;margin:0}
+ body.consulting-overview .overview-detail-heading{display:inline-block;margin:0}
+ body.consulting-overview .overview-detail-heading h2{font-size:18px;margin:0}
+ body.consulting-overview .document-actions{float:right;margin:0 0 12px;padding:0}
+ body.consulting-overview .document-actions button{padding:6px 10px;font-size:12px;min-height:32px;border-color:#d7e0e3;border-radius:3px;background:white}
+ body.consulting-overview .document-actions>p{display:none}
+ body.consulting-overview .document-body{clear:both;padding-top:12px}
+ body.consulting-overview .overview-disclosure,body.consulting-overview .common-disclosure{border:0;border-top:1px solid #d7e0e3;background:transparent;margin:0;border-radius:0}
+ body.consulting-overview .common-disclosure{border-bottom:1px solid #d7e0e3}
+ body.consulting-overview .overview-disclosure>summary,body.consulting-overview .common-disclosure>summary{cursor:pointer;background:transparent;color:#153643;font-size:16px;font-weight:600;padding:17px 2px;margin:0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+ body.consulting-overview summary::-webkit-details-marker{display:none}
+ body.consulting-overview .overview-disclosure>summary::after,body.consulting-overview .common-disclosure>summary::after{content:'+';font-size:22px;font-weight:400;color:#617b86}
+ body.consulting-overview .overview-disclosure[open]>summary::after,body.consulting-overview .common-disclosure[open]>summary::after{content:'−'}
+ body.consulting-overview .consulting-web-body .content-section{border:0;border-radius:0;background:transparent;padding:12px 0 24px;margin:0;box-shadow:none}
+ body.consulting-overview .consulting-web-body .section-top{border-color:#d7e0e3}
+ body.consulting-overview .consulting-web-body .data-table{font-size:14px}
+ body.consulting-overview summary:focus-visible{outline:3px solid #2c7498;outline-offset:3px}
+ @media(max-width:700px){
+ body.consulting-overview .product-grid{grid-template-columns:1fr}
+ body.consulting-overview .product-grid article,body.consulting-overview .product-grid article+article{padding:20px 0;border-left:0}
+ body.consulting-overview .product-grid article+article{border-top:1px solid #d7e0e3}
+ body.consulting-overview .consulting-contact{padding:20px}
+ body.consulting-overview .direct-contact{display:flex}
+ body.consulting-overview .direct-contact>*{width:auto!important;flex:1;white-space:nowrap}
+ body.consulting-overview .overview-detail-heading h2{font-size:17px}
+ }
+}
+@media print{.overview-detail-heading{display:none}}
