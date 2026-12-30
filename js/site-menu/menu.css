@@ -2,6 +2,8 @@
    The canonical header is isolated in Shadow DOM; service styles cannot change it. */
 body.corporate-header-ready>integrated-site-header{display:block;position:sticky;top:0;z-index:1000}
 body.corporate-header-ready>integrated-site-header[hidden]{display:none}
+/* 실무지원에서 창(로그인·회원가입 등)이 열리면 상단 메뉴가 창의 제목을 가리지 않게 뒤로 보냅니다. */
+body.corporate-service-practice:has([data-slot="dialog-overlay"])>integrated-site-header{z-index:40}
 body:is(.corporate-service-courses,.corporate-service-consulting)>header.top,
 body.corporate-service-learning>header.masthead{display:none!important}
 body.corporate-service-diagnosis>header{background:#f5f8f8}
