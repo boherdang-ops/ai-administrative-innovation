@@ -82,3 +82,8 @@
  }
 }
 @media print{.overview-detail-heading{display:none}}
+
+@media screen{
+ body.consulting-overview .overview-redundant,body.consulting-overview .overview-disclosure .section-top{display:none}
+ body.consulting-overview .overview-disclosure>summary::after,body.consulting-overview .common-disclosure>summary::after{line-height:1}
+}
