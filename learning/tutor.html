@@ -541,13 +541,13 @@ html.font-lg .hint-line,html.font-lg .starter-chip{font-size:13.5px}
 .tutor-apps a:hover{text-decoration:underline}
 .backup-details .btn-sm.clear-progress{color:#9e2727}
 @media screen{
-  #app > .hero:is(.intro-hero,.list-hero){padding-block:22px 20px}
-  #app > .hero:is(.intro-hero,.list-hero) :is(.eyebrow,h1){margin-bottom:8px}
+  #app > .hero:is(.intro-hero,.list-hero,.task-hero,.lab-hero){padding-block:22px 20px}
+  #app > .hero:is(.intro-hero,.list-hero,.task-hero) :is(.eyebrow,h1){margin-bottom:8px}
   #app > .intro-hero p.lead{max-width:none;margin:0;word-break:keep-all;overflow-wrap:anywhere}
   #app > .intro-hero .hero-badges{margin-top:10px}
 }
 @media screen and (max-width:760px){
-  #app > .hero:is(.intro-hero,.list-hero){padding-block:18px 16px}
+  #app > .hero:is(.intro-hero,.list-hero,.task-hero,.lab-hero){padding-block:18px 16px}
 }
 </style>
 </head>
@@ -6475,7 +6475,7 @@ function renderTask(app, t){
   drawDone();
 
   app.append(
-    el('section',{class:'hero'},
+    el('section',{class:'hero task-hero'},
       el('p',{class:'eyebrow',text:`${tr.name} · 연습 ${t.id}`}),
       el('h1',{text:t.title}),
       el('p',{text:`결과물: ${t.output}`}),
