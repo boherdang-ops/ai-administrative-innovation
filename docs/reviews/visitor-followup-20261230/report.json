@@ -1,0 +1,48 @@
+{
+  "checks": [
+    "All nine courses at 1280/390px: whole curriculum initially visible, header/menu/content/module do not overlap, explicit session links preserved, reference links folded below overview, goals/preparation stay closed; no horizontal overflow.",
+    "Late corporate header, fallback navigation and viewport resize update offsets; selected sessions remain linked.",
+    "Course link opens actual corporate build with course title, audience/headcount/date/needs template, unchanged consent and zero POSTs.",
+    "CMS selected printing stays scoped: preparation prints with overview/full public document, not curriculum-only preview."
+  ],
+  "courses": [
+    {
+      "id": "C01",
+      "rows": 5
+    },
+    {
+      "id": "C02",
+      "rows": 8
+    },
+    {
+      "id": "C03",
+      "rows": 8
+    },
+    {
+      "id": "C04",
+      "rows": 8
+    },
+    {
+      "id": "C05",
+      "rows": 28
+    },
+    {
+      "id": "P1",
+      "rows": 6
+    },
+    {
+      "id": "P2",
+      "rows": 6
+    },
+    {
+      "id": "P3",
+      "rows": 6
+    },
+    {
+      "id": "P4",
+      "rows": 5
+    }
+  ],
+  "errors": [],
+  "inquiryPosts": 0
+}
