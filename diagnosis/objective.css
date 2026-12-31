@@ -77,3 +77,21 @@ dialog{width:100%;max-width:none;height:88dvh;max-height:none;margin:auto 0 0;bo
 .pred{grid-template-columns:1fr}.nums label{flex:1}.nums span{width:auto}
 .question legend{font-size:17px}.score{grid-template-columns:1fr;padding:16px 18px}.big strong{display:inline;margin-right:6px}.tabs{gap:4px 16px}.ans div{grid-template-columns:1fr;gap:0}}
 @media print{@page{margin:16mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer,.no-print,.tabs{display:none}body{display:block;background:#fff;font-size:10.5pt}main{max-width:none;padding:0}[role=tabpanel][hidden]{display:block}.ph{display:block}h2{break-after:avoid}.score,.tip,.dres>div,tr,.rev,.ans div{break-inside:avoid}summary{list-style:none;padding:5px 0}.ph+.muted{display:none}.ans div:not(.mine):not(.key){display:none}}
+
+/* 법인 공통 화면 규칙(happybrain.ai.kr/shared)이 불러와져도 예상, 문제, 결과 화면과 안내 창은 이 크기를 지킨다.
+   층(@layer) 안의 !important는 층 밖의 !important보다 앞서므로 공통 규칙이 바뀌어도 커지지 않는다. 첫 화면과 상단 메뉴는 공통 규칙을 따른다. */
+@media screen{@layer keep{
+main:not(.home){width:100%!important;max-width:708px!important;padding:28px 24px 40px!important}main.question{padding:20px 24px 0!important}
+main:not(.home),dialog{font-size:15px!important;line-height:1.6!important}.ibody{font-size:14px!important}
+main:not(.home) h1{font-size:26px!important;line-height:1.3!important;letter-spacing:-.03em!important;margin:0 0 6px!important}
+:where(main:not(.home),dialog) :is(h2,h3){font-weight:700!important;line-height:inherit!important}
+:where(main:not(.home),dialog) h2{font-size:17px!important;letter-spacing:-.01em!important;margin:28px 0 6px!important}.score h2{margin:0 0 4px!important}
+:where(main:not(.home),dialog) h3{font-size:15px!important;letter-spacing:normal!important;margin:0!important}.ibody h3{margin-bottom:6px!important}
+.box h3{font-size:13px!important}.rd{font-size:14px!important;margin:18px 0 2px!important}.notes h2{font-size:14px!important;margin:0 0 4px!important}
+:where(main:not(.home),dialog) :where(li,dd,p:not(.muted)){font-size:inherit!important;line-height:inherit!important}
+.warn,#err,#tryout{font-size:14px!important}.stat p,.src{font-size:13px!important}.try>p:not(#tryout){font-size:15px!important}
+:where(main:not(.home),dialog) p{margin:0 0 10px!important}.box p{margin-bottom:8px!important}.score p,.sampleres .exs{margin-bottom:6px!important}.box p:last-child,.tip p,.src{margin:0!important}
+#err{margin:8px 0 0!important}#tryout{margin:12px 0 0!important}.stat p{margin:4px 0 0!important}.close{margin:14px 0 6px!important}.ans dd p{margin:2px 0 0!important}.fb{margin-top:16px!important}
+[data-view=question] [data-service-credit]{display:none!important}
+}}
+@media screen and (max-width:700px){@layer keep{main:not(.home){padding:20px 18px 32px!important}main.question{padding:20px 18px 0!important}}}
