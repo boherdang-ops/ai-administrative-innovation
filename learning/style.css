@@ -57,6 +57,15 @@
 /* 수업 첫머리와 단계별 표시 상태 */
 .lesson-intro-text p:not(.eyebrow){color:#cbd5e1;word-break:keep-all}
 .lesson-intro-text .pill.dark{margin-top:6px}
+@media screen{
+ #lessonHeader{padding-block:22px 20px}
+ #lessonHeader .eyebrow{margin-bottom:8px}
+ #lessonHeader h1{margin-bottom:8px}
+ #lessonHeader #lessonSummary{margin-bottom:4px}
+}
+@media screen and (max-width:760px){
+ #lessonHeader{padding-block:18px 16px}
+}
 .lesson-panel[hidden],.step-nav [hidden],#learnFigure[hidden],#exampleFigure[hidden]{display:none}
 
 /* 수업 본문: 단계 메뉴와 고른 단계 하나 */
