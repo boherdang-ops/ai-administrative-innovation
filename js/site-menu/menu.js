@@ -1,7 +1,7 @@
 // One canonical CMS, configuration and renderer: the corporate homepage.
 const canonicalModule='https://happybrain.ai.kr/shared/header.mjs';
 const style=document.createElement('link');
-style.rel='stylesheet';style.href=new URL('./menu.css?v=central-header-2',import.meta.url);
+style.rel='stylesheet';style.href=new URL('./menu.css?v=central-header-3',import.meta.url);
 
 const path=location.pathname;
 const section=/\/(courses|consulting|diagnosis|learning|practice)\//.exec(path)?.[1];

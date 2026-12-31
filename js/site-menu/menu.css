@@ -19,6 +19,13 @@ body.corporate-service-practice .site-header{position:static!important;backgroun
 body.corporate-service-practice .site-header .header-inner{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
 body.corporate-service-practice .site-header .primary-nav{margin:0;display:flex;flex-wrap:wrap;flex:1;justify-content:flex-start}
 body.corporate-service-practice .site-header .account{margin-left:auto}
+@media screen{
+ body.corporate-service-practice #root .renewed-app .apply-intro{padding-block:22px 20px}
+ body.corporate-service-practice #root .renewed-app .apply-intro :is(.eyebrow,h1){margin-bottom:8px}
+}
+@media screen and (max-width:760px){
+ body.corporate-service-practice #root .renewed-app .apply-intro{padding-block:18px 16px}
+}
 @media(max-width:640px){
  body.corporate-service-practice .site-header .header-inner{padding-inline:16px;gap:8px}
  body.corporate-service-practice .site-header .primary-nav{order:2;flex-basis:100%}
