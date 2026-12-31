@@ -537,6 +537,7 @@ html.font-lg .hint-line,html.font-lg .starter-chip{font-size:13.5px}
 .tutor-apps{padding:12px 0;border-top:1px solid #dfe5ec;margin-top:12px;font-size:14px;color:#102039}
 .tutor-apps [data-hb-lesson]{display:flex;flex-wrap:wrap;gap:0 14px}
 .tutor-apps a{display:inline-flex;align-items:center;min-height:40px;font-weight:800;color:#1d4ed8}
+.tutor-apps [data-hb-tip]{font-size:14px;line-height:1.65;color:#475569;margin:0 0 6px}
 .tutor-apps a:hover{text-decoration:underline}
 .backup-details .btn-sm.clear-progress{color:#9e2727}
 </style>
@@ -551,7 +552,7 @@ html.font-lg .hint-line,html.font-lg .starter-chip{font-size:13.5px}
 <footer>박상득 · AI행정혁신연구소</footer>
 <section id="print-sheet" aria-hidden="true"></section>
 
-<script src="../js/learning-path.js?v=20261231-1"></script>
+<script src="../js/learning-path.js?v=20261231-2"></script>
 <script>
 (() => {
 'use strict';
@@ -6399,7 +6400,8 @@ function tutorApps(t, after=false){
   const apps=window.HBPath?.appsFor(id)||[{title:'전체 실무지원앱',url:'https://happybrain.ai.kr/apps/'}];
   return el('div',{class:'tutor-apps'},
     el('strong',{text:after?'실무지원앱으로 적용하기':'이 과제와 함께 쓰는 실무지원앱'}),
-    el('div',{'data-hb-lesson':id},apps.map(a=>el('a',{href:a.url,target:'_blank',rel:'noopener noreferrer'},a.title+' ↗')))
+    el('div',{'data-hb-lesson':id},apps.map(a=>el('a',{href:a.url,target:'_blank',rel:'noopener noreferrer'},a.title+' ↗'))),
+    after ? el('p',{'data-hb-tip':'',text:window.HBPath?.practiceTip?.(id)||''}) : null
   );
 }
 function tutorSafety(copy=false){

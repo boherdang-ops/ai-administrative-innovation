@@ -73,7 +73,7 @@ function routeList(domains,example=false){
   <dt>학습</dt><dd>${link('../learning/lesson.html?id='+id,lesson)}</dd>
   <dt>실전 연습</dt><dd>${link('../learning/tutor.html?t='+id,task)}</dd>
   <dt>업무 적용</dt><dd data-hb-lesson="${id}" data-limit="1">${link(app.url,app.title)}</dd>
-  </dl></div>`;
+  </dl><p data-hb-tip class="muted">${esc(window.HBPath?.practiceTip?.(id))}</p></div>`;
  }
  const first=ordered[0],count=ordered.filter(d=>d.correct===first.correct).length;
  const title=example?'추천 학습 예시':first.correct===first.total?'실무에서 한 걸음 더':'먼저 연습할 영역';

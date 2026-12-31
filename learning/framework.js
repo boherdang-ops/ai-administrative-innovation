@@ -213,7 +213,9 @@ async function render(){
    card.append(heading);
    const links=document.createElement('div');links.dataset.hbLesson=x.id;
    apps.forEach(app=>addLink(links,safeUrl(app.url),app.title+' ↗','published-link'));
-   card.append(links);
+   const tip=document.createElement('p');tip.dataset.hbTip='';
+   tip.textContent=window.HBPath?.practiceTip?.(x.id)||'';
+   card.append(links,tip);
    path.append(card);
    addLink(actions,'#lessonPath','실무지원앱 ↓');
   }
