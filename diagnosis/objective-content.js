@@ -3,7 +3,7 @@
 (()=>{
 const DEFAULT={schema:1,
 site:{title:'AI 역량진단',note:'무료 교육용 진단',pageTitle:'AI 역량진단 | 나는 AI를 제대로 쓰고 있을까?',description:'30문제로 AI를 이해하고 판단하는 힘을 점검하는 무료 교육용 진단. 로그인 없이 바로 결과와 해설을 볼 수 있습니다.',logoUrl:'',
- nav:[{label:'홈페이지',url:'https://happybrain.ai.kr/',visible:true},{label:'교육 안내',url:'https://boherdang-ops.github.io/ai-administrative-innovation/courses/',visible:true},{label:'Learning Hub',url:'https://boherdang-ops.github.io/ai-administrative-innovation/learning/',visible:true},{label:'실무지원',url:'https://boherdang-ops.github.io/ai-administrative-innovation/practice/',visible:true},{label:'사업 문의',url:'https://happybrain.ai.kr/contact/',visible:true}],
+ nav:[{label:'홈페이지',url:'https://happybrain.ai.kr/',visible:true},{label:'교육 안내',url:'https://boherdang-ops.github.io/ai-administrative-innovation/courses/',visible:true},{label:'Learning Hub',url:'https://boherdang-ops.github.io/ai-administrative-innovation/learning/',visible:true},{label:'실무 상담',url:'https://boherdang-ops.github.io/ai-administrative-innovation/practice/',visible:true},{label:'사업 문의',url:'https://happybrain.ai.kr/contact/',visible:true}],
  footer:'스스로 배우고 점검하기 위한 무료 교육용 진단입니다. 공식 인증이 아닙니다.',operator:'AI행정혁신연구소',operatorUrl:'https://happybrain.ai.kr/',feedbackLabel:'의견 보내기',feedbackUrl:'https://happybrain.ai.kr/contact/'},
 home:{heroTitle:'나는 AI를\n제대로 쓰고 있을까?',heroLead:'일하는 사람 셋 중 둘이 업무에 AI를 씁니다. 하지만 많이 쓰는 것과 잘 쓰는 것은 다릅니다. 30문제로 지금 내 수준을 확인해 보세요.',start:'무료 진단 시작하기',heroFree:'누구나 무료 · 로그인 없음 · 30분 안팎',
  menu:['왜 필요한가','무엇을 확인하나','맛보기 문제','결과 예시','진단 기준','이용 안내'],

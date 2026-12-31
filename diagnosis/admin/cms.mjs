@@ -2,7 +2,7 @@
 // 이전 15문항 내용(content의 나머지)은 읽은 그대로 다시 저장하여 보존한다.
 import {confirmAction} from './confirm.mjs';
 import * as api from './api.mjs?v=objective1';
-import '../objective-content.js?v=4';
+import '../objective-content.js?v=5';
 const {DEFAULT,LABELS,validate,hints}=globalThis.Objective;
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let base,content,draftVersion,publishedVersion,dirty=false,section='items',selected=0,busy=false,fresh=false,previewReady=false;

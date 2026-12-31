@@ -17,12 +17,12 @@
   url.searchParams.set('consulting',product);
   url.hash='question-panel';
   link.href=url.href;
-  if(link.textContent.trim()==='홈페이지 질문하기 열기 ↗')link.textContent='웹으로 상담 ↗';
+  if(link.textContent.trim()==='홈페이지 질문하기 열기 ↗')link.textContent='웹으로 문의 ↗';
   actions.append(link);
   const summary=template.querySelector('summary');
   if(summary?.textContent.trim()==='홈페이지 질문하기 양식 이용')summary.textContent='문의 내용 예시와 복사';
   const intro=template.querySelector('p');
-  if(intro?.textContent.trim()==='아래 내용을 복사해 홈페이지 ‘질문하기’의 문의 내용에 붙여넣을 수 있습니다.')intro.textContent='웹 상담에서는 컨설팅 이름이 자동으로 입력됩니다. 아래 예시를 복사해 문의 내용을 작성해도 됩니다.';
+  if(intro?.textContent.trim()==='아래 내용을 복사해 홈페이지 ‘질문하기’의 문의 내용에 붙여넣을 수 있습니다.')intro.textContent='웹 양식에서는 컨설팅 이름이 자동으로 입력됩니다. 아래 예시를 복사해 문의 내용을 작성해도 됩니다.';
   for(const p of contact.querySelectorAll(':scope > p')){
    if(p.textContent.startsWith('전화 또는 이메일로 부서와 대상 업무'))p.textContent=p.textContent.replace('전화 또는 이메일로','전화, 이메일 또는 웹 양식으로');
   }
