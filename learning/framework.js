@@ -38,9 +38,47 @@ function practiceCopy(s){
   .replace('선정한 현안과 보유 데이터를 입력하고 ChatGPT에서','선정한 현안과 공개 통계 또는 가상 자료를 입력하고 기관에서 허용한 AI에서')
   .replace('정책문제와 보유 근거를 입력하고 ChatGPT에서','정책문제와 공개 통계 또는 가상 근거를 입력하고 기관에서 허용한 AI에서');
 }
+/* 지시문 상자: 처음에는 앞부분만 보이고, 복사 단추는 전체를 복사한다. */
+function promptHtml(title,body){
+ const text=practiceCopy(body).trim();
+ return `<article class="flex-block prompt-card"><div class="prompt-head"><div><div class="flex-kind">실습 지시문</div>${title?`<h3>${esc(cleanTitle(title))}</h3>`:''}</div>${text?'<button type="button" class="copy-prompt">지시문 복사</button>':''}</div>${text?`${safety}<div class="prompt-text">${esc(text)}</div><button type="button" class="prompt-toggle" aria-expanded="false">지시문 전체 보기</button>`:''}</article>`;
+}
+/* 긴 글: 첫 문단만 먼저 보이고 나머지는 눌러서 펼친다. */
+function proseHtml(text,label){
+ const parts=String(text||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+ const html=list=>list.map(p=>`<p>${nl2br(p)}</p>`).join('');
+ let lead=1;
+ while(lead<parts.length&&parts.slice(0,lead).join('').length<150)lead++;
+ const rest=parts.slice(lead);
+ if(rest.join('').length<200)return html(parts);
+ return html(parts.slice(0,lead))+`<details class="lesson-more"><summary><span class="when-closed">${label} 이어서 읽기<small>문단 ${rest.length}개</small></span><span class="when-open">${label} 접기</span></summary>${html(rest)}</details>`;
+}
+const labeled=line=>line.match(/^(?:-|\d+\.)\s*([^:：]{1,40})[:：]\s*(.+)$/);
+/* 정해진 형식([제목] 아래 '- 항목: 내용')이면 표와 순서로 정리하고, 아니면 원문 그대로 보여 준다. */
+function missionBody(body){
+ const lines=String(body||'').split('\n').map(l=>l.trim()).filter(Boolean);
+ const start=lines.findIndex(l=>/^\[.+\]$/.test(l));
+ if(start<0||lines.slice(start).some(l=>!/^\[.+\]$/.test(l)&&!labeled(l)))return `<div class="flex-body">${nl2br(body)}</div>`;
+ let html=lines.slice(0,start).map(l=>`<p>${esc(l)}</p>`).join('');
+ for(let i=start;i<lines.length;){
+  const name=lines[i++].slice(1,-1),rows=[];
+  while(i<lines.length&&!/^\[.+\]$/.test(lines[i]))rows.push(labeled(lines[i++]));
+  html+=`<h4>${esc(name)}</h4>`+(name.includes('단계')
+   ?`<ol class="step-list">${rows.map(r=>`<li><b>${esc(r[1])}</b>${esc(r[2])}</li>`).join('')}</ol>`
+   :`<dl class="fact-list">${rows.map(r=>`<div><dt>${esc(r[1])}</dt><dd>${esc(r[2])}</dd></div>`).join('')}</dl>`);
+ }
+ return html;
+}
+function reviewBody(text){
+ const [list,...key]=String(text||'').split(/\n?\[핵심 메시지\]\n?/);
+ const lines=list.split('\n').map(l=>l.trim()).filter(Boolean),rows=lines.map(labeled);
+ if(!rows.length||rows.some(r=>!r)||key.length>1)return `<p>${nl2br(text)}</p>`;
+ return `<ol class="step-list review-list">${rows.map(r=>`<li><b>${esc(r[1])}</b>${esc(r[2])}</li>`).join('')}</ol>`+
+  (key[0]?.trim()?`<div class="key-message"><b>핵심 메시지</b><p>${nl2br(key[0].trim())}</p></div>`:'');
+}
 function legacyAssetHtml(x){
  const a=x.assets||{}, blocks=[];
- if(a.prompt && (a.prompt.title||a.prompt.body)) blocks.push(`<div class="published-block"><b>실습 지시문${a.prompt.title?' · '+esc(a.prompt.title):''}</b>${a.prompt.body?`${safety}<div class="published-text">${nl2br(practiceCopy(a.prompt.body))}</div>`:''}</div>`);
+ if(a.prompt && (a.prompt.title||a.prompt.body)) blocks.push(promptHtml(a.prompt.title,a.prompt.body));
  if(a.template && safeUrl(a.template.url)) blocks.push(`<a class="published-link" target="_blank" rel="noopener" href="${safeUrl(a.template.url)}"><span>파일</span>${esc(a.template.title||'템플릿 / 파일 열기')} →</a>`);
  if(a.app && safeUrl(a.app.url)) blocks.push(`<a class="published-link" target="_blank" rel="noopener" href="${safeUrl(a.app.url)}"><span>앱</span>${esc(a.app.title||'앱 열기')} →</a>`);
  return blocks.join('');
@@ -75,8 +113,8 @@ function blockHtml(raw){
  if(type==='NOTICE'){if(!body)return '';return `<aside class="flex-block flex-notice"><div class="flex-kind">참고</div>${heading}<div class="flex-body">${nl2br(body)}</div></aside>`}
  if(type==='CHECKLIST'){const list=checklistHtml(body);if(!list)return '';return `<article class="flex-block flex-check"><div class="flex-kind">점검 항목</div>${heading}${list}</article>`}
  if(type==='TABLE'){const table=tableHtml(body);if(!table)return '';return `<article class="flex-block flex-table-block">${heading}${table}</article>`}
- if(type==='PROMPT'){if(!body)return '';return `<article class="flex-block flex-prompt"><div class="flex-kind">실습 지시문</div>${heading}${safety}<pre>${esc(practiceCopy(body))}</pre></article>`}
- if(type==='IMAGE'){if(!url)return '';return `<figure class="flex-block flex-image">${heading}<img loading="lazy" src="${url}" alt="${title||caption||'학습 이미지'}">${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`}
+ if(type==='PROMPT'){if(!body)return '';return promptHtml(b.title,body)}
+ if(type==='IMAGE'){if(!url)return '';return `<figure class="flex-block flex-image"><div class="image-head">${heading}<a href="${url}" target="_blank" rel="noopener">크게 보기 ↗</a></div><img loading="lazy" width="2752" height="1536" onload="this.removeAttribute('width');this.removeAttribute('height')" src="${url}" alt="${title||caption||'학습 이미지'}">${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`}
  if(type==='VIDEO'){
   if(!url)return '';
   const embed=youtubeEmbed(url);
@@ -88,10 +126,114 @@ function blockHtml(raw){
  return '';
 }
 function isMission(b){return b.section==='mission'||String(b.id||'').startsWith('production-mission-');}
-function missionHtml(x){const blocks=(x.assets?.blocks||[]).filter(isMission);if(blocks.length)return blocks.map(b=>blockHtml({...b,body:practiceCopy(b.body)})).join('');return blockHtml({type:'TEXT',title:'내 업무에 적용하기',body:'이 학습의 실습 방법을 자신의 업무 한 가지에 적용해 보세요.\n\n1. '+x.title+'에 적용할 업무와 원하는 산출물을 정합니다.\n2. 공개 자료 또는 개인정보 없는 합성 자료로 앞에서 익힌 방법을 수행합니다.\n3. 원본과 결과를 비교하고, 수정한 내용과 아직 확인이 필요한 사항을 기록합니다.\n4. 아래 점검 기준으로 최종 산출물을 점검합니다.'});}
-function sectionBlocks(x,section){
+function missionHtml(x){
+ const blocks=(x.assets?.blocks||[]).filter(isMission);
+ const copy=x.assets?.prompt?.body?'<div class="mission-copy"><button type="button" class="copy-prompt">지시문 복사</button><a href="#lessonPractice">실습 지시문 보기</a></div>':'';
+ if(blocks.length)return blocks.map(b=>{
+  const body=practiceCopy(b.body).replace(/위에 제시된/g,'3단계에 있는');
+  return String(b.type||'TEXT').toUpperCase()==='TEXT'&&body.trim()
+   ?`<article class="flex-block mission-card">${b.title?`<h3>${esc(cleanTitle(b.title))}</h3>`:''}${missionBody(body)}${copy}</article>`
+   :blockHtml({...b,body});
+ }).join('');
+ return blockHtml({type:'TEXT',title:'내 업무에 적용하기',body:'이 학습의 실습 방법을 자신의 업무 한 가지에 적용해 보세요.\n\n1. '+x.title+'에 적용할 업무와 원하는 산출물을 정합니다.\n2. 공개 자료 또는 개인정보 없는 합성 자료로 앞에서 익힌 방법을 수행합니다.\n3. 원본과 결과를 비교하고, 수정한 내용과 아직 확인이 필요한 사항을 기록합니다.\n4. 아래 점검 기준으로 최종 산출물을 점검합니다.'});}
+function sectionBlocks(x,section,pick=()=>true){
  const blocks=Array.isArray(x.assets?.blocks)?x.assets.blocks:[];
- return blocks.map(normalizeBlock).filter((b,i)=>b.section===section&&!isMission(blocks[i])).sort((a,b)=>a.order-b.order).map(blockHtml).filter(Boolean).join('');
+ return blocks.map(normalizeBlock).filter((b,i)=>b.section===section&&!isMission(blocks[i])&&pick(b)).sort((a,b)=>a.order-b.order).map(blockHtml).filter(Boolean).join('');
+}
+const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const icons={
+ prompt:icon('M4 5h16v11H9l-5 4zM8 9h8M8 12h5'),
+ file:icon('M12 4v10m-4-4 4 4 4-4M5 19h14'),
+ drill:icon('M9 4h6v3H9zM9 5H6v15h12V5h-3M9 13l2 2 4-4'),
+ app:icon('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')
+};
+/* 수업 본문은 다섯 단계 가운데 고른 단계만 보여 준다. 주소 끝의 #이름으로 단계를 바로 열 수 있다. */
+function lessonSteps(){
+ const menu=document.getElementById('lessonMenu'), body=document.getElementById('lessonBody');
+ const tabs=[...menu.children], panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+ const prev=document.getElementById('stepPrev'), next=document.getElementById('stepNext');
+ const name=i=>tabs[i]?.querySelector('.full').textContent;
+ let now=0, landing=null;
+ const show=i=>{
+  now=i;landing=null;
+  tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1});
+  panels.forEach((p,n)=>{p.hidden=n!==i});
+  prev.hidden=i===0;prev.textContent='← '+(name(i-1)||'');
+  next.hidden=i===tabs.length-1;next.textContent='다음 단계 · '+(name(i+1)||'')+' →';
+ };
+ const find=hash=>{
+  const target=hash.length>1&&document.getElementById(decodeURIComponent(hash.slice(1)));
+  const i=target?panels.findIndex(p=>p.contains(target)):-1;
+  return i<0?null:{i,target};
+ };
+ const go=(i,target=panels[i],always=false)=>{
+  show(i);
+  history.replaceState(null,'','#'+target.id);
+  // 메뉴만 바꿀 때는 이미 지나친 경우에만 단계 첫머리로 올린다.
+  const line=parseFloat(getComputedStyle(target).scrollMarginTop)||0;
+  if(always||target.getBoundingClientRect().top<line-1)target.scrollIntoView({block:'start',behavior:'instant'});
+ };
+ menu.onclick=e=>{const i=tabs.indexOf(e.target.closest('[role=tab]'));if(i>=0)go(i)};
+ menu.onkeydown=e=>{
+  const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+  const i=step?(now+step+tabs.length)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+  if(i<0)return;
+  e.preventDefault();go(i);tabs[i].focus({preventScroll:true});
+ };
+ const move=i=>{go(i);panels[i].querySelector('h2').focus({preventScroll:true})};
+ prev.onclick=()=>move(now-1);
+ next.onclick=()=>move(now+1);
+ document.querySelector('main').addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'), to=a&&find(a.getAttribute('href'));
+  if(to){e.preventDefault();go(to.i,to.target,true);return}
+  const copy=e.target.closest('.copy-prompt');
+  if(copy){copyPrompt(copy);return}
+  const toggle=e.target.closest('.prompt-toggle');
+  if(toggle){
+   const card=toggle.closest('.prompt-card'), open=card.classList.toggle('open');
+   toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'지시문 접기':'지시문 전체 보기';
+   if(!open&&card.getBoundingClientRect().top<0)card.scrollIntoView({block:'start',behavior:'instant'});
+  }
+ });
+ addEventListener('hashchange',()=>{const to=find(location.hash);if(to)go(to.i,to.target,true)});
+ // 붙박이 메뉴가 공통 머리글에 가리지 않게 머리글 높이만큼 내린다.
+ const place=()=>{
+  const height=document.querySelector('integrated-site-header')?.offsetHeight||0;
+  document.documentElement.style.setProperty('--lesson-top',height+'px');
+  if(height&&landing){landing.scrollIntoView({block:'start',behavior:'instant'});landing=null}
+ };
+ new ResizeObserver(place).observe(document.body);place();
+ // 인쇄할 때는 다섯 단계와 접힌 글을 모두 펼친다.
+ let closed=[];
+ addEventListener('beforeprint',()=>{panels.forEach(p=>{p.hidden=false});closed=[...body.querySelectorAll('details:not([open])')];closed.forEach(d=>{d.open=true})});
+ addEventListener('afterprint',()=>{closed.forEach(d=>{d.open=false});show(now)});
+ const first=find(location.hash);
+ show(first?first.i:0);
+ if(first){
+  // 주소로 단계를 바로 연 경우: 머리글이 나중에 들어오면 위치를 한 번 더 맞춘다.
+  landing=first.target;
+  addEventListener('wheel',()=>{landing=null},{once:true,passive:true});
+  addEventListener('touchstart',()=>{landing=null},{once:true,passive:true});
+  requestAnimationFrame(()=>first.target.scrollIntoView({block:'start',behavior:'instant'}));
+ }
+}
+async function copyPrompt(button){
+ const source=(button.closest('.prompt-card')||document).querySelector('.prompt-text');
+ if(!source)return;
+ let done=true;
+ try{await navigator.clipboard.writeText(source.textContent)}
+ catch(e){
+  const box=document.createElement('textarea');box.value=source.textContent;box.style.cssText='position:fixed;opacity:0';
+  document.body.append(box);box.select();done=document.execCommand('copy');box.remove();button.focus({preventScroll:true});
+ }
+ if(!done){
+  const card=source.closest('.prompt-card');
+  if(!card.classList.contains('open'))card.querySelector('.prompt-toggle').click();
+  getSelection().selectAllChildren(source);
+ }
+ button.textContent=done?'복사했습니다':'선택된 글을 복사하세요';
+ button.setAttribute('aria-live','polite');
+ clearTimeout(button.timer);button.timer=setTimeout(()=>{button.textContent='지시문 복사'},2000);
 }
 function showResources(id,html){const el=document.getElementById(id);if(!el)return;el.innerHTML=html||'';el.hidden=!html;}
 
@@ -174,14 +316,18 @@ async function render(){
   timing.hidden=!timing.textContent;
   document.getElementById('backTrack').href=`track.html?t=${encodeURIComponent(x.track)}`;
   document.getElementById('lessonGoal').textContent=outcome(x);
+  document.getElementById('lessonNote').hidden=false;
   document.getElementById('lessonBody').hidden=false;
   const l=x.learning||{};
-  document.getElementById('learnText').innerHTML=nl2br(l.learn);
-  document.getElementById('exampleText').innerHTML=nl2br(l.example);
+  const isImage=b=>b.type==='IMAGE', notImage=b=>!isImage(b);
+  document.getElementById('learnText').innerHTML=proseHtml(l.learn,'설명');
+  document.getElementById('exampleText').innerHTML=proseHtml(l.example,'사례');
+  showResources('learnFigure',sectionBlocks(x,'learn',isImage));
+  showResources('exampleFigure',sectionBlocks(x,'understand',isImage));
   document.getElementById('practiceText').textContent='예시를 따라 해 본 뒤, 가상 업무 자료로 직접 결과를 확인하세요.';
-  document.getElementById('reviewText').innerHTML=nl2br(l.check);
-  showResources('learnAsset',sectionBlocks(x,'learn'));
-  showResources('exampleAsset',sectionBlocks(x,'understand'));
+  document.getElementById('reviewText').innerHTML=reviewBody(l.check);
+  showResources('learnAsset',sectionBlocks(x,'learn',notImage));
+  showResources('exampleAsset',sectionBlocks(x,'understand',notImage));
   showResources('practiceAsset',[legacyAssetHtml(x),sectionBlocks(x,'practice')].filter(Boolean).join(''));
   showResources('missionAsset',safety+missionHtml(x));
   showResources('reviewAsset',[linksHtml(x),sectionBlocks(x,'review')].filter(Boolean).join(''));
@@ -193,12 +339,13 @@ async function render(){
    if(parent.dataset.hbLesson||safeUrl(url)){a.target='_blank';a.rel='noopener noreferrer'}
    parent.append(a);
   };
-  addLink(actions,'#lessonPractice','실습 지시문 ↓');
+  const addAction=(url,icon,text,cls='')=>{addLink(actions,url,text,cls);actions.lastElementChild.insertAdjacentHTML('afterbegin',icons[icon])};
+  addAction('#lessonPractice','prompt','실습 지시문 보기','main');
   const template=safeUrl(x.assets?.template?.url);
-  if(template)addLink(actions,template,'서식 열기 ↗');
+  if(template)addAction(template,'file','서식 받기');
   if(drillList.length){
    const drillUrl=id=>'tutor.html?t='+encodeURIComponent(id);
-   addLink(actions,drillUrl(drillList[0][0]),'실전 연습 →');
+   addAction(drillUrl(drillList[0][0]),'drill','실전 연습');
    const card=document.createElement('div');card.className='flex-block drill-card';
    const heading=document.createElement('h3');heading.textContent='실전 연습으로 검증하기';
    const intro=document.createElement('p');intro.textContent='가상 자료와 AI 초안을 대조해 오류를 찾아보세요. 외부 AI 없이도 연습할 수 있습니다.';
@@ -219,13 +366,14 @@ async function render(){
    const askLink=document.createElement('a');askLink.href='../practice/?lesson='+encodeURIComponent(x.id);askLink.textContent='실무 상담에 물어보세요 →';ask.append(askLink);
    card.append(links,tip,ask);
    path.append(card);
-   addLink(actions,'#lessonPath','실무지원앱 ↓');
+   addAction('#lessonPath','app','실무지원앱');
   }
   path.hidden=!path.children.length;
   const same=D.contents.filter(c=>c.track===x.track), idx=same.findIndex(c=>c.id===x.id);
   const flowNext=x.published&&x.flow?.next?D.contents.find(c=>c.id===x.flow.next):null;
   const next=flowNext||same[idx+1];
   const nl=document.getElementById('nextLink'); if(next){nl.href=`lesson.html?id=${encodeURIComponent(next.id)}`;nl.textContent=`${next.id} ${next.title} →`}else{nl.href=`track.html?t=${encodeURIComponent(x.track)}`;nl.textContent='같은 분야 수업 보기 →'}
+  lessonSteps();
  }
 }
 render();

@@ -5,21 +5,33 @@
 <meta property="og:title" content="공공 업무 AI 활용 수업 | Learning Hub">
 <meta property="og:description" content="사례를 읽고 가상 자료로 AI 결과를 검증한 뒤, 관련 실무지원앱에서 활용해 보세요.">
 <meta property="og:image" content="https://happybrain.ai.kr/share/report.png">
-<link rel="stylesheet" href="style.css?v=20261231-2"></head><body>
+<link rel="stylesheet" href="style.css?v=20261231-3"></head><body>
 <header class="top"><a class="brand" href="index.html"><span>AI ADMINISTRATIVE INNOVATION</span> LEARNING HUB</a><nav><a id="backTrack" href="#">분야별 학습</a><a href="index.html">학습 홈</a></nav></header>
 
 <main>
-<section class="lesson-template-hero"><p class="eyebrow light" id="lessonMeta"></p><h1 id="lessonTitle">수업을 불러오고 있습니다.</h1><p id="lessonSummary"></p><div class="pill dark" id="lessonTime" hidden></div></section>
+<section class="lesson-template-hero lesson-intro"><div class="lesson-intro-text"><p class="eyebrow light" id="lessonMeta"></p><h1 id="lessonTitle">수업을 불러오고 있습니다.</h1><p id="lessonSummary"></p><div class="pill dark" id="lessonTime" hidden></div></div>
+<aside class="lesson-brief" id="lessonNote" aria-labelledby="lessonGoalLabel" hidden><span class="brief-label" id="lessonGoalLabel">이번 수업에서 만들 것</span><strong id="lessonGoal"></strong><div class="brief-actions" id="lessonActions"></div></aside></section>
 <div id="lessonBody" hidden>
-<section class="template-note" id="lessonNote"><strong>이번 수업에서 만들 것</strong><p id="lessonGoal"></p><div class="lesson-actions" id="lessonActions"></div></section>
-<section class="template-section"><span>01</span><h2>핵심 설명</h2><p id="learnText"></p><div class="lesson-resources" id="learnAsset" hidden></div></section>
-<section class="template-section altbox"><span>02</span><h2>사례로 이해하기</h2><p id="exampleText"></p><div class="lesson-resources" id="exampleAsset" hidden></div></section>
-<section class="template-section" id="lessonPractice"><span>03</span><h2>AI와 직접 실습하기</h2><p id="practiceText"></p><div class="lesson-resources" id="practiceAsset" hidden></div></section>
-<section class="template-section altbox"><span>04</span><h2>내 업무에 적용하기</h2><div class="lesson-resources" id="missionAsset"></div></section>
-<section class="template-section"><span>05</span><h2>결과 점검하기</h2><p id="reviewText"></p><div class="lesson-resources" id="reviewAsset" hidden></div><div id="lessonPath" class="lesson-resources" hidden></div></section>
+<div class="lesson-layout">
+<div class="lesson-menu" id="lessonMenu" role="tablist" aria-label="수업 순서">
+<button type="button" role="tab" id="lessonLearnTab" aria-controls="lessonLearn" aria-selected="true"><i aria-hidden="true">1</i><span class="full">핵심 설명</span><span class="short">설명</span></button>
+<button type="button" role="tab" id="lessonExampleTab" aria-controls="lessonExample" aria-selected="false"><i aria-hidden="true">2</i><span class="full">사례로 이해하기</span><span class="short">사례</span></button>
+<button type="button" role="tab" id="lessonPracticeTab" aria-controls="lessonPractice" aria-selected="false"><i aria-hidden="true">3</i><span class="full">AI와 직접 실습하기</span><span class="short">실습</span></button>
+<button type="button" role="tab" id="lessonMissionTab" aria-controls="lessonMission" aria-selected="false"><i aria-hidden="true">4</i><span class="full">내 업무에 적용하기</span><span class="short">적용</span></button>
+<button type="button" role="tab" id="lessonReviewTab" aria-controls="lessonReview" aria-selected="false"><i aria-hidden="true">5</i><span class="full">결과 점검하기</span><span class="short">점검</span></button>
+</div>
+<div class="lesson-panels">
+<section class="lesson-panel" role="tabpanel" id="lessonLearn" aria-labelledby="lessonLearnTab"><h2 tabindex="-1">핵심 설명</h2><div id="learnFigure"></div><div class="lesson-prose" id="learnText"></div><div class="lesson-resources" id="learnAsset" hidden></div></section>
+<section class="lesson-panel" role="tabpanel" id="lessonExample" aria-labelledby="lessonExampleTab" hidden><h2 tabindex="-1">사례로 이해하기</h2><div id="exampleFigure"></div><div class="lesson-prose" id="exampleText"></div><div class="lesson-resources" id="exampleAsset" hidden></div></section>
+<section class="lesson-panel" role="tabpanel" id="lessonPractice" aria-labelledby="lessonPracticeTab" hidden><h2 tabindex="-1">AI와 직접 실습하기</h2><p id="practiceText"></p><div class="lesson-resources" id="practiceAsset" hidden></div></section>
+<section class="lesson-panel" role="tabpanel" id="lessonMission" aria-labelledby="lessonMissionTab" hidden><h2 tabindex="-1">내 업무에 적용하기</h2><div class="lesson-resources" id="missionAsset"></div></section>
+<section class="lesson-panel" role="tabpanel" id="lessonReview" aria-labelledby="lessonReviewTab" hidden><h2 tabindex="-1">결과 점검하기</h2><div id="reviewText"></div><div id="lessonPath" class="lesson-resources" hidden></div><div class="lesson-resources" id="reviewAsset" hidden></div></section>
+<nav class="step-nav" aria-label="단계 이동"><button type="button" id="stepPrev"></button><button type="button" id="stepNext"></button></nav>
+</div>
+</div>
 <section class="next-frame"><div><h2>이어서 배우기</h2><a href="library.html">다른 수업 찾기 →</a></div><a id="nextLink" class="button white" href="#">다음 학습 →</a></section>
 </div>
 </main><footer>박상득 · AI행정혁신연구소 <span>AI 행정혁신 Learning Hub</span></footer>
-<script src="public-data.js?v=20261231-1"></script><script src="../js/learning-path.js?v=20261231-3"></script><script src="framework.js?v=20261231-3"></script></body></html>
+<script src="public-data.js?v=20261231-1"></script><script src="../js/learning-path.js?v=20261231-3"></script><script src="framework.js?v=20261231-4"></script></body></html>
 
 
