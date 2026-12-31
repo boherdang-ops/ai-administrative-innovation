@@ -1,0 +1,65 @@
+{
+  "results": [
+    {
+      "variable": "",
+      "style": null,
+      "padding": "22px 28px 20px",
+      "width": 1280,
+      "overflow": false,
+      "header": 89,
+      "overviewTop": 583.4375,
+      "title": 205.4375,
+      "facts": 130,
+      "menu": 46,
+      "goalsClosed": true,
+      "preparationClosed": true,
+      "compact": false
+    },
+    {
+      "variable": "64px",
+      "style": null,
+      "padding": "16px 24px",
+      "width": 1280,
+      "overflow": false,
+      "header": 65,
+      "overviewTop": 440.921875,
+      "title": 155.828125,
+      "facts": 116,
+      "menu": 46,
+      "goalsClosed": true,
+      "preparationClosed": true,
+      "compact": true
+    },
+    {
+      "variable": "",
+      "style": null,
+      "padding": "18px 20px 16px",
+      "width": 390,
+      "overflow": false,
+      "header": 77,
+      "overviewTop": 904.328125,
+      "title": 274.84375,
+      "facts": 240.53125,
+      "menu": 44,
+      "goalsClosed": true,
+      "preparationClosed": true,
+      "compact": false
+    },
+    {
+      "variable": "64px",
+      "style": null,
+      "padding": "14px 16px",
+      "width": 390,
+      "overflow": false,
+      "header": 61,
+      "overviewTop": 770.796875,
+      "title": 222.28125,
+      "facts": 223.53125,
+      "menu": 44,
+      "goalsClosed": true,
+      "preparationClosed": true,
+      "compact": true
+    }
+  ],
+  "errors": []
+}
