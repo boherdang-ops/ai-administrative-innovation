@@ -1,3 +1,4 @@
+-- 이력 보관용. 현재 기준 정의는 supabase/schema/ 를 본다. 이 파일을 다시 실행하지 않는다.
 create table public.operations_items (
  id uuid primary key default gen_random_uuid(),
  owner_id uuid not null default auth.uid() references auth.users(id),

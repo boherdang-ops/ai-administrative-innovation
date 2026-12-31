@@ -1,3 +1,4 @@
+-- 이력 보관용. 현재 기준 정의는 supabase/schema/ 를 본다. 이 파일을 다시 실행하지 않는다.
 -- Existing corporate CMS, courses, learning and practice tables are not modified.
 create table public.diagnosis_cms_published (
  id text primary key check(id='main'), content jsonb not null,
