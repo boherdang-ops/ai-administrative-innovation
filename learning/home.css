@@ -32,3 +32,11 @@
 .hub-switch a:hover{background:#f3f6fb;border-color:#8ca9dc;color:#1e4fc4}
 @media(max-width:760px){.hub-switch{gap:8px;padding-top:9px;padding-bottom:9px}.hub-switch a{min-width:84px;padding:9px 16px;font-size:14px}}
 
+
+@media screen{
+ #hubHeader{padding-block:22px 20px}
+ #hubHeader .eyebrow,#hubHeader h1{margin-bottom:8px}
+}
+@media screen and (max-width:760px){
+ #hubHeader{padding-block:18px 16px}
+}
