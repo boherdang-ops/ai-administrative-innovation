@@ -106,6 +106,9 @@ function youtubeEmbed(url){
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`;
  }catch(e){return ''}
 }
+/* 수업 그림 원본(PNG)은 장당 4MB가 넘어 learning/images/의 WebP 사본을 먼저 씁니다. 사본이 없는 새 그림은 원본으로 바뀝니다.
+   사본 만들기: python scripts/make-lesson-images.py */
+const imageCopy=url=>{const m=url.match(/\/site-assets\/learning\/([\w-]+\/[\w-]+)\.(?:png|jpe?g)$/i);return m?`images/${m[1]}.webp`:url};
 function blockHtml(raw){
  const b=normalizeBlock(raw),type=b.type,title=esc(cleanTitle(b.title)),caption=esc(b.caption),url=safeUrl(b.url),body=String(b.body||'').trim();
  const heading=title?`<h3>${title}</h3>`:'';
@@ -114,7 +117,7 @@ function blockHtml(raw){
  if(type==='CHECKLIST'){const list=checklistHtml(body);if(!list)return '';return `<article class="flex-block flex-check"><div class="flex-kind">점검 항목</div>${heading}${list}</article>`}
  if(type==='TABLE'){const table=tableHtml(body);if(!table)return '';return `<article class="flex-block flex-table-block">${heading}${table}</article>`}
  if(type==='PROMPT'){if(!body)return '';return promptHtml(b.title,body)}
- if(type==='IMAGE'){if(!url)return '';return `<figure class="flex-block flex-image"><div class="image-head">${heading}<a href="${url}" target="_blank" rel="noopener">크게 보기 ↗</a></div><img loading="lazy" width="2752" height="1536" onload="this.removeAttribute('width');this.removeAttribute('height')" src="${url}" alt="${title||caption||'학습 이미지'}">${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`}
+ if(type==='IMAGE'){if(!url)return '';const src=imageCopy(url);return `<figure class="flex-block flex-image"><div class="image-head">${heading}<a href="${src}" target="_blank" rel="noopener">크게 보기 ↗</a></div><img loading="lazy" width="2752" height="1536" data-original="${url}" onload="this.removeAttribute('width');this.removeAttribute('height')" onerror="this.onerror=null;this.src=this.closest('figure').querySelector('a').href=this.dataset.original" src="${src}" alt="${title||caption||'학습 이미지'}">${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`}
  if(type==='VIDEO'){
   if(!url)return '';
   const embed=youtubeEmbed(url);
