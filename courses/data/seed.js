@@ -17,7 +17,7 @@ window.COURSE_SEED = {
       "audience": "단체장·부단체장 및 국·과장급 간부 공무원",
       "capacity": "30~60명(특강·라이브 시연형)",
       "category": "표준 과정 · 최고위 정책 특강",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/7d8036ea-540d-4b66-821c-634e262f9d5b.pdf",
+      "document": "",
       "duration": "2시간(4개 모듈 110분 + Q&A·운영 버퍼 10분)",
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "sections": [
@@ -50,7 +50,7 @@ window.COURSE_SEED = {
           "title": "기대효과"
         }
       ],
-      "documentLabel": "C01_기관제출용 제안서.pdf",
+      "documentLabel": "",
       "siteDetails": {
         "selection": "지방의 생존 전략으로 AX 우선순위와 결재·예산·보안 기준을 정하려는 간부",
         "level": "최고위 정책 특강",
@@ -70,7 +70,7 @@ window.COURSE_SEED = {
       "audience": "지자체 전 직원",
       "capacity": "30명 내외",
       "category": "표준 과정 · 행정 실무",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/61086448-646c-4aec-8837-f044bf9c623f.pdf",
+      "document": "",
       "duration": "7시간(8개 모듈)",
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "sections": [
@@ -103,7 +103,7 @@ window.COURSE_SEED = {
           "title": "기대효과"
         }
       ],
-      "documentLabel": "C02_기관제출용 제안서.pdf"
+      "documentLabel": ""
     },
     {
       "id": "C03",
@@ -116,7 +116,7 @@ window.COURSE_SEED = {
       "audience": "정책 검토·심사·보고 담당자",
       "capacity": "30명 내외",
       "category": "표준 과정 · 실무·정책기획",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/6d1797e9-dbbd-40b8-a393-5528d3e918e0.pdf",
+      "document": "",
       "duration": "14시간(2일, 8개 모듈)",
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "sections": [
@@ -149,7 +149,7 @@ window.COURSE_SEED = {
           "title": "기대효과"
         }
       ],
-      "documentLabel": "C03_기관제출용 제안서.pdf"
+      "documentLabel": ""
     },
     {
       "id": "C04",
@@ -162,7 +162,7 @@ window.COURSE_SEED = {
       "audience": "공모사업·예산·신규 사업을 기획하는 담당자(6~7급 중심).",
       "capacity": "30명 내외",
       "category": "표준 과정 · 제로빌드 기획",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/659db690-252a-45c0-8fa4-90f80952ae7d.pdf",
+      "document": "",
       "duration": "14시간(2일, 8개 모듈)",
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "sections": [
@@ -195,7 +195,7 @@ window.COURSE_SEED = {
           "title": "기대효과"
         }
       ],
-      "documentLabel": "C04_기관제출용 제안서.pdf"
+      "documentLabel": ""
     },
     {
       "id": "C05",
@@ -208,7 +208,7 @@ window.COURSE_SEED = {
       "audience": "부서별 핵심 인재",
       "capacity": "20명 내외",
       "category": "표준 과정 · 혁신리더 양성",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/dc02ffe9-e802-43e3-b8df-3b61eb2a0794.pdf",
+      "document": "",
       "duration": "49시간(6회차·7일, 28개 모듈)",
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "sections": [
@@ -241,7 +241,7 @@ window.COURSE_SEED = {
           "title": "기대효과"
         }
       ],
-      "documentLabel": "C05_기관제출용 제안서.pdf",
+      "documentLabel": "",
       "siteDetails": {
         "selection": "문서·엑셀, AI 비서, HTML 도구를 모두 익혀 동료의 활용까지 지원할 핵심 인재를 기를 때",
         "level": "종합 심화",
@@ -263,8 +263,8 @@ window.COURSE_SEED = {
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "outcome": "회신공문·결재보고, 회의록, 후속 업무표, 주민 안내문, 다시 쓰는 AI 요청문",
       "summary": "회신공문·결재보고, 회의록, 후속 업무표, 주민 안내문 4종을 하루에 실제 파일로 완성합니다. 원자료의 확인·미확인·예정을 먼저 구분하고, 중간에 바뀐 조건을 관련 문서 전체에 함께 반영합니다.",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/85e84de9-64a0-40ed-8ea0-85333e307ace.pdf",
-      "documentLabel": "P1_기관제출용 제안서.pdf",
+      "document": "",
+      "documentLabel": "",
       "sections": [
         {
           "title": "과정 개요",
@@ -322,8 +322,8 @@ window.COURSE_SEED = {
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "outcome": "정리한 표, 검산한 집계표, 차트·현황 메모, 월별 자동 취합 파일, 다시 쓰는 AI 요청문",
       "summary": "원자료 정리→검산 집계→차트·현황 메모→월별 파일 취합을 하루에 이어 실습합니다. 모든 집계를 독립 계산과 대조하고, 다음 달에도 새로 고침으로 다시 쓰는 취합 파일을 만듭니다.",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/a44f2cf8-144c-4737-87f6-75e6f3f08236.pdf",
-      "documentLabel": "P2_기관제출용 제안서.pdf",
+      "document": "",
+      "documentLabel": "",
       "sections": [
         {
           "title": "과정 개요",
@@ -381,8 +381,8 @@ window.COURSE_SEED = {
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "outcome": "사례 비교표, 운영 일정표, 수식 예산표, 설명 PPT, 다시 쓰는 AI 요청문",
       "summary": "사례 비교·운영계획·수식 예산·설명 PPT에 필요한 AI 활용 기술을 하루에 익힙니다. 주제마다 제공하는 기준 자료로 파일을 만들고, 각 주제의 변경 조건을 반영해 수정·재시험합니다.",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/ba607acf-e7a6-446f-ba25-2013e782b950.pdf",
-      "documentLabel": "P3_기관제출용 제안서.pdf",
+      "document": "",
+      "documentLabel": "",
       "sections": [
         {
           "title": "과정 개요",
@@ -440,8 +440,8 @@ window.COURSE_SEED = {
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "outcome": "자료 목록·답변 지침, 개인 AI 업무 도우미, 웹 파일 간이 도구, 다시 쓰는 AI 요청문",
       "summary": "업무 규정 자료를 정리해 자료를 저장해 두고 다시 쓰는 개인 AI 업무 도우미를 만들고, 접수 현황 같은 반복 업무를 단일 HTML 간이 도구로 바꿉니다. 시험·백업·복원·다른 PC 실행까지 확인해 인계합니다.",
-      "document": "https://pkthcglmmsjoofocuarp.supabase.co/storage/v1/object/public/course-documents/db5c86db-0bdc-40f2-8175-6460f3718211.pdf",
-      "documentLabel": "P4_기관제출용 제안서.pdf",
+      "document": "",
+      "documentLabel": "",
       "sections": [
         {
           "title": "과정 개요",

@@ -19,7 +19,7 @@ SOURCES=['행정안전부, 2026.6.10., 「공공부문 AI 도입·활용 가이�
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('--seed',type=Path,default=ROOT/'data/seed.js')
- parser.add_argument('--output',type=Path,default=ROOT/'downloads')
+ parser.add_argument('--output',type=Path,required=True,help='저장소 밖의 폴더. 제안서는 공개 저장소에 두지 않는다.')
  parser.add_argument('--version',default='v3')
  parser.add_argument('--font-dir',type=Path,default=Path('C:/Windows/Fonts'))
  args=parser.parse_args();text=args.seed.read_text('utf-8-sig');text=re.sub(r'^window\.COURSE_SEED\s*=\s*','',text).strip().removesuffix(';');data=json.loads(text);data=data.get('content',data)

@@ -17,7 +17,7 @@
       "audience": "단체장·부단체장 및 국·과장급 간부 공무원",
       "capacity": "30~60명(특강·라이브 시연형)",
       "category": "표준 과정 · 최고위 정책 특강",
-      "document": "downloads/C01_Standard_Proposal_v1.pdf",
+      "document": "",
       "duration": "2시간(4개 모듈 110분 + Q&A·운영 버퍼 10분)",
       "schedule": "협의 후 결정",
       "sections": [
@@ -70,7 +70,7 @@
       "audience": "지자체 전 직원",
       "capacity": "30명 내외",
       "category": "행정 실무",
-      "document": "downloads/C02_Standard_Proposal_v1.pdf",
+      "document": "",
       "duration": "7시간(8개 모듈)",
       "schedule": "협의 후 결정",
       "sections": [
@@ -116,7 +116,7 @@
       "audience": "지자체 전 직원",
       "capacity": "30명 내외",
       "category": "실무·정책기획",
-      "document": "downloads/C03_Standard_Proposal_v1.pdf",
+      "document": "",
       "duration": "14시간(2일, 8개 모듈)",
       "schedule": "협의 후 결정",
       "sections": [
@@ -162,7 +162,7 @@
       "audience": "기획·정책·예산·공모사업 담당 실무자 (6~7급 중심)",
       "capacity": "30명 내외",
       "category": "제로빌드 기획",
-      "document": "downloads/C04_Standard_Proposal_v1.pdf",
+      "document": "",
       "duration": "14시간(2일, 8개 모듈)",
       "schedule": "협의 후 결정",
       "sections": [
@@ -208,7 +208,7 @@
       "audience": "부서별 핵심 인재",
       "capacity": "20명 내외",
       "category": "혁신리더 양성",
-      "document": "downloads/C05_Renewal_Proposal_v2_2.pdf",
+      "document": "",
       "duration": "49시간(6회차·7일, 28개 모듈)",
       "schedule": "교육 일정·인원·비용은 상담에서 기관과 함께 정합니다.",
       "sections": [
@@ -261,7 +261,7 @@
       "audience": "AI 기초·실무 활용 역량을 갖춘 지방공무원 부서 팀",
       "capacity": "16~20명(4개 팀, 팀당 4~5명)",
       "category": "현업 적용·성과 실증",
-      "document": "downloads/C06_Official_Proposal_final_20261017.pdf",
+      "document": "",
       "duration": "집합교육 21시간(3회차·12개 모듈, 회차별 7시간) + 현업 적용 4주",
       "revision": "final-2026-10-19",
       "schedule": "기관 협의 후 결정. 실습 환경·자료와 사전 준비 확인 후 개설",
@@ -295,7 +295,7 @@
           "title": "기대효과"
         }
       ],
-      "planDocument": "downloads/C06_Operating_Plan_final_20261019.docx",
+      "planDocument": "",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
       "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
@@ -310,7 +310,7 @@
       "audience": "반복 질의가 많은 업무의 담당자 및 부서 지식관리·인수인계 담당자",
       "capacity": "16~20명(4개 팀, 팀당 4~5명)",
       "category": "AI 현업 적용·운영 실무",
-      "document": "downloads/C07_Official_Proposal_final_20261017.pdf",
+      "document": "",
       "duration": "집합교육 14시간(2회차·8개 모듈, 회차별 7시간) + 현업 검증 2주",
       "revision": "final-2026-10-19",
       "schedule": "기관 협의 후 결정. 실습 환경·자료와 사전 준비 확인 후 개설",
@@ -344,7 +344,7 @@
           "title": "기대효과"
         }
       ],
-      "planDocument": "downloads/C07_Operating_Plan_final_20261019.docx",
+      "planDocument": "",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
       "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
@@ -359,7 +359,7 @@
       "audience": "기획·예산·통계·성과관리 등 정기보고 업무 담당자",
       "capacity": "16~20명(4개 팀, 팀당 4~5명)",
       "category": "AI 현업 적용·운영 실무",
-      "document": "downloads/C08_Official_Proposal_final_20261017.pdf",
+      "document": "",
       "duration": "집합교육 14시간(2회차·8개 모듈, 회차별 7시간) + 실제 보고 주기 1회",
       "revision": "final-2026-10-19",
       "schedule": "기관 협의 후 결정. 실습 환경·자료와 사전 준비 확인 후 개설",
@@ -393,7 +393,7 @@
           "title": "기대효과"
         }
       ],
-      "planDocument": "downloads/C08_Operating_Plan_final_20261019.docx",
+      "planDocument": "",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
       "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
@@ -408,7 +408,7 @@
       "audience": "민원실·읍면동·주민 접점 사업부서의 담당자와 업무 책임자",
       "capacity": "16~20명(4개 팀, 팀당 4~5명)",
       "category": "AI 현업 적용·운영 실무",
-      "document": "downloads/C09_Official_Proposal_final_20261017.pdf",
+      "document": "",
       "duration": "집합교육 21시간(3회차·12개 모듈, 회차별 7시간) + 현업 적용 4주",
       "revision": "final-2026-10-19",
       "schedule": "기관 협의 후 결정. 실습 환경·자료와 사전 준비 확인 후 개설",
@@ -442,7 +442,7 @@
           "title": "기대효과"
         }
       ],
-      "planDocument": "downloads/C09_Operating_Plan_final_20261019.docx",
+      "planDocument": "",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
       "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
@@ -457,7 +457,7 @@
       "audience": "부서 팀장 및 정보화·혁신·예산·계약·개인정보·AI 운영 담당자",
       "capacity": "12~16명(3~4개 팀, 팀당 4명)",
       "category": "AI 현업 적용·운영 실무",
-      "document": "downloads/C10_Official_Proposal_final_20261017.pdf",
+      "document": "",
       "duration": "집합교육 14시간(2회차·8개 모듈, 회차별 7시간) + 30일 실행계획",
       "revision": "final-2026-10-19",
       "schedule": "기관 협의 후 결정. 실습 환경·자료와 사전 준비 확인 후 개설",
@@ -491,7 +491,7 @@
           "title": "기대효과"
         }
       ],
-      "planDocument": "downloads/C10_Operating_Plan_final_20261019.docx",
+      "planDocument": "",
       "documentLabel": "교육 제안서 다운로드 (PDF)",
       "planDocumentLabel": "최종 운영계획 다운로드 (DOCX)"
     },
