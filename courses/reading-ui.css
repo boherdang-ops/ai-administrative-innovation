@@ -131,3 +131,5 @@
 }
 @media print{.course-examples,.compare-first{display:none}}
 @media screen and (max-width:700px){.reading-detail>.course-examples{order:4;justify-content:flex-start;margin:2px 0 12px;gap:0 15px}.reading-detail>[data-service-credit]{order:6}}
+
+@media screen{.reading-more>.preparation-panel{margin:0;border:0}}
