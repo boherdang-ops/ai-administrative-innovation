@@ -46,6 +46,8 @@
 #lessonPath{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 #lessonPath h3{margin-top:0}
 #lessonPath p{font-size:14px;line-height:1.65}
+#lessonPath p a{color:#1d4ed8;font-weight:700}
+#lessonPath p a:hover{text-decoration:underline}
 #lessonPath .published-link,.library-item p,.content-row p{font-size:14px}
 .content-row .state{font-size:12px}
 .searchbox input{min-width:0}
