@@ -110,7 +110,7 @@ function youtubeEmbed(url){
    사본 만들기: python scripts/make-lesson-images.py
    지금 사본은 그림 속 오탈자를 고친 것이라 원본과 다릅니다. 지우고 다시 만들면 고친 내용이 사라집니다.
    사본을 바꾸면 IMAGE_VERSION도 올려야 이용자 화면에 새 그림이 나옵니다. */
-const IMAGE_VERSION='20261231-1';
+const IMAGE_VERSION='20270101-1';
 const imageCopy=url=>{const m=url.match(/\/site-assets\/learning\/([\w-]+\/[\w-]+)\.(?:png|jpe?g)$/i);return m?`images/${m[1]}.webp?v=${IMAGE_VERSION}`:url};
 function blockHtml(raw){
  const b=normalizeBlock(raw),type=b.type,title=esc(cleanTitle(b.title)),caption=esc(b.caption),url=safeUrl(b.url),body=String(b.body||'').trim();
