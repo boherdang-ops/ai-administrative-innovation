@@ -131,11 +131,10 @@ function blockHtml(raw){
 function isMission(b){return b.section==='mission'||String(b.id||'').startsWith('production-mission-');}
 function missionHtml(x){
  const blocks=(x.assets?.blocks||[]).filter(isMission);
- const copy=x.assets?.prompt?.body?'<div class="mission-copy"><button type="button" class="copy-prompt">지시문 복사</button><a href="#lessonPractice">실습 지시문 보기</a></div>':'';
  if(blocks.length)return blocks.map(b=>{
   const body=practiceCopy(b.body).replace(/위에 제시된/g,'3단계에 있는');
   return String(b.type||'TEXT').toUpperCase()==='TEXT'&&body.trim()
-   ?`<article class="flex-block mission-card">${b.title?`<h3>${esc(cleanTitle(b.title))}</h3>`:''}${missionBody(body)}${copy}</article>`
+   ?`<article class="flex-block mission-card">${b.title?`<h3>${esc(cleanTitle(b.title))}</h3>`:''}${missionBody(body)}</article>`
    :blockHtml({...b,body});
  }).join('');
  return blockHtml({type:'TEXT',title:'내 업무에 적용하기',body:'이 학습의 실습 방법을 자신의 업무 한 가지에 적용해 보세요.\n\n1. '+x.title+'에 적용할 업무와 원하는 산출물을 정합니다.\n2. 공개 자료 또는 개인정보 없는 합성 자료로 앞에서 익힌 방법을 수행합니다.\n3. 원본과 결과를 비교하고, 수정한 내용과 아직 확인이 필요한 사항을 기록합니다.\n4. 아래 점검 기준으로 최종 산출물을 점검합니다.'});}
@@ -143,13 +142,6 @@ function sectionBlocks(x,section,pick=()=>true){
  const blocks=Array.isArray(x.assets?.blocks)?x.assets.blocks:[];
  return blocks.map(normalizeBlock).filter((b,i)=>b.section===section&&!isMission(blocks[i])&&pick(b)).sort((a,b)=>a.order-b.order).map(blockHtml).filter(Boolean).join('');
 }
-const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const icons={
- prompt:icon('M4 5h16v11H9l-5 4zM8 9h8M8 12h5'),
- file:icon('M12 4v10m-4-4 4 4 4-4M5 19h14'),
- drill:icon('M9 4h6v3H9zM9 5H6v15h12V5h-3M9 13l2 2 4-4'),
- app:icon('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')
-};
 /* 수업 본문은 다섯 단계 가운데 고른 단계만 보여 준다. 주소 끝의 #이름으로 단계를 바로 열 수 있다. */
 function lessonSteps(){
  const menu=document.getElementById('lessonMenu'), body=document.getElementById('lessonBody');
@@ -318,8 +310,6 @@ async function render(){
   timing.textContent=[x.level,x.time].filter(Boolean).join(' · ');
   timing.hidden=!timing.textContent;
   document.getElementById('backTrack').href=`track.html?t=${encodeURIComponent(x.track)}`;
-  document.getElementById('lessonGoal').textContent=outcome(x);
-  document.getElementById('lessonNote').hidden=false;
   document.getElementById('lessonBody').hidden=false;
   const l=x.learning||{};
   const isImage=b=>b.type==='IMAGE', notImage=b=>!isImage(b);
@@ -335,20 +325,14 @@ async function render(){
   showResources('missionAsset',safety+missionHtml(x));
   showResources('reviewAsset',[linksHtml(x),sectionBlocks(x,'review')].filter(Boolean).join(''));
   const drillList=drills[x.id]||[];
-  const actions=document.getElementById('lessonActions');
   const path=document.getElementById('lessonPath');
   const addLink=(parent,url,text,cls='')=>{
    const a=document.createElement('a');a.className=cls;a.href=url;a.textContent=text;
    if(parent.dataset.hbLesson||safeUrl(url)){a.target='_blank';a.rel='noopener noreferrer'}
    parent.append(a);
   };
-  const addAction=(url,icon,text,cls='')=>{addLink(actions,url,text,cls);actions.lastElementChild.insertAdjacentHTML('afterbegin',icons[icon])};
-  addAction('#lessonPractice','prompt','실습 지시문 보기','main');
-  const template=safeUrl(x.assets?.template?.url);
-  if(template)addAction(template,'file','서식 받기');
   if(drillList.length){
    const drillUrl=id=>'tutor.html?t='+encodeURIComponent(id);
-   addAction(drillUrl(drillList[0][0]),'drill','실전 연습');
    const card=document.createElement('div');card.className='flex-block drill-card';
    const heading=document.createElement('h3');heading.textContent='실전 연습으로 검증하기';
    const intro=document.createElement('p');intro.textContent='가상 자료와 AI 초안을 대조해 오류를 찾아보세요. 외부 AI 없이도 연습할 수 있습니다.';
@@ -369,7 +353,6 @@ async function render(){
    const askLink=document.createElement('a');askLink.href='../practice/?lesson='+encodeURIComponent(x.id);askLink.textContent='실무 상담에 물어보세요 →';ask.append(askLink);
    card.append(links,tip,ask);
    path.append(card);
-   addAction('#lessonPath','app','실무지원앱');
   }
   path.hidden=!path.children.length;
   const same=D.contents.filter(c=>c.track===x.track), idx=same.findIndex(c=>c.id===x.id);

@@ -54,20 +54,10 @@
  .library-hero h1{font-size:32px}
 }
 
-/* 수업 첫머리: 제목 옆에 이번 수업의 결과물과 바로가기를 둔다. */
-.lesson-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:24px 56px;align-items:center}
+/* 수업 첫머리와 단계별 표시 상태 */
 .lesson-intro-text p:not(.eyebrow){color:#cbd5e1;word-break:keep-all}
 .lesson-intro-text .pill.dark{margin-top:6px}
-.lesson-brief{min-width:0;background:#fff;color:#0b172a;border-radius:14px;padding:24px}
-.lesson-brief[hidden],.lesson-panel[hidden],.step-nav [hidden],#learnFigure[hidden],#exampleFigure[hidden]{display:none}
-.brief-label{display:block;color:#2563eb;font-size:14px;font-weight:700;line-height:1.5}
-#lessonGoal{display:block;margin:4px 0 18px;font-size:21px;font-weight:700;line-height:1.45;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-.brief-actions{display:flex;flex-wrap:wrap;gap:8px}
-.brief-actions a{flex:1 1 0;min-width:max-content;min-height:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;background:#eef3fb;color:#1e3a6e;font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s}
-.brief-actions a:hover{background:#dde8fa}
-.brief-actions .main{flex-basis:100%;min-height:48px;background:#2563eb;color:#fff;font-size:16px}
-.brief-actions .main:hover{background:#1d4ed8}
-.brief-actions svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lesson-panel[hidden],.step-nav [hidden],#learnFigure[hidden],#exampleFigure[hidden]{display:none}
 
 /* 수업 본문: 단계 메뉴와 고른 단계 하나 */
 .lesson-layout{width:var(--corp-content-frame,min(1160px,calc(100% - 40px)));margin-inline:auto;padding-bottom:var(--corp-section-bottom,38px);--menu-space:76px}
@@ -85,8 +75,8 @@
 .lesson-prose p,.lesson-panel>p,#reviewText p{color:#334155;word-break:keep-all;overflow-wrap:anywhere}
 #learnFigure,#exampleFigure{margin:0 0 20px}
 .image-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px}
-.image-head a,.mission-copy a{color:#1d4ed8;font-size:14px;font-weight:600}
-.image-head a:hover,.mission-copy a:hover{text-decoration:underline}
+.image-head a{color:#1d4ed8;font-size:14px;font-weight:600}
+.image-head a:hover{text-decoration:underline}
 .flex-image img{margin-top:4px}
 .lesson-more{margin-top:4px}
 .lesson-more summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 18px;border:1px solid #cfd9e6;border-radius:9px;background:#fff;color:#1d4ed8;font-size:15px;font-weight:600;cursor:pointer;list-style:none}
@@ -122,7 +112,6 @@
 .step-list li+li{border-top:1px solid #e6ebf2}
 .step-list li::before{content:counter(step);position:absolute;left:0;top:13px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#e8f0ff;color:#1d4ed8;font-size:14px;font-weight:700;line-height:1}
 .step-list b{display:block;color:#0b172a;font-weight:700}
-.mission-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px}
 .review-list{padding:4px 20px;border:1px solid #d8e1ec;border-radius:9px;background:#fff}
 .key-message{margin-top:12px;padding:18px 20px;border-radius:9px;background:#0b172a;color:#fff}
 .key-message b{color:#9bb8ff;font-size:14px}
@@ -132,7 +121,7 @@
 .step-nav button:hover{border-color:#2563eb}
 #stepNext{margin-left:auto;border-color:#0b172a;background:#0b172a;color:#fff}
 #stepNext:hover{background:#1e3357}
-:is(.lesson-menu,.step-nav,.lesson-panels,.brief-actions) :is(a,button,summary):focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+:is(.lesson-menu,.step-nav,.lesson-panels) :is(a,button,summary):focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
 
 @media(min-width:1100px){
  .lesson-layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:48px;padding-top:34px;--menu-space:28px}
@@ -142,7 +131,6 @@
  .lesson-menu [aria-selected=true],.lesson-menu [aria-selected=true]:hover{background:#e3edff}
  .lesson-panels{padding-top:0}
 }
-@media(max-width:900px){.lesson-intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
  .lesson-layout{--menu-space:74px}
  .lesson-menu{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -151,8 +139,6 @@
  .lesson-menu button{min-height:58px;flex-direction:column;gap:3px;font-size:14px}
  .lesson-menu i{width:20px;height:20px;font-size:12px}
  .lesson-panels{padding-top:22px}
- .lesson-brief{padding:20px}
- .brief-actions a:not(.main){min-width:0;min-height:60px;padding:0 4px;flex-direction:column;gap:3px}
  .mission-card{padding:18px}
  .prompt-head{flex-direction:column;gap:8px}
  .prompt-head .copy-prompt{width:100%}
@@ -161,7 +147,7 @@
  #stepNext{order:0}
 }
 @media print{
- .lesson-menu,.step-nav,.brief-actions,.copy-prompt,.prompt-toggle,.mission-copy,.lesson-more summary,.next-frame{display:none!important}
+ .lesson-menu,.step-nav,.copy-prompt,.prompt-toggle,.lesson-more summary,.next-frame{display:none!important}
  .prompt-text{max-height:none}
  .prompt-text::after{display:none}
  .lesson-layout{display:block}
