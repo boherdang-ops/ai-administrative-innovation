@@ -20,10 +20,16 @@ body.corporate-service-practice .site-header .header-inner{min-height:48px;displ
 body.corporate-service-practice .site-header .primary-nav{margin:0;display:flex;flex-wrap:wrap;flex:1;justify-content:flex-start}
 body.corporate-service-practice .site-header .account{margin-left:auto}
 @media screen{
+ body.corporate-service-courses #app > .wrap > :is(.intro,.group-hero,.detail-head),
+ body.corporate-service-consulting main.wrap > .detail-head,
  body.corporate-service-practice #root .renewed-app .apply-intro{padding-block:22px 20px}
+ body.corporate-service-courses #app > .wrap > :is(.intro,.group-hero,.detail-head) :is(.eyebrow,h1),
+ body.corporate-service-consulting main.wrap > .detail-head :is(.eyebrow,h1),
  body.corporate-service-practice #root .renewed-app .apply-intro :is(.eyebrow,h1){margin-bottom:8px}
 }
 @media screen and (max-width:760px){
+ body.corporate-service-courses #app > .wrap > :is(.intro,.group-hero,.detail-head),
+ body.corporate-service-consulting main.wrap > .detail-head,
  body.corporate-service-practice #root .renewed-app .apply-intro{padding-block:18px 16px}
 }
 @media(max-width:640px){

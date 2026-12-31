@@ -49,7 +49,7 @@ for section in courses consulting diagnosis learning practice; do
   for page in "$site_dir/$section"/*.html; do
     [[ "$(basename "$page")" == admin.html ]] && continue
     if ! grep -q 'js/site-menu/menu.js' "$page" && grep -q '</body>' "$page"; then
-      sed -i 's#</body>#<script type="module" src="../js/site-menu/menu.js?v=compact-practice-1"></script></body>#' "$page"
+      sed -i 's#</body>#<script type="module" src="../js/site-menu/menu.js?v=compact-services-1"></script></body>#' "$page"
     fi
   done
 done
