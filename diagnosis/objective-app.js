@@ -24,16 +24,23 @@ const tabList=(id,names,label,on=0)=>`<div class="tabs" role="tablist" aria-labe
 const tabPanels=(id,panels,on=0)=>panels.map((p,i)=>`<section role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0" ${i===on?'':'hidden'}>${p}</section>`).join('');
 function tab(id,k){document.querySelectorAll(`[data-tab^="${id}:"]`).forEach((b,i)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1;$(`#${id}-p${i}`).hidden=i!==k;});}
 const list=a=>`<ul class="rows">${a.map(x=>`<li><strong>${esc(x.title)}</strong><span>${x.html||br(x.text)}</span></li>`).join('')}</ul>`;
-function infoPanels(){const h=C.home,s=C.sample,ex=[5,4,5,4,4];return [
+// 기존 게시본과 보관된 답안의 문구만 보완하고, 관리자가 새로 고친 문구는 그대로 쓴다.
+function homeText(){
+ const h=C.home;
+ return {...h,menu:h.menu.map(m=>m==='맛보기 문제'?'한 문제 풀어보기':m),
+  lossTitle:h.lossTitle==='지금 확인하지 않으면 잃는 것'?'진단에서 확인할 점':h.lossTitle,
+  loss:h.loss.map(row=>({...row,text:String(row.text??'').replace('쓰지 않으면 그 시간을 아낄 기회를 매주 놓치는 셈입니다.','응답자의 평균으로, 실제 절감 시간은 업무와 검토 방식에 따라 다릅니다.')}))};
+}
+function infoPanels(){const h=homeText(),s=C.sample,ex=[5,4,5,4,4];return [
 `<div class="two why2"><div><h3>${esc(h.whyTitle)}</h3><p>${br(h.whyText)}</p><figure class="stat"><figcaption>${esc(h.whyStat.title)}</figcaption>${h.whyStat.rows.map(x=>`<div class="srow"><span>${esc(x.label)}</span><div><i style="width:${Math.max(0,Math.min(100,parseFloat(x.value)||0))}%"></i></div><b>${esc(x.value)}%</b></div>`).join('')}<p>${esc(h.whyStat.note)}</p></figure></div>
 <div><h3>${esc(h.lossTitle)}</h3>${list(h.loss)}</div></div><div class="news">${list(h.news)}</div><p class="close">${br(h.whyClose)}</p><p class="src">자료 ${h.sources.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(' · ')}</p>`,
 `<p>${br(h.domainsText)}</p>${list(C.domains.map(d=>({title:d.name,text:d.desc})))}`,
 `<div class="try"><h3>${esc(s.title)}</h3><p>${br(s.q)}</p>${s.o.map((o,i)=>`<button type="button" data-try="${i}"><span>${esc(o)}</span></button>`).join('')}<p id="tryout" aria-live="polite"></p></div>`,
 `<div class="two"><div><h3>${esc(h.resultTitle)}</h3><ul class="plain">${h.resultList.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-<figure class="sampleres"><figcaption>결과 화면 예시</figcaption><p class="exs"><strong>22</strong><span>/ 30개 정답 <b>${esc(C.levels[2].name)} 수준</b></span></p>${C.domains.map((d,i)=>`<div class="dl"><span>${esc(d.name)}</span><span>${ex[i]} / 6</span></div><div class="track"><i style="width:${ex[i]/6*100}%"></i></div>`).join('')}</figure></div>`,
+<figure class="sampleres"><figcaption>결과 화면 예시</figcaption><p class="exs"><strong>22</strong><span>/ 30개 정답 <b>${esc(C.levels[2].name)} 수준</b></span></p>${C.domains.map((d,i)=>`<div class="dl"><span>${esc(d.name)}</span><span>${ex[i]} / 6</span></div><div class="track"><i style="width:${ex[i]/6*100}%"></i></div>`).join('')}</figure></div>${routeList(C.domains.map((d,i)=>({...d,correct:ex[i],total:6})),true)}`,
 `${scaleHTML(C.levels)}${list([...h.basis,...(feedback()?[{title:'의견',html:`문항이나 결과가 이상하다고 느꼈다면 알려 주세요. ${feedback()}`}]:[])])}`,
 `<ol class="steps">${h.steps.map(x=>`<li><strong>${esc(x.title)}</strong><span>${br(x.text)}</span></li>`).join('')}</ol><ul class="plain">${h.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`];}
-function home(){const h=C.home;show('home',`<section class="hero"><h1>${br(h.heroTitle)}</h1><p class="lead">${br(h.heroLead)}</p><div class="actions">${startBtns('gold','ghost')}</div><p class="free">${esc(h.heroFree)}</p>
+function home(){const h=homeText();show('home',`<section class="hero"><h1>${br(h.heroTitle)}</h1><p class="lead">${br(h.heroLead)}</p><div class="actions">${startBtns('gold','ghost')}</div><p class="free">${esc(h.heroFree)}</p>
 <div class="info" role="group" aria-label="진단 안내">${h.menu.map((m,i)=>`<button type="button" data-info="${i}" aria-haspopup="dialog">${esc(m)}</button>`).join('')}</div></section>
 <dialog id="info" aria-label="진단 안내"><div class="sheet"><div class="ihead">${tabList('i',h.menu,'진단 안내')}<button type="button" class="x" data-go="close">닫기</button></div><div class="ibody">${tabPanels('i',infoPanels())}</div><div class="ifoot">${startBtns('primary','')}</div></div></dialog>`);}
 function info(k){touched=true;tab('i',k);$('#info').showModal();$('.ibody').scrollTop=0;$(`#i-t${k}`).focus();}
@@ -49,6 +56,32 @@ function finish(){st.done=true;st.t1??=Date.now();save();signal('diag-done');res
 // 결과 문구는 총점뿐 아니라 영역·난이도 점수와도 어긋나지 않아야 한다.
 function caution(r){const c=run(),t=c.result,nm=id=>c.domains.find(d=>d.id===id).name;if(r.level<2||!r.core.length)return '';
  return `<p class="warn">${r.capped?`점수는 숙련 구간이지만 활용 수준으로 표시했습니다. 숙련은 ${and(nm('V'),nm('S'))}에서도 각각 4개 이상 맞혀야 합니다. `:'다만 '}${r.core.map(d=>`${topic(d.name)} ${d.total}문제${d.correct?` 가운데 ${d.correct}개만 맞혔습니다`:'를 모두 놓쳤습니다'}.`).join(' ')} ${br(t.coreNote)}</p>`;}
+const routes={
+ U:['01-01','생성형 AI란 무엇인가?','AI에게 맡길 일과 사람이 할 일 나누기'],
+ R:['01-04','공무원 표준 프롬프트 작성법','매주 쓰는 표준 지시문 만들기'],
+ V:['01-05','AI 결과 검증하는 법','AI 초안의 위험 문장 찾기'],
+ S:['01-06','공공업무 AI 안전 활용','AI에 넣어도 되는 정보 가려내기'],
+ J:['06-01','우리 업무에서 AI 적용점 찾기','보조금 정산 업무 진단하기']
+};
+function routeList(domains,example=false){
+ const ordered=domains.filter(d=>routes[d.id]).sort((a,b)=>a.correct-b.correct);
+ if(!ordered.length)return '';
+ const link=(url,label)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`;
+ function row(d){
+  const [id,lesson,task]=routes[d.id],app=window.HBPath?.appsFor(id)[0]||{title:'실무지원앱',url:'https://happybrain.ai.kr/apps/'};
+  return `<div class="study-row"><strong>${esc(d.name)}</strong><dl>
+  <dt>학습</dt><dd>${link('../learning/lesson.html?id='+id,lesson)}</dd>
+  <dt>실전 연습</dt><dd>${link('../learning/tutor.html?t='+id,task)}</dd>
+  <dt>업무 적용</dt><dd data-hb-lesson="${id}" data-limit="1">${link(app.url,app.title)}</dd>
+  </dl></div>`;
+ }
+ const first=ordered[0],count=ordered.filter(d=>d.correct===first.correct).length;
+ const title=example?'추천 학습 예시':first.correct===first.total?'실무에서 한 걸음 더':'먼저 연습할 영역';
+ const note=first.correct===first.total?'모두 맞혔습니다. 실제 업무와 가까운 주제를 골라 보세요.':count>1?'같은 점수를 받은 영역이 여럿입니다. 업무와 가까운 주제부터 시작하세요.':'가장 적게 맞힌 영역부터 가상 자료로 연습해 보세요.';
+ return `<section class="study-next no-print"><h2>${title}</h2><p class="muted">${note}</p>${row(first)}
+ ${!example&&ordered.length>1?`<details><summary>다른 영역의 학습과 연습</summary>${ordered.slice(1).map(row).join('')}</details>`:''}
+ <p class="muted">각 단계는 새 창에서 열립니다. 답안과 점수는 전달되지 않습니다.</p></section>`;
+}
 function next(r){const t=run().result,v=r.domains.map(d=>d.correct),lo=Math.min(...v),hi=Math.max(...v),go='<div class="actions no-print"><button data-go="why">해설 보러 가기</button></div>';
  if(lo===6)return '<h2>다음에 해 볼 일</h2><p>모든 문제를 맞혔습니다. 해설의 이유가 내가 고른 이유와 같았는지 확인해 보세요.</p>';
  if(lo===5)return `<h2>다음에 해 볼 일</h2><p>${br(t.tipHigh)}</p>${go}`;
@@ -68,7 +101,7 @@ function result(){const c=run(),t=c.result,r=score(c,st.ans,st.pred),L=c.levels[
 ${fast?'<p class="warn">한 문제를 평균 8초 안에 풀었습니다. 문제를 다 읽지 않고 골랐다면 실제 실력과 다르게 나올 수 있습니다.</p>':''}
 ${tabList('r',['영역별 결과',`문제별 해설${miss?` (놓친 문제 ${miss})`:''}`,t.guideTitle],'진단 결과')}${tabPanels('r',[
 `${ph('영역별 결과')}<div class="dres">${r.domains.map(d=>`<div><div class="dl"><strong>${esc(d.name)}</strong><span>${d.correct} / ${d.total}</span></div><div class="track" role="img" aria-label="정답 ${d.correct}개, 예상 ${d.predicted}개"><i style="width:${d.correct/d.total*100}%"></i><b style="left:${d.predicted/d.total*100}%"></b></div></div>`).join('')}</div><p class="muted">${br(t.domainNote)}</p>
-<h2>예상과 실제</h2><p>예상 ${r.predicted}개, 실제 ${r.total}개입니다. ${calib(r)}</p>${next(r)}`,
+${routeList(r.domains)}<h2>예상과 실제</h2><p>예상 ${r.predicted}개, 실제 ${r.total}개입니다. ${calib(r)}</p>${next(r)}<p class="no-print">부서에서 함께 바꿀 업무를 정하려면 <a href="../consulting/ax0-s.html" target="_blank" rel="noopener noreferrer">부서 AI 적용 진단 안내 ↗</a></p>`,
 `${ph('문제별 해설')}<p class="muted">${br(t.whyLead)}</p>${miss?`<div class="actions no-print tight"><button data-go="openwrong" aria-expanded="false">놓친 문제 ${miss}개 모두 펼치기</button></div>`:''}${c.domains.map(d=>`<h3 class="rd">${esc(d.name)}</h3>${c.items.filter(q=>q.id[0]===d.id).map(review).join('')}`).join('')}
 ${feedback()&&t.feedbackText?`<p class="muted no-print fb">${br(t.feedbackText)} ${feedback()}</p>`:''}`,
 `${ph(t.guideTitle)}<p>${br(t.scopeNote)}</p>${t.guide.map(x=>`<p>${esc(x)}</p>`).join('')}<h2>난이도별 정답</h2><p class="muted">난이도는 문제를 만들 때 정한 구분입니다. ${byNote(r)}</p><table><tbody>${r.byLevel.map(l=>`<tr><th scope="row">${['기본','응용','심화'][l.lv-1]}</th><td>${l.correct} / ${l.total}</td></tr>`).join('')}<tr><th scope="row">모르겠음</th><td>${r.unknown}개</td></tr><tr><th scope="row">걸린 시간</th><td>약 ${min}분</td></tr></tbody></table>`])}

@@ -32,3 +32,30 @@
 .next-frame{padding-top:32.5px;padding-bottom:32.5px}
 .template-note{margin-top:20px}
 @media(max-width:800px){.template-section{padding-top:29px;padding-bottom:29px}.next-frame{padding-top:25px;padding-bottom:25px}}
+
+/* Lesson targets and next steps. */
+#lessonBody[hidden],#lessonTime[hidden]{display:none}
+#lessonPath,#lessonPractice{scroll-margin-top:110px}
+#lessonNote strong{font-size:13px;letter-spacing:0}
+.lesson-actions{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+.lesson-actions a,.asset-strip a,.resource-link{color:#1d4ed8;font-weight:700;font-size:14px;display:inline-flex;align-items:center;min-height:40px}
+.lesson-actions a:hover,.asset-strip a:hover,.resource-link:hover,.published-link:hover{text-decoration:underline}
+.safety-note{background:#fff8e6;color:#714715;padding:12px 16px;border-left:3px solid #e7b94d;font-size:14px;line-height:1.65;margin:12px 0}
+.safety-note b{margin-right:.5em}
+.lesson-template-hero,.track-hero,.next-frame,.template-section,.template-note,.lesson-resources,.published-link,.flex-block,.published-text,.content-row,.library-item{min-width:0;overflow-wrap:anywhere}
+#lessonPath{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+#lessonPath h3{margin-top:0}
+#lessonPath p{font-size:14px;line-height:1.65}
+#lessonPath .published-link,.library-item p,.content-row p{font-size:14px}
+.content-row .state{font-size:12px}
+.searchbox input{min-width:0}
+.filters button{font-size:13px;min-height:38px}
+#searchCount{font-size:14px;color:#475569}
+@media(max-width:600px){
+ .lesson-actions{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ .content-row{grid-template-columns:1fr;gap:5px;padding-block:18px}
+ .content-row .state{grid-column:1}
+ .template-note{padding:15px 18px}
+ .template-section h2,.next-frame h2{font-size:24px}
+ .library-hero h1{font-size:32px}
+}

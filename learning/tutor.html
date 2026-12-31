@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 실전 업무 훈련 | Learning Hub</title>
-<meta name="description" content="쓰시는 AI에게 직접 일을 시켜 행정 업무를 정확하게 끝내는 10~20분 실전 훈련입니다.">
+<meta name="description" content="행정 현장을 본뜬 가상 자료로 AI에 업무를 지시하고 결과에서 오류를 찾아보세요. 외부 AI 없이도 실습할 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 실전 업무 훈련 | Learning Hub">
+<meta property="og:description" content="행정 현장을 본뜬 가상 자료로 AI에 업무를 지시하고 결과에서 오류를 찾아보세요. 외부 AI 없이도 실습할 수 있습니다.">
+<meta property="og:image" content="https://happybrain.ai.kr/share/report.png">
+
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -527,6 +532,13 @@ html.font-lg .hint-line,html.font-lg .starter-chip{font-size:13.5px}
 @media(max-width:560px){.top nav{gap:2px}.top nav a{padding:6px 8px}.hub-long{display:none}.hub-short{display:inline}.drill-brand{gap:7px}.drill-brand svg{width:28px;height:28px}.drill-brand b{font-size:16px}}
 /* 아주 좁은 화면: 로고와 같은 곳으로 가는 ‘소개’를 숨김 */
 @media(max-width:400px){#nav-intro{display:none}}
+#demo,#taste-sec{scroll-margin-top:110px}
+.tutor-safety{font-size:13px;line-height:1.65;color:#714715;background:#fff8e6;padding:10px 12px;border-left:3px solid #e7b94d;margin:12px 0}
+.tutor-apps{padding:12px 0;border-top:1px solid #dfe5ec;margin-top:12px;font-size:14px;color:#102039}
+.tutor-apps [data-hb-lesson]{display:flex;flex-wrap:wrap;gap:0 14px}
+.tutor-apps a{display:inline-flex;align-items:center;min-height:40px;font-weight:800;color:#1d4ed8}
+.tutor-apps a:hover{text-decoration:underline}
+.backup-details .btn-sm.clear-progress{color:#9e2727}
 </style>
 </head>
 <body>
@@ -539,6 +551,7 @@ html.font-lg .hint-line,html.font-lg .starter-chip{font-size:13.5px}
 <footer>박상득 · AI행정혁신연구소</footer>
 <section id="print-sheet" aria-hidden="true"></section>
 
+<script src="../js/learning-path.js?v=20261231-1"></script>
 <script>
 (() => {
 'use strict';
@@ -5721,7 +5734,7 @@ function buildPrompt(t){
     `[확인 기준]\n${t.checks.map(c=>`- ${c}`).join('\n')}`,
     `[정확성 점검 메모] (AI 내부 기준)\n${t.trap}`,
     `[모범 지시문] (학습자가 "예시"라고 입력할 때만 공개)\n${t.model}`,
-    `[관련 레슨] Learning Hub ${t.id} 「${t.lessonTitle}」\n${LESSON_BASE}${t.lessonId||t.id}`,
+    `[관련 레슨] Learning Hub ${t.lessonId||t.id} 「${t.lessonTitle}」\n${LESSON_BASE}${t.lessonId||t.id}`,
     RULES
   ].join('\n\n');
 }
@@ -6013,7 +6026,7 @@ function renderIntro(app){
   drawTaste();
 
   const tasteSec = el('section',{class:'taste-box',id:'taste-sec'},
-    el('div',{class:'taste-top'},
+    el('div',{class:'taste-top',id:'demo'},
       el('span',{class:'taste-tag',text:'10초 맛보기 체험'}),
       el('small',{style:'color:#475569;font-weight:700',text:'예시 · 부단체장 보고용 핵심요약 5줄'})
     ),
@@ -6054,7 +6067,7 @@ function renderIntro(app){
         el('div',{class:'why-card'},
           el('div',{class:'why-head'},
             el('div',{class:'ico-badge blue'}, svgIcon(ICONS.shield)),
-            el('div',null, el('small',{text:'강점 01 · 안전한 연습'}), el('h3',{text:'개인정보 유출 걱정 없음'}))
+            el('div',null, el('small',{text:'강점 01 · 안전한 연습'}), el('h3',{text:'가상 자료로 안전하게 연습'}))
           ),
           el('p',{text:'실제 민원·내부 문서 대신 행정 현장을 본뜬 가상 자료로 마음 놓고 시험해 봅니다.'})
         ),
@@ -6087,6 +6100,18 @@ function renderIntro(app){
   );
 }
 /* ───────── 7. 두 번째 화면: 연습 방법 + 과제 선택 ───────── */
+function clearLocalProgress(){
+  if(!confirm('이 브라우저의 모든 실전 연습 기록과 지시문, 이수 현황에 저장한 소속·이름을 지울까요? 복구하려면 사전에 기록을 파일로 저장해 주세요.')) return;
+  try{
+    localStorage.removeItem(PROFILE_KEY);
+    localStorage.removeItem(STORE_KEY);
+  }catch(_){toast('기록을 지울 수 없습니다. 브라우저 저장 설정을 확인해 주세요.');return;}
+  progress={};
+  document.getElementById('print-sheet')?.replaceChildren();
+  renderRoute(currentSearch);
+  toast('이 브라우저의 실전 연습 기록을 지웠습니다.');
+}
+
 function renderList(app, notFound){
   document.title = 'AI 실전 업무 훈련 | Learning Hub';
   const REVIEW = isReview();
@@ -6102,7 +6127,7 @@ function renderList(app, notFound){
     : (current ? 'all' : (courseParam ? 'course' : 'start'));
 
   const totalDone = doneIn(TASKS);
-  const hasRecord = Object.keys(progress).length > 0;
+  const hasRecord = Object.keys(progress).length > 0 || Object.keys(loadProfile()).length > 0;
 
   const exportJson = () => {
     const payload = { version: 1, exportedAt: new Date().toISOString(), progress };
@@ -6340,12 +6365,13 @@ function renderList(app, notFound){
               bar(totalDone, TASKS.length)
             ),
             el('details',{class:'backup-details'},
-              el('summary',{text:'기록 관리 (백업·불러오기)'}),
+              el('summary',{text:'기록 관리 (저장·불러오기·삭제)'}),
               el('div',{class:'backup-row'},
                 el('button',{type:'button',class:'btn-sm',onclick:printReport},'이수 현황 인쇄 (A4)'),
                 el('button',{type:'button',class:'btn-sm',onclick:exportJson},'기록 저장'),
                 el('button',{type:'button',class:'btn-sm',onclick:exportPrompts},'내 지시문 모아 받기'),
-                el('button',{type:'button',class:'btn-sm',onclick:()=>importInput.click()},'기록 불러오기')
+                el('button',{type:'button',class:'btn-sm',onclick:()=>importInput.click()},'기록 불러오기'),
+                el('button',{type:'button',class:'btn-sm clear-progress',onclick:clearLocalProgress},'이 기기 기록 삭제')
               )
             )
           )
@@ -6368,6 +6394,19 @@ function renderList(app, notFound){
   drawHub();
 }
 /* ───────── 8. 과제 화면 ───────── */
+function tutorApps(t, after=false){
+  const id=t.lessonId||t.id;
+  const apps=window.HBPath?.appsFor(id)||[{title:'전체 실무지원앱',url:'https://happybrain.ai.kr/apps/'}];
+  return el('div',{class:'tutor-apps'},
+    el('strong',{text:after?'실무지원앱으로 적용하기':'이 과제와 함께 쓰는 실무지원앱'}),
+    el('div',{'data-hb-lesson':id},apps.map(a=>el('a',{href:a.url,target:'_blank',rel:'noopener noreferrer'},a.title+' ↗')))
+  );
+}
+function tutorSafety(copy=false){
+  return el('p',{class:'tutor-safety',text: copy
+    ? '복사 전 가상 자료만 들어 있는지 확인하세요. 개인정보·민원 원문·비공개 자료는 넣지 말고, 기관에서 허용한 AI만 사용하세요.'
+    : '가상 자료만 사용하세요. 개인정보·민원 원문·비공개 자료는 입력하지 마세요. 이 브라우저에 자동 저장됩니다.'});
+}
 function renderTask(app, t){
   const REVIEW = isReview();
   const same = tasksOf(trackOf(t));
@@ -6426,7 +6465,7 @@ function renderTask(app, t){
 
   app.append(
     el('section',{class:'hero'},
-      el('p',{class:'eyebrow',text:`TRACK ${tr.num} ${tr.name} · TASK ${t.id}`}),
+      el('p',{class:'eyebrow',text:`${tr.name} · 연습 ${t.id}`}),
       el('h1',{text:t.title}),
       el('p',{text:`결과물: ${t.output}`}),
       el('div',{class:'meta'}, el('span',{class:'badge time',text:`소요 ${t.minutes}`}), heroDone)
@@ -6445,6 +6484,7 @@ function renderTask(app, t){
       el('section',{class:'panel'},
         el('h2',{text:'오늘의 업무'}),
         el('p',{class:'task-text',text:t.task}),
+        tutorApps(t),
         el('details',{open:''},
           el('summary',{text:'업무 자료 (AI에게도 함께 전달됩니다)'}),
           el('pre',{class:'prompt',text:t.material})
@@ -6461,6 +6501,7 @@ function renderTask(app, t){
         el('p',{class:'hint-line',text:'지시문이 막막하면 대화창에 "예시"라고 입력하십시오.'})
       ),
       el('section',{class:'panel'},
+        tutorSafety(true),
         el('button',{class:'btn primary',type:'button',onclick:copyAnd('')},'시작 문구 복사'),
         el('div',{class:'ai-row'},
           aiLink('ChatGPT','https://chatgpt.com/'),
@@ -6480,16 +6521,17 @@ function renderTask(app, t){
         el('ul',{class:'checks'}, t.checks.map(c => el('li',{text:c}))),
         el('details',null,
           el('summary',{text:'모범 지시문 보기 (내 지시문과 비교해 보십시오)'}),
+          tutorSafety(true),
           el('pre',{class:'prompt',text:t.model}),
           el('button',{class:'btn undo',type:'button',onclick:copyModel},'모범 지시문 복사')
         )
       ),
       el('section',{class:'panel'},
         el('h2',{text:'다시 쓸 내 지시문 (선택)'}),
-        note,
+        tutorSafety(), note,
         el('button',{class:'btn undo',type:'button',onclick:copyMine},'내 지시문 복사'),
-        el('p',{class:'hint-line',text:'실제 업무에서 같은 일이 생기면 자료만 바꿔 바로 쓰십시오. 기록은 이 기기의 브라우저에만 저장되며 어디로도 전송되지 않습니다.'}),
-        doneArea
+        el('p',{class:'hint-line',text:'공용 PC에서 연습한 뒤에는 과제 선택 화면의 ‘기록 관리’에서 이 기기 기록을 삭제하세요.'}),
+        doneArea, tutorApps(t,true)
       ),
       el('section',{class:'panel'},
         el('h2',{text:'관련 레슨'}),
@@ -6514,7 +6556,7 @@ function renderLab(app, t, lab){
   const total = lab.draft.filter(d => d[1]).length;
   const stepHead = (n, title, sub) => el('div',{class:'lab-head'}, el('span',{class:'lab-no','aria-hidden':'true',text:n}), el('div',null, el('h2',{text:title}), sub ? el('p',{text:sub}) : null));
 
-  let activeStep = 1;
+  let activeStep = getParams().get('step')==='3' ? 3 : 1;
 
   /* 1. 직접 지시 */
   const mine = el('textarea',{id:'mine','aria-label':'AI에게 보낼 내 지시',placeholder:'무엇을, 어떤 형식으로, 무엇에 주의해서 만들지 적어 보십시오.',style:'min-height:140px'});
@@ -6734,13 +6776,13 @@ function renderLab(app, t, lab){
       put({myPrompt:note.value});
     }
     keyBody.replaceChildren(
-      stepHead('4','내 결과 확인하기','AI에게 받은 결과를 정답과 맞춰 보고, 다르면 AI에게 다시 지시하십시오.'),
+      stepHead('4','내 결과 확인하기','결과를 아래 기준과 대조하세요. 외부 AI 없이 연습했다면 예시 초안에서 고칠 내용을 확인하세요.'),
       checkList(lab.answers, 'ans'),
       ...(lab.caution ? [el('div',{class:'notice',style:'margin:14px 0 0',text:lab.caution})] : []),
-      el('h3',{class:'lab-sub',text:'다음에 다시 쓸 지시문 (선택)'}), note,
+      el('h3',{class:'lab-sub',text:'다음에 다시 쓸 지시문 (선택)'}), tutorSafety(), note,
       el('button',{class:'btn undo',type:'button',onclick:copyMySaved},'내 지시문 복사'),
-      el('p',{class:'hint-line',text:'1단계에 적은 지시문을 자동으로 옮겨 두었습니다. 이 기기의 브라우저에만 저장되며, 공용 PC라면 과제 선택 화면 ‘기록 관리’에서 저장해 두십시오.'}),
-      doneArea,
+      el('p',{class:'hint-line',text:'공용 PC에서 연습한 뒤에는 과제 선택 화면의 ‘기록 관리’에서 이 기기 기록을 삭제하세요.'}),
+      doneArea, tutorApps(t,true),
       el('div',{class:'inline-lesson'},
         el('span',{text:'이 과제의 개념을 더 살펴보시겠습니까?'}),
         el('a',{class:'lesson-link',href:`${LESSON_BASE}${encodeURIComponent(t.lessonId||t.id)}`},`${t.lessonId||t.id} 「${t.lessonTitle}」 레슨 보기 →`)
@@ -6768,7 +6810,7 @@ function renderLab(app, t, lab){
 
   /* 4단계 스텝 패널 구성 */
   const step1Pane = el('div',null,
-    stepHead('1','직접 지시하기','조건은 일부러 알려 드리지 않았습니다. 왼쪽 업무 자료를 보고 스스로 정해 보십시오.'),
+    stepHead('1','직접 지시하기','가상 업무 자료를 읽고 AI에게 맡길 일과 조건을 정해 보세요.'),
     el('div',{class:'quick-jump'},
       el('span',{text:'시간이 없거나 검수만 연습하고 싶으신가요?'}),
       el('button',{type:'button',class:'link-btn',style:'margin-left:0',onclick:()=>setStep(3)},'3단계 오류 찾기부터 바로 시작 →')
@@ -6777,7 +6819,7 @@ function renderLab(app, t, lab){
       el('p',{class:'starter-label'}, el('span',{text:'첫 문장이 막막하면 아래 문구를 눌러 채워 보십시오'})),
       el('div',{class:'starter-chips'}, STARTERS.map(s => el('button',{type:'button',class:'starter-chip',onclick:()=>insertStarter(s.text)}, s.label)))
     ),
-    mine,
+    tutorSafety(), mine,
     t.tip ? el('details',{class:'lab-tip'},
       el('summary',{text:'막막할 때 힌트 보기 (이 업무에서 AI를 잘 쓰는 법)'}),
       el('p',{class:'tip',text:t.tip})
@@ -6802,7 +6844,7 @@ function renderLab(app, t, lab){
   };
   const step2Pane = el('div',null,
     stepHead('2','AI에게 보내기','상황과 업무 자료, 내 지시가 함께 복사됩니다.'),
-    filterBox,
+    filterBox, tutorSafety(true),
     el('button',{class:'btn primary',type:'button',onclick:copyOnly},'보낼 내용 복사'),
     el('div',{class:'ai-row'}, aiLink('ChatGPT','https://chatgpt.com/'), aiLink('Gemini','https://gemini.google.com/app'), aiLink('Claude','https://claude.ai/new')),
     sendBox,
@@ -6897,7 +6939,7 @@ function renderLab(app, t, lab){
       el('div',{class:'lab-hero-top'},
         el('div',{class:'lab-hero-left'},
           el('a',{class:'lab-back-pill',href:href({view:'list',track:tr.num})},`← ${tr.name} 목록`),
-          el('span',{class:'lab-hero-track',text:`TRACK ${tr.num} · TASK ${t.id}`})
+          el('span',{class:'lab-hero-track',text:`연습 ${t.id}`})
         ),
         el('div',{class:'lab-hero-badges'},
           el('span',{class:'badge time',text:`약 ${t.minutes}`}),
@@ -6916,6 +6958,7 @@ function renderLab(app, t, lab){
             el('h2',null, el('span',{class:'sec-badge slate',text:'상황'}), '업무 배경 및 가상 자료')
           ),
           el('p',{class:'task-text',text:lab.brief}),
+          tutorApps(t),
           el('details',{open:''},
             el('summary',{text:'업무 자료 (모두 가상 자료입니다)'}),
             el('pre',{class:'prompt material-pre',text:t.material})

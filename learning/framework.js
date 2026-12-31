@@ -4,16 +4,50 @@ const nl2br=s=>esc(s||'').replace(/\n/g,'<br>');
 const safeUrl=u=>{try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:''}catch(e){return ''}};
 const qs=new URLSearchParams(location.search);
 
+/* 레슨별 실전 연습(tutor.html) 과제: [과제 번호, 제목] */
+  const drills={"01-01":[["01-01","AI에게 맡길 일과 사람이 할 일 나누기"]],"01-02":[["01-02","업무에 맞는 AI 기능 고르기"]],"01-03":[["01-03","모호한 지시문 고치기"]],"01-04":[["01-04","매주 쓰는 표준 지시문 만들기"]],"01-05":[["01-05","AI 초안의 위험 문장 찾기"]],"01-06":[["01-06","AI에 넣어도 되는 정보 가려내기"]],"01-07":[["01-07","AI가 읽은 포스터 내용 대조하기"]],"01-08":[["01-08","안내문 초안 고치고 완성하기"]],"02-01":[["02-01","부단체장 보고용 핵심요약 5줄"]],"02-02":[["02-02","사업 논리 연결표"]],"02-03":[["02-03","보도자료 제목 3안과 리드문"]],"02-04":[["02-04","한 문장 결론과 핵심 5줄"],["02-08","의회 행정사무감사 답변 초안"]],"02-05":[["02-05","수요조사 협조문 초안"]],"02-06":[["02-06","결정·후속업무·미결 구분"]],"02-07":[["02-07","민원 회신 초안과 FAQ"]],"03-01":[["03-01","어르신 병원 이동 문제 정의하기"]],"03-02":[["03-02","진료 중단의 원인 따라가기"]],"03-03":[["03-03","두 지역 사례 비교하기"]],"03-04":[["03-04","관점을 바꿔 아이디어 넓히기"]],"03-05":[["03-05","대안 3개 비교 평가하기"]],"03-06":[["03-06","마을택시 시범사업 설계표"]],"03-07":[["03-07","정책기획서 핵심요약 쓰기"]],"03-08":[["03-08","마을택시 이해관계자 지도"]],"03-09":[["03-09","시범사업 성과 정리하기"]],"04-01":[["04-01","민원 데이터 품질부터 점검하기"]],"04-02":[["04-02","숫자와 해석 구분하기"]],"04-03":[["04-03","부시장 보고용 표와 그래프 설계"]],"04-04":[["04-04","행사 참여 데이터 정제하기"],["04-08","지방세 체납 분석과 안내문 초안"]],"04-05":[["04-05","규모가 다른 두 지역 비교하기"]],"04-06":[["04-06","API 조회 결과 정리하기"]],"04-07":[["04-07","보건지소 접근성 판정하기"]],"05-01":[["05-01","군수 보고 발표 흐름 짜기"]],"05-02":[["05-02","청년 특강 채널별 홍보 문안"]],"05-03":[["05-03","30초 숏폼 스토리보드"]],"05-04":[["05-04","간판 개선 지원 카드뉴스 5장"]],"05-05":[["05-05","부시장 3분 브리핑 대본"]],"06-01":[["06-01","보조금 정산 업무 진단하기"]],"06-02":[["06-02","전화 문의 기록 업무 다시 설계하기"]],"06-03":[["06-03","어떤 업무부터 AI를 쓸까"]],"06-04":[["06-04","시험 운영 결과 판정하기"]],"06-05":[["06-05","월간 실적 취합 표준 절차"]],"06-06":[["06-06","4주 시범 확산 계획"]],"07-01":[["07-01","질문마다 조사 방식 고르기"]],"07-02":[["07-02","서로 다른 참여 인원 대조하기"]],"07-03":[["07-03","개정 전후 규정 적용하기"],["07-07","건축 인허가 보완 요구서 초안"]],"07-04":[["07-04","최신 매뉴얼로 답하기"]],"07-05":[["07-05","교육 성과 지표 바로 계산하기"]],"07-06":[["07-06","업무 자료 관리 대장 만들기"]],"08-01":[["08-01","실적 집계 절차와 오류 상태 정하기"]],"08-02":[["08-02","업무별 AI 도구 유형 고르기"]],"08-03":[["08-03","지시 메모를 할 일 대장으로"],["08-07","재난·폭설 상황 보고와 후속 조치"]],"08-04":[["08-04","신청서 접수 자동화 시나리오"]],"08-05":[["08-05","도구 응답 속 숨은 명령 막기"]],"08-06":[["08-06","AI 처리 로그 점검하기"]],"09-01":[["09-01","물품 대여 장부 앱 MVP 정의"]],"09-02":[["09-02","AI에게 줄 개발 요청문 쓰기"]],"09-03":[["09-03","대시보드 숫자 미리 검증하기"]],"09-04":[["09-04","역할별 권한표 만들기"]],"09-05":[["09-05","외부 응답 세 가지 처리하기"]],"09-06":[["09-06","배포 전 점검표 쓰기"]],"10-01":[["10-01","재식별 위험 평가하기"]],"10-02":[["10-02","홍보 포스터용 이미지 이용 검토"]],"10-03":[["10-03","업무별 AI 감독 수준 정하기"]],"10-04":[["10-04","AI 솔루션 도입 비용 검토"]],"10-05":[["10-05","AI 품질 평가와 감사 로그 설계"]],"10-06":[["10-06","90일 AI 확산 로드맵"]]};
+const trackGoals = {
+ '07':'정책 자료의 출처와 개정일을 확인하고, 부서에서 다시 찾을 수 있게 정리합니다.',
+ '08':'반복 업무를 단계로 나누고 AI에 맡길 일과 담당자가 승인할 일을 구분합니다.',
+ '09':'작은 업무용 앱을 설계하고 데이터와 권한을 점검한 뒤 배포를 준비합니다.',
+ '10':'AI 도입 전 보안과 비용을 검토하고, 도입 후 품질과 책임을 관리하는 기준을 세웁니다.'
+};
+const trackGoal=t=>t.desc?.trim()==='신규 학습 운영 초안' ? trackGoals[t.num]||'' : t.desc||'';
+const blockLabel=type=>({APP:'앱',LINK:'관련 자료',FILE:'파일',ARTICLE:'읽을거리',VIDEO:'영상',TEMPLATE:'서식'}[type]||'관련 자료');
+const cleanTitle=title=>String(title||'').replace(/^MISSION\s*·\s*/i,'').replace(/\.(png|jpe?g|webp)$/i,'');
+function outcome(x){
+ const block=x.assets?.blocks?.find(isMission);
+ return block?.body?.match(/^-\s*최종 결과물\s*[:：]\s*(.+)/m)?.[1]||cleanTitle(block?.title)||'학습한 방법을 적용한 업무 초안과 결과 점검표';
+}
+const safety='<p class="safety-note"><b>입력 전 확인</b> 공개가 허용된 자료나 가상 사례만 사용하세요. 개인정보·민원 원문·비공개 문서·인증키는 입력하지 마세요.</p>';
+// Narrow corrections to legacy examples only. New CMS copy is rendered as written.
+function practiceCopy(s){
+ return String(s||'')
+  .replace('정책기획서, 민원답변 초안','정책기획서, 가상 민원답변 초안')
+  .replace('검증할 문서 내용을 붙여넣고 ChatGPT에서','검증할 가상 문서 내용을 붙여넣고 기관에서 허용한 AI에서')
+  .replace('정리되지 않은 업무 메모, 기초 자료, 민원 내역 등을 붙여넣으세요','공개된 기초 자료나 가상의 업무 메모를 붙여넣으세요')
+  .replace('요약할 보고서, 상급기관 지침, 용역보고서, 민원자료 등의 원문','요약할 공개 보고서나 가상 문서')
+  .replace('민원인이 작성한 원문 또는 문의 요지 기재','가상 민원 사례의 문의 요지 기재')
+  .replace('실제 접수된 민원 중','가상 민원 중')
+  .replace('접수 민원 내용을 입력하고','가상 민원 요지를 입력하고')
+  .replace('현재 가지고 있는 통계 수치, 민원 내역, 현장 관찰 결과','공개된 통계 수치, 가상 민원 요약, 가상 관찰 결과')
+  .replace('현재 확인된 통계 수치, 민원 내용, 현장 관찰 사실','공개된 통계 수치, 가상 민원 요약, 가상 관찰 사실')
+  .replace('관련 통계, 민원 내용, 현장 관찰 자료','공개 통계, 가상 민원 요약, 가상 현장 관찰 자료')
+  .replace('현재 확보한 통계·민원·현장 자료','공개 통계와 가상 민원·현장 자료')
+  .replace('현재 확보한 통계나 민원·현장 관찰 자료','공개 통계와 가상 민원·현장 관찰 자료')
+  .replace('선정한 현안과 보유 데이터를 입력하고 ChatGPT에서','선정한 현안과 공개 통계 또는 가상 자료를 입력하고 기관에서 허용한 AI에서')
+  .replace('정책문제와 보유 근거를 입력하고 ChatGPT에서','정책문제와 공개 통계 또는 가상 근거를 입력하고 기관에서 허용한 AI에서');
+}
 function legacyAssetHtml(x){
  const a=x.assets||{}, blocks=[];
- if(a.prompt && (a.prompt.title||a.prompt.body)) blocks.push(`<div class="published-block"><b>PROMPT${a.prompt.title?' · '+esc(a.prompt.title):''}</b>${a.prompt.body?`<div class="published-text">${nl2br(a.prompt.body)}</div>`:''}</div>`);
- if(a.template && safeUrl(a.template.url)) blocks.push(`<a class="published-link" target="_blank" rel="noopener" href="${safeUrl(a.template.url)}"><span>FILE</span>${esc(a.template.title||'템플릿 / 파일 열기')} →</a>`);
- if(a.app && safeUrl(a.app.url)) blocks.push(`<a class="published-link" target="_blank" rel="noopener" href="${safeUrl(a.app.url)}"><span>APP</span>${esc(a.app.title||'앱 열기')} →</a>`);
+ if(a.prompt && (a.prompt.title||a.prompt.body)) blocks.push(`<div class="published-block"><b>실습 지시문${a.prompt.title?' · '+esc(a.prompt.title):''}</b>${a.prompt.body?`${safety}<div class="published-text">${nl2br(practiceCopy(a.prompt.body))}</div>`:''}</div>`);
+ if(a.template && safeUrl(a.template.url)) blocks.push(`<a class="published-link" target="_blank" rel="noopener" href="${safeUrl(a.template.url)}"><span>파일</span>${esc(a.template.title||'템플릿 / 파일 열기')} →</a>`);
+ if(a.app && safeUrl(a.app.url)) blocks.push(`<a class="published-link" target="_blank" rel="noopener" href="${safeUrl(a.app.url)}"><span>앱</span>${esc(a.app.title||'앱 열기')} →</a>`);
  return blocks.join('');
 }
 function linksHtml(x){
  const links=(x.links||[]).filter(l=>safeUrl(l.url));
- return links.map(l=>`<a class="published-link" target="_blank" rel="noopener" href="${safeUrl(l.url)}"><span>${esc(l.type||'LINK')}</span>${esc(l.title||l.url)} →</a>`).join('');
+ return links.map(l=>`<a class="published-link" target="_blank" rel="noopener" href="${safeUrl(l.url)}"><span>${esc(blockLabel(l.type))}</span>${esc(l.title||l.url)} →</a>`).join('');
 }
 function normalizeBlock(b={},i=0){return {section:b.section||'learn',type:String(b.type||'TEXT').toUpperCase(),title:b.title||'',body:b.body||'',url:b.url||'',caption:b.caption||'',order:Number(b.order)||i+1}}
 function checklistHtml(body){const items=String(body||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);return items.length?`<ul class="flex-checklist">${items.map(x=>`<li>${esc(x.replace(/^[-•□☐]\s*/,''))}</li>`).join('')}</ul>`:''}
@@ -35,65 +69,95 @@ function youtubeEmbed(url){
  }catch(e){return ''}
 }
 function blockHtml(raw){
- const b=normalizeBlock(raw),type=b.type,title=esc(b.title),caption=esc(b.caption),url=safeUrl(b.url),body=String(b.body||'').trim();
+ const b=normalizeBlock(raw),type=b.type,title=esc(cleanTitle(b.title)),caption=esc(b.caption),url=safeUrl(b.url),body=String(b.body||'').trim();
  const heading=title?`<h3>${title}</h3>`:'';
- if(type==='TEXT'){if(!body)return '';return `<article class="flex-block flex-text"><div class="flex-kind">TEXT</div>${heading}<div class="flex-body">${nl2br(body)}</div></article>`}
- if(type==='NOTICE'){if(!body)return '';return `<aside class="flex-block flex-notice"><div class="flex-kind">NOTICE</div>${heading}<div class="flex-body">${nl2br(body)}</div></aside>`}
- if(type==='CHECKLIST'){const list=checklistHtml(body);if(!list)return '';return `<article class="flex-block flex-check"><div class="flex-kind">CHECKLIST</div>${heading}${list}</article>`}
- if(type==='TABLE'){const table=tableHtml(body);if(!table)return '';return `<article class="flex-block flex-table-block"><div class="flex-kind">TABLE</div>${heading}${table}</article>`}
- if(type==='PROMPT'){if(!body)return '';return `<article class="flex-block flex-prompt"><div class="flex-kind">PROMPT</div>${heading}<pre>${esc(body)}</pre></article>`}
- if(type==='IMAGE'){if(!url)return '';return `<figure class="flex-block flex-image"><div class="flex-kind">IMAGE</div>${heading}<img loading="lazy" src="${url}" alt="${title||caption||'학습 이미지'}">${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`}
+ if(type==='TEXT'){if(!body)return '';return `<article class="flex-block flex-text">${heading}<div class="flex-body">${nl2br(body)}</div></article>`}
+ if(type==='NOTICE'){if(!body)return '';return `<aside class="flex-block flex-notice"><div class="flex-kind">참고</div>${heading}<div class="flex-body">${nl2br(body)}</div></aside>`}
+ if(type==='CHECKLIST'){const list=checklistHtml(body);if(!list)return '';return `<article class="flex-block flex-check"><div class="flex-kind">점검 항목</div>${heading}${list}</article>`}
+ if(type==='TABLE'){const table=tableHtml(body);if(!table)return '';return `<article class="flex-block flex-table-block">${heading}${table}</article>`}
+ if(type==='PROMPT'){if(!body)return '';return `<article class="flex-block flex-prompt"><div class="flex-kind">실습 지시문</div>${heading}${safety}<pre>${esc(practiceCopy(body))}</pre></article>`}
+ if(type==='IMAGE'){if(!url)return '';return `<figure class="flex-block flex-image">${heading}<img loading="lazy" src="${url}" alt="${title||caption||'학습 이미지'}">${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`}
  if(type==='VIDEO'){
   if(!url)return '';
   const embed=youtubeEmbed(url);
-  if(embed)return `<article class="flex-block flex-video"><div class="flex-kind">VIDEO</div>${heading}<div class="video-frame"><iframe src="${embed}" title="${title||'학습 영상'}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>${caption?`<p class="flex-caption">${caption}</p>`:''}</article>`;
-  if(/\.(mp4|webm|ogg)(\?|$)/i.test(url))return `<article class="flex-block flex-video"><div class="flex-kind">VIDEO</div>${heading}<video controls preload="metadata" src="${url}"></video>${caption?`<p class="flex-caption">${caption}</p>`:''}</article>`;
-  return `<a class="published-link flex-link" target="_blank" rel="noopener" href="${url}"><span>VIDEO</span>${title||'영상 열기'} →${caption?`<small>${caption}</small>`:''}</a>`;
+  if(embed)return `<article class="flex-block flex-video"><div class="flex-kind">영상</div>${heading}<div class="video-frame"><iframe src="${embed}" title="${title||'학습 영상'}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>${caption?`<p class="flex-caption">${caption}</p>`:''}</article>`;
+  if(/\.(mp4|webm|ogg)(\?|$)/i.test(url))return `<article class="flex-block flex-video"><div class="flex-kind">영상</div>${heading}<video controls preload="metadata" src="${url}"></video>${caption?`<p class="flex-caption">${caption}</p>`:''}</article>`;
+  return `<a class="published-link flex-link" target="_blank" rel="noopener" href="${url}"><span>영상</span>${title||'영상 열기'} →${caption?`<small>${caption}</small>`:''}</a>`;
  }
- if(['LINK','FILE','APP'].includes(type)){if(!url)return '';return `<a class="published-link flex-link" target="_blank" rel="noopener" href="${url}"><span>${type}</span>${title||esc(b.url)} →${caption?`<small>${caption}</small>`:''}</a>`}
+ if(['LINK','FILE','APP'].includes(type)){if(!url)return '';return `<a class="published-link flex-link" target="_blank" rel="noopener" href="${url}"><span>${esc(blockLabel(type))}</span>${title||esc(b.url)} →${caption?`<small>${caption}</small>`:''}</a>`}
  return '';
 }
 function isMission(b){return b.section==='mission'||String(b.id||'').startsWith('production-mission-');}
-function missionHtml(x){const blocks=(x.assets?.blocks||[]).filter(isMission);if(blocks.length)return blocks.map(blockHtml).join('');return blockHtml({type:'TEXT',title:'내 업무에 적용하기',body:'이 학습의 실습 방법을 자신의 업무 한 가지에 적용해 보세요.\n\n1. '+x.title+'에 적용할 업무와 원하는 산출물을 정합니다.\n2. 공개 자료 또는 개인정보 없는 합성 자료로 PRACTICE의 방법을 수행합니다.\n3. 원본과 결과를 비교하고, 수정한 내용과 아직 확인이 필요한 사항을 기록합니다.\n4. 아래 REVIEW 기준으로 최종 산출물을 점검합니다.'});}
+function missionHtml(x){const blocks=(x.assets?.blocks||[]).filter(isMission);if(blocks.length)return blocks.map(b=>blockHtml({...b,body:practiceCopy(b.body)})).join('');return blockHtml({type:'TEXT',title:'내 업무에 적용하기',body:'이 학습의 실습 방법을 자신의 업무 한 가지에 적용해 보세요.\n\n1. '+x.title+'에 적용할 업무와 원하는 산출물을 정합니다.\n2. 공개 자료 또는 개인정보 없는 합성 자료로 앞에서 익힌 방법을 수행합니다.\n3. 원본과 결과를 비교하고, 수정한 내용과 아직 확인이 필요한 사항을 기록합니다.\n4. 아래 점검 기준으로 최종 산출물을 점검합니다.'});}
 function sectionBlocks(x,section){
  const blocks=Array.isArray(x.assets?.blocks)?x.assets.blocks:[];
  return blocks.map(normalizeBlock).filter((b,i)=>b.section===section&&!isMission(blocks[i])).sort((a,b)=>a.order-b.order).map(blockHtml).filter(Boolean).join('');
 }
 function showResources(id,html){const el=document.getElementById(id);if(!el)return;el.innerHTML=html||'';el.hidden=!html;}
 
+
+function renderSearch(D){
+ const lib=document.getElementById('libraryList'), input=document.getElementById('search');
+ const filters=document.getElementById('filters'), count=document.getElementById('searchCount');
+ const fold=value=>value.normalize('NFKC').toLowerCase().replace(/[\s·,./_-]/g,'');
+ const aliases=[
+  ['엑셀','excel','csv','스프레드시트'], ['파워포인트','발표자료','ppt'],
+  ['지시문','프롬프트'],['민원답변','민원회신','질의회신','민원응대'],
+  ['인수인계','지식자산','업무자료관리'],['가짜정보','환각','사실확인','검증'],
+  ['개인정보','정보보호','보안'],['결재','업무보고','간부보고','보고서']
+ ];
+ const index=D.contents.map(x=>({
+  x, goal:outcome(x),
+  words:fold([x.id,x.title,x.trackName,x.summary,outcome(x),...(drills[x.id]||[]).map(d=>d[1])].join(' '))
+ }));
+ filters.innerHTML=`<button type="button" data-t="all">전체 ${D.contents.length}</button>`+D.tracks.map(t=>`<button type="button" data-t="${esc(t.num)}">${esc(t.num)} ${esc(t.name)}</button>`).join('');
+ let filter='all';
+ const draw=()=>{
+  const query=fold(input.value);
+  const terms=aliases.find(group=>group.includes(query))||[query];
+  const words=input.value.trim().split(/\s+/).map(fold);
+  const matches=index.filter(({x,words:haystack})=>(filter==='all'||x.track===filter)&&
+   (!query||terms.some(w=>haystack.includes(w))||words.every(w=>haystack.includes(w))));
+  for(const b of filters.children){
+   const active=b.dataset.t===filter;
+   b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+  }
+  count.textContent=matches.length?`수업 ${matches.length}개`:'일치하는 수업이 없습니다. 다른 업무명으로 검색해 보세요.';
+  lib.innerHTML=matches.map(({x,goal})=>`<a class="library-item open" href="lesson.html?id=${encodeURIComponent(x.id)}"><small>${esc(x.id)} · ${esc(x.trackName)}</small><h3>${esc(x.title)}</h3><p>${esc(goal)}</p></a>`).join('')||'<button class="button" type="button" id="resetSearch">전체 수업 보기</button>';
+  const reset=document.getElementById('resetSearch');
+  if(reset)reset.onclick=()=>{filter='all';input.value='';draw();input.focus()};
+ };
+ filters.onclick=e=>{if(e.target.tagName==='BUTTON'){filter=e.target.dataset.t;draw()}};
+ input.oninput=draw;
+ input.form.onsubmit=e=>{e.preventDefault();draw();count.scrollIntoView({block:'center'})};
+ draw();
+}
+
 async function render(){
- const D=window.HUB_READY?await window.HUB_READY:window.HUB_DATA;
- if(!D)return;
- const total=D.contents.length;
- const publishedCount=D.contents.filter(x=>x.published).length;
- const hs=document.getElementById('hubStats');if(hs)hs.textContent=`${D.tracks.length} LEARNING TRACKS · ${total} CONTENTS`;
- const ls=document.getElementById('libraryStats');if(ls)ls.textContent=`${total} CORE CONTENTS${publishedCount?` · ${publishedCount} PUBLISHED`:''}`;
-
- const trackGrid=document.getElementById('trackGrid');
- if(trackGrid) trackGrid.innerHTML=D.tracks.map(t=>`<a class="track-card" href="track.html?t=${encodeURIComponent(t.num)}"><b>${esc(t.num)}</b><h3>${esc(t.name)}</h3><p>${esc(t.desc||'')}</p><small>${t.count} CONTENTS →</small></a>`).join('');
-
- const tnum=qs.get('t');
+ const D=await window.HUB_READY;
+ if(!D||D.unavailable){
+  document.querySelector('main').innerHTML='<section class="content-shell"><h1>수업을 불러오지 못했습니다</h1><p>연결을 확인하고 다시 시도해 주세요. 가상 자료로 실전 연습을 먼저 해도 좋습니다.</p><button class="button" type="button" id="retryLessons">다시 시도</button> <a class="button" href="tutor.html">실전 연습 →</a></section>';
+  document.getElementById('retryLessons').onclick=()=>location.reload();
+  return;
+ }
  if(document.getElementById('contentList')){
-  const t=D.tracks.find(x=>x.num===tnum)||D.tracks[0]; if(!t)return;
+  const t=D.tracks.find(x=>x.num===qs.get('t'))||(!qs.has('t')&&D.tracks[0]);
+  if(!t){
+   document.querySelector('main').innerHTML='<section class="content-shell"><h1>학습 분야를 찾을 수 없습니다</h1><a class="button" href="library.html">전체 수업 보기 →</a></section>';
+   return;
+  }
   document.title=t.name+' | Learning Hub';
-  document.getElementById('trackNo').textContent=`TRACK ${t.num}`;
+  document.getElementById('trackNo').textContent=`학습 분야 ${t.num}`;
   document.getElementById('trackName').textContent=t.name;
-  document.getElementById('trackDesc').textContent=t.desc||'';
-  document.getElementById('trackCount').textContent=`${t.count} CONTENTS`;
+  document.getElementById('trackDesc').textContent=trackGoal(t);
+  document.getElementById('trackCount').textContent=`수업 ${t.count}개`;
   const items=D.contents.filter(x=>x.track===t.num);
-  document.getElementById('contentList').innerHTML=items.map(x=>`<a class="content-row ${x.status}" href="lesson.html?id=${encodeURIComponent(x.id)}"><span class="cid">${esc(x.id)}</span><div><h3>${esc(x.title)}</h3><p>${esc(x.summary||'')}</p></div><span class="state">${x.published?'PUBLISHED →':x.status==='open'?'PROTOTYPE OPEN →':'FRAMEWORK →'}</span></a>`).join('')||'<p>공개된 콘텐츠가 아직 없습니다.</p>';
+  document.getElementById('contentList').innerHTML=items.map(x=>`<a class="content-row open" href="lesson.html?id=${encodeURIComponent(x.id)}"><span class="cid">${esc(x.id)}</span><div><h3>${esc(x.title)}</h3><p>${esc(outcome(x))}</p></div><span class="state">${esc(x.time)} · 수업 보기 →</span></a>`).join('')||'<p>공개된 수업이 아직 없습니다.</p>';
  }
-
- const lib=document.getElementById('libraryList');
- if(lib){
-  const filters=document.getElementById('filters'), input=document.getElementById('search');
-  filters.innerHTML=`<button class="active" data-t="all">전체 ${total}</button>`+D.tracks.map(t=>`<button data-t="${esc(t.num)}">${esc(t.num)} ${esc(t.name)}</button>`).join('');
-  let filter='all';
-  const draw=()=>{const q=input.value.trim().toLowerCase();const arr=D.contents.filter(x=>(filter==='all'||x.track===filter)&&(!q||(x.title+x.trackName+(x.summary||'')).toLowerCase().includes(q)));lib.innerHTML=arr.map(x=>`<a class="library-item ${x.status}" href="lesson.html?id=${encodeURIComponent(x.id)}"><small>${esc(x.id)} · ${esc(x.trackName)}</small><h3>${esc(x.title)}</h3><p>${esc(x.published?(x.summary||'공개 콘텐츠입니다.'):x.status==='open'?'Prototype 콘텐츠가 연결되어 있습니다.':'Framework가 준비되어 있으며 내용은 이후 보완됩니다.')}</p></a>`).join('')||'<p>검색 결과가 없습니다.</p>'};
-  filters.onclick=e=>{if(e.target.tagName!=='BUTTON')return;[...filters.children].forEach(b=>b.classList.remove('active'));e.target.classList.add('active');filter=e.target.dataset.t;draw()};
-  input.oninput=draw;draw();
+ if(document.getElementById('libraryList')){
+  document.getElementById('libraryStats').textContent=`학습 분야 ${D.tracks.length}개`;
+  renderSearch(D);
  }
-
  if(document.getElementById('lessonTitle')){
   const id=qs.get('id')||'03-01', x=D.contents.find(c=>c.id===id);
   if(!x){
@@ -102,36 +166,58 @@ async function render(){
    return;
   }
   document.title=x.title+' | Learning Hub';
-  document.getElementById('lessonMeta').textContent=`TRACK ${x.track} · ${x.trackName} / ${x.id}${x.published?' · PUBLISHED':''}`;
+  document.getElementById('lessonMeta').textContent=`${x.trackName} · ${x.id}`;
   document.getElementById('lessonTitle').textContent=x.title;
-  document.getElementById('lessonSummary').textContent=x.published?(x.summary||'공개된 학습콘텐츠입니다.'):x.status==='open'?'Prototype에서 검증한 학습 구조를 공통 Framework로 사용합니다.':x.summary;
+  document.getElementById('lessonSummary').textContent=x.summary;
+  const timing=document.getElementById('lessonTime');
+  timing.textContent=[x.level,x.time].filter(Boolean).join(' · ');
+  timing.hidden=!timing.textContent;
   document.getElementById('backTrack').href=`track.html?t=${encodeURIComponent(x.track)}`;
-  const note=document.getElementById('lessonNote'); if(note&&x.published){note.querySelector('strong').textContent='CMS PUBLISHED';note.querySelector('p').textContent='이 콘텐츠는 Learning Hub CMS에서 게시된 최신 내용을 표시합니다.'}
-  if(x.published){
-   const l=x.learning||{};
-   document.getElementById('learnText').innerHTML=nl2br(l.learn||'핵심 설명이 아직 입력되지 않았습니다.');
-   document.getElementById('exampleText').innerHTML=nl2br(l.example||'사례·예제가 아직 입력되지 않았습니다.');
-   document.getElementById('practiceText').textContent='프롬프트, 템플릿, 파일 또는 앱을 활용해 직접 실습합니다.';
-   document.getElementById('reviewText').innerHTML=nl2br(l.check||'Tutor Check가 아직 입력되지 않았습니다.');
-   showResources('learnAsset',sectionBlocks(x,'learn'));
-   showResources('exampleAsset',sectionBlocks(x,'understand'));
-   showResources('practiceAsset',[legacyAssetHtml(x),sectionBlocks(x,'practice')].filter(Boolean).join(''));
-   showResources('missionAsset',missionHtml(x));
-   showResources('reviewAsset',[linksHtml(x),sectionBlocks(x,'review')].filter(Boolean).join(''));
-  } else {
-   showResources('learnAsset','');showResources('exampleAsset','');showResources('practiceAsset','');showResources('reviewAsset','');showResources('missionAsset','');
-  }
-  /* 레슨별 실전 연습(tutor.html) 과제: [과제 번호, 제목] */
-  const drills={"01-01":[["01-01","AI에게 맡길 일과 사람이 할 일 나누기"]],"01-02":[["01-02","업무에 맞는 AI 기능 고르기"]],"01-03":[["01-03","모호한 지시문 고치기"]],"01-04":[["01-04","매주 쓰는 표준 지시문 만들기"]],"01-05":[["01-05","AI 초안의 위험 문장 찾기"]],"01-06":[["01-06","AI에 넣어도 되는 정보 가려내기"]],"01-07":[["01-07","AI가 읽은 포스터 내용 대조하기"]],"01-08":[["01-08","안내문 초안 고치고 완성하기"]],"02-01":[["02-01","부단체장 보고용 핵심요약 5줄"]],"02-02":[["02-02","사업 논리 연결표"]],"02-03":[["02-03","보도자료 제목 3안과 리드문"]],"02-04":[["02-04","한 문장 결론과 핵심 5줄"],["02-08","의회 행정사무감사 답변 초안"]],"02-05":[["02-05","수요조사 협조문 초안"]],"02-06":[["02-06","결정·후속업무·미결 구분"]],"02-07":[["02-07","민원 회신 초안과 FAQ"]],"03-01":[["03-01","어르신 병원 이동 문제 정의하기"]],"03-02":[["03-02","진료 중단의 원인 따라가기"]],"03-03":[["03-03","두 지역 사례 비교하기"]],"03-04":[["03-04","관점을 바꿔 아이디어 넓히기"]],"03-05":[["03-05","대안 3개 비교 평가하기"]],"03-06":[["03-06","마을택시 시범사업 설계표"]],"03-07":[["03-07","정책기획서 핵심요약 쓰기"]],"03-08":[["03-08","마을택시 이해관계자 지도"]],"03-09":[["03-09","시범사업 성과 정리하기"]],"04-01":[["04-01","민원 데이터 품질부터 점검하기"]],"04-02":[["04-02","숫자와 해석 구분하기"]],"04-03":[["04-03","부시장 보고용 표와 그래프 설계"]],"04-04":[["04-04","행사 참여 데이터 정제하기"],["04-08","지방세 체납 분석과 안내문 초안"]],"04-05":[["04-05","규모가 다른 두 지역 비교하기"]],"04-06":[["04-06","API 조회 결과 정리하기"]],"04-07":[["04-07","보건지소 접근성 판정하기"]],"05-01":[["05-01","군수 보고 발표 흐름 짜기"]],"05-02":[["05-02","청년 특강 채널별 홍보 문안"]],"05-03":[["05-03","30초 숏폼 스토리보드"]],"05-04":[["05-04","간판 개선 지원 카드뉴스 5장"]],"05-05":[["05-05","부시장 3분 브리핑 대본"]],"06-01":[["06-01","보조금 정산 업무 진단하기"]],"06-02":[["06-02","전화 문의 기록 업무 다시 설계하기"]],"06-03":[["06-03","어떤 업무부터 AI를 쓸까"]],"06-04":[["06-04","시험 운영 결과 판정하기"]],"06-05":[["06-05","월간 실적 취합 표준 절차"]],"06-06":[["06-06","4주 시범 확산 계획"]],"07-01":[["07-01","질문마다 조사 방식 고르기"]],"07-02":[["07-02","서로 다른 참여 인원 대조하기"]],"07-03":[["07-03","개정 전후 규정 적용하기"],["07-07","건축 인허가 보완 요구서 초안"]],"07-04":[["07-04","최신 매뉴얼로 답하기"]],"07-05":[["07-05","교육 성과 지표 바로 계산하기"]],"07-06":[["07-06","업무 자료 관리 대장 만들기"]],"08-01":[["08-01","실적 집계 절차와 오류 상태 정하기"]],"08-02":[["08-02","업무별 AI 도구 유형 고르기"]],"08-03":[["08-03","지시 메모를 할 일 대장으로"],["08-07","재난·폭설 상황 보고와 후속 조치"]],"08-04":[["08-04","신청서 접수 자동화 시나리오"]],"08-05":[["08-05","도구 응답 속 숨은 명령 막기"]],"08-06":[["08-06","AI 처리 로그 점검하기"]],"09-01":[["09-01","물품 대여 장부 앱 MVP 정의"]],"09-02":[["09-02","AI에게 줄 개발 요청문 쓰기"]],"09-03":[["09-03","대시보드 숫자 미리 검증하기"]],"09-04":[["09-04","역할별 권한표 만들기"]],"09-05":[["09-05","외부 응답 세 가지 처리하기"]],"09-06":[["09-06","배포 전 점검표 쓰기"]],"10-01":[["10-01","재식별 위험 평가하기"]],"10-02":[["10-02","홍보 포스터용 이미지 이용 검토"]],"10-03":[["10-03","업무별 AI 감독 수준 정하기"]],"10-04":[["10-04","AI 솔루션 도입 비용 검토"]],"10-05":[["10-05","AI 품질 평가와 감사 로그 설계"]],"10-06":[["10-06","90일 AI 확산 로드맵"]]};
+  document.getElementById('lessonGoal').textContent=outcome(x);
+  document.getElementById('lessonBody').hidden=false;
+  const l=x.learning||{};
+  document.getElementById('learnText').innerHTML=nl2br(l.learn);
+  document.getElementById('exampleText').innerHTML=nl2br(l.example);
+  document.getElementById('practiceText').textContent='예시를 따라 해 본 뒤, 가상 업무 자료로 직접 결과를 확인하세요.';
+  document.getElementById('reviewText').innerHTML=nl2br(l.check);
+  showResources('learnAsset',sectionBlocks(x,'learn'));
+  showResources('exampleAsset',sectionBlocks(x,'understand'));
+  showResources('practiceAsset',[legacyAssetHtml(x),sectionBlocks(x,'practice')].filter(Boolean).join(''));
+  showResources('missionAsset',safety+missionHtml(x));
+  showResources('reviewAsset',[linksHtml(x),sectionBlocks(x,'review')].filter(Boolean).join(''));
   const drillList=drills[x.id]||[];
+  const actions=document.getElementById('lessonActions');
+  const path=document.getElementById('lessonPath');
+  const addLink=(parent,url,text,cls='')=>{
+   const a=document.createElement('a');a.className=cls;a.href=url;a.textContent=text;
+   if(parent.dataset.hbLesson||safeUrl(url)){a.target='_blank';a.rel='noopener noreferrer'}
+   parent.append(a);
+  };
+  addLink(actions,'#lessonPractice','실습 지시문 ↓');
+  const template=safeUrl(x.assets?.template?.url);
+  if(template)addLink(actions,template,'서식 열기 ↗');
   if(drillList.length){
+   const drillUrl=id=>'tutor.html?t='+encodeURIComponent(id);
+   addLink(actions,drillUrl(drillList[0][0]),'실전 연습 →');
    const card=document.createElement('div');card.className='flex-block drill-card';
-   const kind=document.createElement('div');kind.className='flex-kind';kind.textContent='실전 연습';
-   const intro=document.createElement('div');intro.className='flex-body';intro.textContent='가상 자료로 직접 지시해 보고, AI 결과에서 오류를 찾아 정답과 맞춰 보세요.';
-   card.append(kind,intro);
-   drillList.forEach(([tid,title])=>{const a=document.createElement('a');a.className='published-link';a.href='tutor.html?t='+encodeURIComponent(tid);a.textContent=title+' →';card.append(a)});
-   const area=document.getElementById('practiceAsset');area.append(card);area.hidden=false;
+   const heading=document.createElement('h3');heading.textContent='실전 연습으로 검증하기';
+   const intro=document.createElement('p');intro.textContent='가상 자료와 AI 초안을 대조해 오류를 찾아보세요. 외부 AI 없이도 연습할 수 있습니다.';
+   card.append(heading,intro);
+   drillList.forEach(([tid,title])=>addLink(card,drillUrl(tid),title+' →','published-link'));
+   path.append(card);
   }
+  const apps=(window.HBPath?.appsFor(x.id)||[{title:'전체 실무지원앱',url:'https://happybrain.ai.kr/apps/'}]).filter(app=>safeUrl(app.url));
+  if(apps.length){
+   const card=document.createElement('div');card.className='flex-block app-card';
+   const heading=document.createElement('h3');heading.textContent='실무지원앱으로 적용하기';
+   card.append(heading);
+   const links=document.createElement('div');links.dataset.hbLesson=x.id;
+   apps.forEach(app=>addLink(links,safeUrl(app.url),app.title+' ↗','published-link'));
+   card.append(links);
+   path.append(card);
+   addLink(actions,'#lessonPath','실무지원앱 ↓');
+  }
+  path.hidden=!path.children.length;
   const workTasks={"02-01":{"task":"report","name":"업무보고"},"02-02":{"task":"plan","name":"추진계획"},"02-03":{"task":"press","name":"보도자료"},"02-04":{"task":"report","name":"업무보고"},"02-05":{"task":"notice","name":"안내·협조 요청"},"02-06":{"task":"meeting","name":"회의록·후속 조치"},"02-07":{"task":"reply","name":"민원·문의 답변"},"03-05":{"task":"compare","name":"자료·대안 비교"},"07-06":{"task":"handover","name":"업무 인수인계"}};
   const workTask=workTasks[x.id];
   if(workTask){
@@ -143,7 +229,7 @@ async function render(){
   const same=D.contents.filter(c=>c.track===x.track), idx=same.findIndex(c=>c.id===x.id);
   const flowNext=x.published&&x.flow?.next?D.contents.find(c=>c.id===x.flow.next):null;
   const next=flowNext||same[idx+1];
-  const nl=document.getElementById('nextLink'); if(next){nl.href=`lesson.html?id=${encodeURIComponent(next.id)}`;nl.textContent=`${next.id} ${next.title} →`}else{nl.href=`track.html?t=${encodeURIComponent(x.track)}`;nl.textContent='Track 전체 보기 →'}
+  const nl=document.getElementById('nextLink'); if(next){nl.href=`lesson.html?id=${encodeURIComponent(next.id)}`;nl.textContent=`${next.id} ${next.title} →`}else{nl.href=`track.html?t=${encodeURIComponent(x.track)}`;nl.textContent='같은 분야 수업 보기 →'}
  }
 }
 render();
