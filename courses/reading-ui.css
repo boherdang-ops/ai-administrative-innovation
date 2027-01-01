@@ -169,10 +169,12 @@
  .reading-detail .course-reference .course-examples{margin:0;padding:10px 18px}
 }
 @media print{
- .reading-print-copy>.reading-print-preparation{display:block!important;background:white;border:0;padding:12pt 0 0;margin:14pt 0 0;break-inside:avoid}
+ .reading-print-copy .reading-print-preparation{display:block!important;background:white;border:0;padding:12pt 0 0;margin:14pt 0 0;break-inside:avoid}
  .reading-print-preparation h2{font-size:15pt;margin:0 0 8pt;break-after:avoid}
  .reading-print-preparation li{margin:5pt 0;line-height:1.6}
 }
 
 /* Summary facts duplicate the course overview; retain source/CMS values only. */
 .reading-detail > .facts{display:none!important}
+
+@media print{.reading-print-copy .print-preparation-group{break-inside:avoid;page-break-inside:avoid}}

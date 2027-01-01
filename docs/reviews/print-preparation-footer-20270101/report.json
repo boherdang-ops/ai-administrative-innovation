@@ -1,0 +1,56 @@
+[
+  {
+    "course": "C01-print",
+    "pages": 6,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  },
+  {
+    "course": "C02-print",
+    "pages": 7,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  },
+  {
+    "course": "C03-print",
+    "pages": 7,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  },
+  {
+    "course": "C04-print",
+    "pages": 7,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  },
+  {
+    "course": "C05-print",
+    "pages": 23,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  },
+  {
+    "course": "P1-print",
+    "pages": 6,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  },
+  {
+    "course": "P2-print",
+    "pages": 5,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  },
+  {
+    "course": "P3-print",
+    "pages": 5,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  },
+  {
+    "course": "P4-print",
+    "pages": 6,
+    "preparationWithFooter": true,
+    "footerOnlyPages": 0
+  }
+]
