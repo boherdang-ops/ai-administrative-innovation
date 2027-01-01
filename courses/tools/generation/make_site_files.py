@@ -31,7 +31,7 @@ def followup_shell(page):
         version='simple-contact-20261229' if name=='app.js' else 'topic-guidance-20261230' if name=='planning-ui.js' else 'topic-choice-20261230'
         page=re.sub(r'('+re.escape(name)+r'\?v=)[^"\s]+',r'\g<1>'+version,page)
     if 'reading-ui.css' not in page:
-        page=page.replace('</head>', '<link rel="stylesheet" href="./reading-ui.css?v=reading-six-followup-20270101"></head>').replace('</body>', '<script src="./reading-ui.js?v=reading-six-followup-20270101"></script></body>')
+        page=page.replace('</head>', '<link rel="stylesheet" href="./reading-ui.css?v=journey-four-followup-20270101"></head>').replace('</body>', '<script src="./reading-ui.js?v=journey-four-followup-20270101"></script></body>')
     page=page.replace('<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js', '<script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'data/workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'workshop-choice.js?v=workshop-choice-20261220"></script><script src="'+('./' if '<script src="./portal-runtime.js' in page else '')+'portal-runtime.js')
     page=re.sub(r'(<script src="(?:\./)?)(portal-runtime\.js)',r'\1data/topic-choice.js?v=topic-choice-20261230"></script>\1topic-choice.js?v=topic-choice-20261230"></script>\1\2',page)
     page=re.sub(r'(<script src="(?:\./)?)(portal-runtime\.js)',r'\1data/topic-guidance.js?v=topic-guidance-20261230"></script>\1topic-guidance.js?v=topic-guidance-20261230"></script>\1\2',page)

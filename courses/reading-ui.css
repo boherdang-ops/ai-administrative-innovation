@@ -222,3 +222,28 @@
  .reading-print-copy .print-closing-section .prose :is(h3,h4){margin:7pt 0 4pt}
  .reading-print-copy .reading-print-preparation li{margin:3pt 0;line-height:1.4}
 }
+
+/* Keep list and topic-selection destinations below the shared fixed header. */
+@media screen{
+ #workshop-details,#basic-workshops,#topic-inquiry-panel{scroll-margin-top:calc(var(--reading-site-header-height,88px) + 12px)}
+}
+@media screen and (max-width:800px){
+ .mobile-comparison{gap:10px}
+ .mobile-comparison article{padding:12px 14px}
+ .mobile-comparison h3{font-size:17px;line-height:1.45;margin:0 0 7px}
+ .mobile-comparison article>p{font-size:14.5px;line-height:1.5;margin:0 0 7px}
+ .mobile-comparison .comparison-key{margin:0}
+ .mobile-comparison .comparison-key>div{display:flex;gap:8px;padding:7px 0}
+ .mobile-comparison .comparison-key dt{white-space:nowrap;font-size:13px}
+ .mobile-comparison .comparison-key dd{margin:0;font-size:14px;line-height:1.5}
+ .mobile-comparison .comparison-more{border-top:1px solid #d0d9e2}
+ .mobile-comparison .comparison-more>summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:14px;font-weight:700;line-height:1.5}
+ .mobile-comparison .comparison-more dl{margin:0 0 10px}
+ .mobile-comparison .comparison-more :is(p,dd){font-size:14.5px;line-height:1.5}
+ .mobile-comparison .comparison-more .button{min-height:44px}
+}
+@media print{
+ .reading-print-copy .module-fold.print-keep-module{break-inside:avoid;page-break-inside:avoid}
+}
+
+@media print{.reading-print-copy.print-c02 .print-closing-section{break-inside:avoid;page-break-inside:avoid}}
