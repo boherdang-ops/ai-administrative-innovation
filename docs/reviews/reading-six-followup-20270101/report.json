@@ -1,0 +1,51 @@
+{
+  "checks": [
+    "All nine courses at 1280/390px: whole curriculum initially visible, header/menu/content/module do not overlap, explicit session links preserved, reference links folded below overview, goals/preparation stay closed; no horizontal overflow.",
+    "C05 session6/module27 -> group -> C02 resets to overview; browser Back restores the C05 deep link.",
+    "Header inquiry carries the current course and title; leaving detail restores a generic inquiry, custom workshop/consulting queries untouched.",
+    "Full view expands references and information temporarily, then restores the previous fold states, including Back.",
+    "C05 mobile mid-list session selector stays visible without an extra menu row, changes to session6 and scrolls to results; 320/390px no overflow.",
+    "Course inquiry opens the corporate form without submission or consent.",
+    "CMS selected printing stays scoped: preparation prints with overview/full public document, not curriculum-only preview."
+  ],
+  "courses": [
+    {
+      "id": "C01",
+      "rows": 5
+    },
+    {
+      "id": "C02",
+      "rows": 8
+    },
+    {
+      "id": "C03",
+      "rows": 8
+    },
+    {
+      "id": "C04",
+      "rows": 8
+    },
+    {
+      "id": "C05",
+      "rows": 28
+    },
+    {
+      "id": "P1",
+      "rows": 6
+    },
+    {
+      "id": "P2",
+      "rows": 6
+    },
+    {
+      "id": "P3",
+      "rows": 6
+    },
+    {
+      "id": "P4",
+      "rows": 5
+    }
+  ],
+  "errors": [],
+  "inquiryPosts": 0
+}

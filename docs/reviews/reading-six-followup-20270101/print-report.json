@@ -1,0 +1,92 @@
+[
+  {
+    "course": "C01",
+    "beforePages": 6,
+    "afterPages": 5,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 944
+  },
+  {
+    "course": "C02",
+    "beforePages": 7,
+    "afterPages": 7,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 192
+  },
+  {
+    "course": "C03",
+    "beforePages": 7,
+    "afterPages": 7,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 598
+  },
+  {
+    "course": "C04",
+    "beforePages": 7,
+    "afterPages": 7,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 387
+  },
+  {
+    "course": "C05",
+    "beforePages": 23,
+    "afterPages": 23,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 471
+  },
+  {
+    "course": "P1",
+    "beforePages": 6,
+    "afterPages": 5,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 753
+  },
+  {
+    "course": "P2",
+    "beforePages": 5,
+    "afterPages": 5,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 781
+  },
+  {
+    "course": "P3",
+    "beforePages": 5,
+    "afterPages": 5,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 748
+  },
+  {
+    "course": "P4",
+    "beforePages": 6,
+    "afterPages": 5,
+    "blankPages": 0,
+    "footerOnlyPages": 0,
+    "courseLabelAndPageNumber": true,
+    "preparationOnLastPage": true,
+    "minBodyChars": 690
+  }
+]

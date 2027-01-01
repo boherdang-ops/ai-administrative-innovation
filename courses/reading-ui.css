@@ -195,3 +195,30 @@
   .reading-detail #reading-pane-overview>details>summary{min-height:44px;padding:10px 14px}
  }
 }
+
+/* Compact mobile session switching stays in the existing fixed content menu. */
+.reading-mobile-controls{display:none}
+@media screen and (max-width:700px){
+ .reading-mobile-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .reading-mobile-controls[data-has-session=true]{grid-template-columns:minmax(0,1fr) 108px}
+ .reading-mobile-controls select{min-width:0;width:100%;font-size:14px;min-height:44px;padding:9px 8px}
+ .reading-mobile-controls select[hidden]{display:none!important}
+ .reading-detail:has(.reading-mobile-controls[data-has-session=true]) .session-picker{display:none}
+}
+@media print{
+ body #app .reading-detail>.detail-head{background:white!important;color:#111!important;padding:0 0 10pt!important;border-bottom:1pt solid #333}
+ body #app .reading-detail>.detail-head :is(h1,p,.eyebrow){color:#111!important}
+ body #app .reading-detail>.detail-head h1{font-size:19pt!important;line-height:1.3!important}
+ .reading-print-copy .print-ending-group{break-inside:avoid;page-break-inside:avoid}
+ .reading-print-copy .print-closing-group{break-inside:auto;page-break-inside:auto}
+ .reading-print-copy .print-closing-section .section-top{padding:4pt 0;margin-bottom:5pt}
+ .reading-print-copy .reading-print-preparation{margin:6pt 0 0;padding:8pt 0 0}
+ .reading-print-preparation li{margin:4pt 0;line-height:1.5}
+}
+
+@media print{
+ .reading-print-copy .print-ending-group .prose{line-height:1.45}
+ .reading-print-copy .print-closing-section .prose p{margin-bottom:3pt}
+ .reading-print-copy .print-closing-section .prose :is(h3,h4){margin:7pt 0 4pt}
+ .reading-print-copy .reading-print-preparation li{margin:3pt 0;line-height:1.4}
+}
