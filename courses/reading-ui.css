@@ -178,3 +178,20 @@
 .reading-detail > .facts{display:none!important}
 
 @media print{.reading-print-copy .print-preparation-group{break-inside:avoid;page-break-inside:avoid}}
+
+/* Tighten overview whitespace without changing reading or print typography. */
+@media screen{
+ .reading-detail #reading-pane-overview>.content-section{padding:12px 20px;margin:0 0 8px}
+ .reading-detail #reading-pane-overview .section-top{padding-bottom:8px;margin-bottom:10px}
+ .reading-detail #reading-pane-overview .section-top h2{margin:0}
+ .reading-detail #section-0 .prose>:first-child{margin-top:0}
+ .reading-detail #section-0 .prose>:last-child{margin-bottom:0}
+ .reading-detail #reading-pane-overview>.reading-more,.reading-detail #reading-pane-overview>.reading-fold{margin:0 0 6px}
+ .reading-detail #reading-pane-overview>details>summary{box-sizing:border-box;min-height:40px;padding:8px 14px;line-height:1.4}
+ .reading-detail #reading-pane-overview .reading-more .content-section{padding:12px 18px}
+ .reading-detail #reading-pane-overview .preparation-panel{margin:0;padding:12px 18px}
+ @media(max-width:700px){
+  .reading-detail #reading-pane-overview>.content-section{padding:12px 16px}
+  .reading-detail #reading-pane-overview>details>summary{min-height:44px;padding:10px 14px}
+ }
+}
