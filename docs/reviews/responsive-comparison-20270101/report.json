@@ -1,0 +1,66 @@
+{
+  "checks": [
+    "All nine courses at 1280/768/390px: whole curriculum initially visible, header/menu/content/module do not overlap, explicit session links preserved, reference links folded below overview, goals/preparation stay closed; no horizontal overflow.",
+    "1280/390px basic-workshop list target and 390px selection-list heading stay below the actual shared header.",
+    "C03/C04/C05 desktop/mobile range hints match the selected row count and distinguish the whole course; all-session reset updates immediately.",
+    "Nine mobile comparison cards retain exact source text, collapse details, support Enter/320px; desktop comparison HTML stays identical and print keeps the full comparison.",
+    "All nine courses at 768px plus 700/701/720/768/799/800/801/820 boundaries: compact controls, module offsets, resize with session6 and no overflow.",
+    "Mobile comparison -> P4 -> Back/Forward restores both open/closed states, card position and unrelated history keys; fresh navigation stays collapsed and a newly selected course starts at overview.",
+    "All nine level badges use the existing rendered metadata, with P1 basic/P4 advanced and a local CMS level edit reflected without writes.",
+    "C05 session6/module27 -> group -> C02 resets to overview; browser Back restores the C05 deep link.",
+    "Header inquiry carries the current course and title; leaving detail restores a generic inquiry, custom workshop/consulting queries untouched.",
+    "Full view expands references and information temporarily, then restores the previous fold states, including Back.",
+    "C05 mobile mid-list session selector stays visible without an extra menu row, changes to session6 and scrolls to results; 320/390px no overflow.",
+    "Course inquiry opens the corporate form without submission or consent.",
+    "CMS selected printing stays scoped: preparation prints with overview/full public document, not curriculum-only preview."
+  ],
+  "courses": [
+    {
+      "id": "C01",
+      "rows": 5
+    },
+    {
+      "id": "C02",
+      "rows": 8
+    },
+    {
+      "id": "C03",
+      "rows": 8
+    },
+    {
+      "id": "C04",
+      "rows": 8
+    },
+    {
+      "id": "C05",
+      "rows": 28
+    },
+    {
+      "id": "P1",
+      "rows": 6
+    },
+    {
+      "id": "P2",
+      "rows": 6
+    },
+    {
+      "id": "P3",
+      "rows": 6
+    },
+    {
+      "id": "P4",
+      "rows": 5
+    }
+  ],
+  "errors": [],
+  "inquiryPosts": 0,
+  "comparison": {
+    "beforeHeight": 2759,
+    "afterHeight": 2784
+  },
+  "comparisonRestore": {
+    "y": 2153,
+    "expected": 2153,
+    "offset": 266.171875
+  }
+}
