@@ -1,0 +1,62 @@
+[
+  {
+    "file": "C01-print.pdf",
+    "pages": 6,
+    "blank": 0,
+    "preparation": true
+  },
+  {
+    "file": "C02-print.pdf",
+    "pages": 7,
+    "blank": 0,
+    "preparation": true
+  },
+  {
+    "file": "C03-print.pdf",
+    "pages": 7,
+    "blank": 0,
+    "preparation": true
+  },
+  {
+    "file": "C04-print.pdf",
+    "pages": 7,
+    "blank": 0,
+    "preparation": true
+  },
+  {
+    "file": "C05-print.pdf",
+    "pages": 23,
+    "blank": 0,
+    "preparation": true
+  },
+  {
+    "file": "P1-preview-curriculum.pdf",
+    "pages": 1,
+    "blank": 0,
+    "preparation": false
+  },
+  {
+    "file": "P1-print.pdf",
+    "pages": 6,
+    "blank": 0,
+    "preparation": true
+  },
+  {
+    "file": "P2-print.pdf",
+    "pages": 5,
+    "blank": 0,
+    "preparation": true
+  },
+  {
+    "file": "P3-print.pdf",
+    "pages": 5,
+    "blank": 0,
+    "preparation": true
+  },
+  {
+    "file": "P4-print.pdf",
+    "pages": 6,
+    "blank": 0,
+    "preparation": true
+  }
+]
