@@ -173,3 +173,6 @@
  .reading-print-preparation h2{font-size:15pt;margin:0 0 8pt;break-after:avoid}
  .reading-print-preparation li{margin:5pt 0;line-height:1.6}
 }
+
+/* Summary facts duplicate the course overview; retain source/CMS values only. */
+.reading-detail > .facts{display:none!important}

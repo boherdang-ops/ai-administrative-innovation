@@ -29,3 +29,6 @@ courses/data, seed.js, admin, shared.js, 업로드·제안서 파일·권한·�
 ![모바일 커리큘럼](C02-390-curriculum.png)
 ![상담 양식](course-inquiry.png)
 ![준비 사항 인쇄](C02-print-last.png)
+
+## 병합 전 추가 요청
+상단 시간·대상·인원·산출물 요약 박스는 화면/인쇄에서 숨기고 원문과 CMS 데이터는 보존한다. 같은 정보는 과정 개요에서 확인한다. 표시 자산 캐시 버전을 v2로 갱신했다.
